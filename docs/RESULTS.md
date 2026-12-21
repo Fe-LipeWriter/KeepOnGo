@@ -357,3 +357,31 @@ APK: `/sdcard/Download/KeepOnGo.apk` · **0.7.0** · SHA-256 `463bb39d…9570e80
 - Codex: troca de modo só na próxima mensagem.
 - Claude no modo `edits`: antes, o próprio `acceptEdits` do Claude aprovava também alguns comandos de arquivo (ex.: `mkdir`). Agora só as ferramentas de edição são aprovadas sem perguntar; comandos Bash são perguntados.
 - Uma notificação de permissão de uma conversa excluída pode continuar visível até ser dispensada; tocar nela não tem efeito.
+
+# Correção 0.7.1 — "No suitable shell found" no Claude Code
+
+APK: `/sdcard/Download/KeepOnGo.apk` · **0.7.1** · SHA-256 `88f5df24…5b576dd1` (idêntico ao build) · mesmo certificado.
+
+## Causa raiz (reproduzida)
+1. `$PREFIX/bin/bash` é um **symlink** para `libbash.so` no `nativeLibraryDir` do APK, que é necessário para o Codex (estático, sem hook) executar o shell.
+2. O Android **muda o caminho** do `nativeLibraryDir` (`/data/app/~~aleatório==/…`) a cada atualização do app. Depois de atualizar, o link fica quebrado.
+3. A religação (`Runtime.linkNative`) só rodava se `Runtime.isReady()` fosse verdadeiro, e `isReady()` exigia que `bin/bash` existisse. Um link quebrado "não existe", então o link **nunca era refeito**: era um bloqueio permanente.
+4. Sem shell válido, o Claude rejeita `SHELL` ("not a valid bash/zsh path"), não encontra alternativa e falha em todo comando de terminal. Leitura e edição continuam funcionando porque não usam shell.
+
+Reprodução: com `SHELL` apontando para um link quebrado para `libbash.so`, o Claude 2.1.353 devolveu exatamente "No suitable shell found. Claude CLI requires a Posix shell environment…". Com o link válido, com o ambiente do app reproduzido variável por variável, e até com `BASH_ENV`, o comando funcionou. Isso descartou as outras hipóteses (symlink para `.so`, `BASH_ENV`, versão do Claude).
+
+## Correção
+- `Runtime.isReady()` passa a depender só do runtime instalado (`bin/node`). Os links do APK (bash, pkg, kogtool, libs musl) são refeitos a cada inicialização, mesmo quebrados.
+- `Runtime.linksBroken()` é verificado antes de cada tarefa: se algum link estiver quebrado, ele é religado.
+- `Bootstrap.healBase` religa ao terminar, porque o pacote `bash` reinstalado substituiria o link por um arquivo comum, que o Codex não consegue executar.
+
+## Testes
+| Teste | Resultado |
+|---|---|
+| Link quebrado para `libbash.so` (cenário pós-atualização) | ✅ erro original reproduzido |
+| Claude com o ambiente exato do app e link válido | ✅ `echo SHELL_OK` |
+| Claude via Bash: `make` + `./hello` (C), `python3`, `git init/commit/log` | ✅ C_OK, PY_OK, commit criado |
+| OpenCode via bash: clang + `./h`, `python3`, `git`, `node` (Python instalado por `pkg`) | ✅ C_OK, PY_OK, git 2.56.1, NODE_OK |
+| APK: 244/244 classes no ART | ✅ |
+| Codex e Antigravity executando comandos | ❌ não testável sem login. O Codex depende do mesmo link do bash, agora religado |
+| Religação dentro do app após uma atualização real | ❌ não testável aqui (exige instalar por cima no aparelho). Verifique ao instalar a 0.7.1: o primeiro comando do Claude deve funcionar |

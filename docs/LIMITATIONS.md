@@ -61,6 +61,10 @@ Atualizado em 2026-12-20 (fase 2). Os resultados detalhados e os testes estão e
 - Excluir uma conversa não remove uma notificação de permissão já exibida; tocar nela não tem efeito.
 - Antigravity: a troca de modo ao vivo não foi testada (exige login).
 
+### Correção 0.7.1
+- A religação automática após atualizar o app foi corrigida, mas só será comprovada no aparelho ao instalar a 0.7.1 por cima da 0.7.0.
+- Codex e Antigravity: execução de comandos não testada (sem login).
+
 ## Próximos passos sugeridos
 1. Rodar o roteiro da RESULTS.md §5 no aparelho (tela bloqueada e recuperação dentro do app).
 2. Aprovação de permissões pela notificação (Claude `--permission-prompt-tool` → MCP local no núcleo Rust).

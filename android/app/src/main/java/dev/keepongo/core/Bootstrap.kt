@@ -71,7 +71,7 @@ object Bootstrap {
         lastError = null
         queued = agents.toSet()
         try {
-            if (!File("${Runtime.PREFIX}/bin/node").exists() || !File("${Runtime.PREFIX}/bin/bash").exists() || missingBase().isNotEmpty()) {
+            if (!File("${Runtime.PREFIX}/bin/node").exists() || missingBase().isNotEmpty()) {
                 // Primeira instalação ou base incompleta (ex.: pacote novo na base após atualizar o app)
                 currentAgent = agents.firstOrNull()
                 installPackages(ctx, BASE)
@@ -112,7 +112,12 @@ object Bootstrap {
     fun healBase(ctx: Context) {
         if (running || !Runtime.isReady() || missingBase().isEmpty()) return
         running = true
-        try { installPackages(ctx, BASE) } catch (e: Exception) { say("✗ base: ${e.message}") } finally { running = false; listeners.forEach { it() } }
+        try { installPackages(ctx, BASE) } catch (e: Exception) { say("✗ base: ${e.message}") }
+        finally {
+            // O pacote bash reinstalado substituiria o symlink do APK por um arquivo comum (inexecutável sem o hook, ex.: Codex)
+            runCatching { Runtime.linkNative(ctx) }
+            running = false; listeners.forEach { it() }
+        }
     }
 
     private fun get(url: String): ByteArray {

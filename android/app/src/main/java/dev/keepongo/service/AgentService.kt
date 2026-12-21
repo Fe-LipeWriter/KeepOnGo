@@ -77,6 +77,8 @@ class AgentService : Service() {
         goForeground()
         when (intent?.action) {
             ACTION_START -> {
+                // Garantia extra: links do APK válidos antes de cada tarefa (sem shell o agente só lê/edita)
+                if (Runtime.isReady() && Runtime.linksBroken()) runCatching { Runtime.linkNative(this) }
                 val agent = intent.getStringExtra("agent")!!
                 val id = NativeCore.start(agent, intent.getStringExtra("prompt")!!,
                     intent.getStringExtra("cwd")!!, intent.getStringExtra("resume"),
@@ -271,6 +273,7 @@ class AgentService : Service() {
             // Religa componentes do APK (o caminho do nativeLibraryDir muda a cada atualização do app)
             if (Runtime.isReady()) {
                 Runtime.linkNative(app); runCatching { Runtime.ensureGitConfig() }
+                if (Runtime.linksBroken()) android.util.Log.e("KeepOnGo", "links do runtime ainda quebrados após religar")
                 // Base incompleta (ex.: curl/certificados acrescentados numa atualização): completa em segundo plano
                 if (Bootstrap.missingBase().isNotEmpty()) Thread { runCatching { Bootstrap.healBase(app) } }.start()
             }

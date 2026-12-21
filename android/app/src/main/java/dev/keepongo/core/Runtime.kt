@@ -20,7 +20,18 @@ object Runtime {
     fun sessionsDir(ctx: Context) = File(ctx.filesDir, "sessions").apply { mkdirs() }
     fun projectsDir() = File(HOME, "projects").apply { mkdirs() }
 
-    fun isReady() = File("$PREFIX/bin/node").exists() && File("$PREFIX/bin/bash").exists()
+    /**
+     * Runtime instalado? Não depende de bin/bash: ele é um symlink para o nativeLibraryDir, cujo caminho
+     * muda a cada atualização do app. Exigir o bash aqui impedia a religação após atualizar (o link
+     * quebrado "não existe") e o Claude ficava sem shell ("No suitable shell found") — bug da 0.7.0.
+     */
+    fun isReady() = File("$PREFIX/bin/node").exists()
+
+    /** Algum link para o APK quebrado (ex.: logo após atualizar o app)? */
+    fun linksBroken(): Boolean = listOf("bin/bash", "bin/pkg", "bin/kogtool").any { rel ->
+        val f = File(PREFIX, rel)
+        java.nio.file.Files.isSymbolicLink(f.toPath()) && !f.exists()
+    } || !File(PREFIX, "bin/bash").exists()
 
     fun agentInstalled(agent: String) = File("$PREFIX/bin/$agent").exists()
 
