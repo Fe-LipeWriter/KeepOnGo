@@ -43,6 +43,8 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     private val nextRow = a.hbox()
     private val nextModel = a.text("", T.Caption, Ui.p.muted)
     private val nextEffort = a.text("", T.Caption, Ui.p.muted)
+    /** Modo de permissões: sempre visível, inclusive com o agente trabalhando. */
+    private val nextMode = a.text("", T.Caption, Ui.p.muted)
     private var target: Pickers.Conversation? = null
 
     override val view: View = a.vbox().apply {
@@ -79,7 +81,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         val spec = Agents.get(last.agent)
         if (avatarBox.childCount == 0) avatarBox.addView(Avatar(a, spec?.color ?: Ui.p.accent, spec?.glyph ?: "?", 36))
         (avatarBox.getChildAt(0) as Avatar).live = last.status == Status.RUNNING
-        name.text = Agents.name(last.agent)
+        name.text = SessionStore.title(key) ?: Agents.name(last.agent)
         val (label, color) = statusOf(last)
         config.text = configLine(last)
         status.text = label + " · " + ago(last.lastEventMs) + (if (chain.sumOf { it.tokens } > 0) " · ${fmtTokens(chain.sumOf { it.tokens })} tokens" else "")
@@ -105,8 +107,33 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             MenuItem("Copiar última resposta") { items.lastOrNull { x -> x is Item.Msg }?.let { m -> copy("Resposta copiada", (m as Item.Msg).text) } },
             MenuItem(if (showDetails) "Ocultar detalhes técnicos" else "Mostrar detalhes técnicos", "Saída bruta e erros do agente") { showDetails = !showDetails; update() },
         )
+        if (last != null) items.add(0, MenuItem("Permissões: ${Pickers.modeLabel(Pickers.convMode(a, key, last))}",
+            if (last.status == Status.RUNNING || last.status == Status.WAITING_YOU) "Muda agora, sem interromper a tarefa" else "Vale para as próximas mensagens") {
+            modeMenu(anchor) })
         if (last != null) items += MenuItem("Copiar pasta do projeto", last.cwd.replace(Runtime.HOME, "~")) { copy("Caminho copiado", last.cwd) }
-        a.menu(anchor, Agents.name(last?.agent ?: ""), items)
+        items += MenuItem("Renomear conversa") { rename() }
+        items += MenuItem("Excluir conversa", "Encerra a execução; os arquivos do projeto ficam", danger = true) { confirmDelete(anchor) }
+        a.menu(anchor, SessionStore.title(key) ?: Agents.name(last?.agent ?: ""), items)
+    }
+
+    private fun modeMenu(anchor: View) {
+        val last = chain.lastOrNull() ?: return
+        val live = last.status == Status.RUNNING || last.status == Status.WAITING_YOU
+        Pickers.pickMode(a, anchor, Pickers.convMode(a, key, last), "Permissões desta conversa",
+            if (live) "Aplica na hora, inclusive a pedidos pendentes" else null) { m -> Pickers.setConvMode(a, key, last, m); update() }
+    }
+
+    private fun rename() {
+        Pickers.ask(a, "Nome da conversa", SessionStore.title(key) ?: chain.firstOrNull()?.prompt?.take(60) ?: "") { SessionStore.rename(key, it) }
+    }
+
+    private fun confirmDelete(anchor: View) {
+        val live = chain.any { it.status == Status.RUNNING || it.status == Status.WAITING_YOU }
+        a.menu(anchor, "Excluir esta conversa?", listOf(
+            MenuItem("Excluir", (if (live) "O agente será encerrado e não será retomado. " else "") + "Os arquivos do projeto não são apagados.", danger = true) {
+                AgentService.deleteConversation(a, key); a.closeConversation()
+            },
+            MenuItem("Cancelar") {}))
     }
 
     /** Chips acima da resposta: mostram e trocam o modelo/esforço da próxima mensagem. */
@@ -114,21 +141,28 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         val t = Pickers.Conversation(last.agent, key, last.modelUsed ?: last.model, last.effortUsed ?: last.effort).also { target = it }
         if (nextRow.childCount == 0) {
             nextRow.addView(a.text("Próxima mensagem:", T.Caption, Ui.p.muted), lp(WRAP).margins(r = a.dp(6)))
-            for (c in listOf(nextModel, nextEffort)) nextRow.addView(c.apply {
+            for (c in listOf(nextMode, nextModel, nextEffort)) nextRow.addView(c.apply {
                 setPadding(a.dp(10), a.dp(5), a.dp(10), a.dp(5)); maxLines = 1
                 background = a.touchable(a.shape(Ui.p.surface2, 999f), 999f)
             }, lp(WRAP).margins(r = a.dp(6)))
             nextModel.onTap { target?.let { Pickers.pickModel(a, nextModel, it) { update() } } }
             nextEffort.onTap { target?.let { Pickers.pickEffort(a, nextEffort, it, done = { update() }) } }
+            nextMode.onTap { modeMenu(nextMode) }
         }
         nextModel.text = "◆ " + Pickers.modelLabel(a, t)
+        nextMode.text = "◎ " + Pickers.modeLabel(Pickers.convMode(a, key, last))
+        nextMode.setTextColor(if (Pickers.convMode(a, key, last) == "auto") Ui.p.warn else Ui.p.muted)
         val ec = Pickers.effortChip(a, t)
         nextEffort.visibility = if (ec == null) View.GONE else View.VISIBLE
         nextEffort.text = "⚡ " + (ec ?: "")
         val changed = t.changed(a)
         val col = if (changed) Ui.p.accent else Ui.p.muted
         nextModel.setTextColor(col); nextEffort.setTextColor(col)
-        nextRow.visibility = if (last.status == Status.RUNNING) View.GONE else View.VISIBLE
+        // Com o agente trabalhando, só o modo de permissões continua ajustável (modelo/esforço valem na próxima mensagem)
+        val running = last.status == Status.RUNNING || last.status == Status.WAITING_YOU
+        nextModel.visibility = if (running) View.GONE else View.VISIBLE
+        if (running) nextEffort.visibility = View.GONE
+        (nextRow.getChildAt(0) as? TextView)?.text = if (running) "Agora:" else "Próxima mensagem:"
     }
 
     private fun copy(toast: String, text: String) {
@@ -189,6 +223,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                 "thinking" -> if (c.body.isNotBlank()) out += Item.Thought(c.body.trim())
                 "tool" -> out += Item.Tool(toolTitle(c.title), c.body, c.ok, toolIcon(c.title))
                 "file" -> out += Item.Tool("Arquivo ${verb(c.title)}", c.body.substringAfterLast('/'), true, "✎")
+                "mode" -> out += Item.Note("◎ Permissões: ${Pickers.modeLabel(c.body)}", Ui.p.muted)
                 "permission" -> out += Item.Perm(s.id, c.reqId ?: "", c.title, c.body, c.resolved,
                     s.status == Status.RUNNING || s.status == Status.WAITING_YOU)
                 "error" -> if (!(SessionStore.wasResumed(s) && i < chain.size - 1)) out += Item.Note(c.body, Ui.p.danger)
@@ -248,8 +283,9 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         if (text.isEmpty() || last.status == Status.RUNNING) return
         val resume = chain.lastOrNull { it.agentSessionId != null }?.agentSessionId
         val t = target
-        if (t != null) AgentService.start(a, last.agent, text, last.cwd, resume, t.model(a), t.effort(a))
-        else AgentService.start(a, last.agent, text, last.cwd, resume, last.modelUsed ?: last.model, last.effortUsed ?: last.effort)
+        val mode = Pickers.convMode(a, key, last)
+        if (t != null) AgentService.start(a, last.agent, text, last.cwd, resume, t.model(a), t.effort(a), mode)
+        else AgentService.start(a, last.agent, text, last.cwd, resume, last.modelUsed ?: last.model, last.effortUsed ?: last.effort, mode)
         input.setText("")
     }
 
@@ -307,10 +343,16 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                         addView(View(a), lp(0, 1, 1f))
                         addView(a.button("Negar", Btn.Danger) { AgentService.permit(a, it.session, it.reqId, "deny") })
                     }, lp().margins(t = a.dp(12)))
+                    // Trocar o modo daqui também resolve este pedido, se o novo modo o permitir
+                    box.addView(a.text("◎ ${Pickers.modeLabel(Pickers.convMode(a, key, chain.lastOrNull()))} · alterar modo", T.Caption, Ui.p.accent).apply {
+                        setPadding(0, a.dp(10), a.dp(12), a.dp(2)); background = a.touchable(null, 8f)
+                        onTap { modeMenu(this) }
+                    }, lp(WRAP))
                 } else {
                     val (txt, col) = when (it.resolved) {
                         "allow" -> "✓ Permitido" to Ui.p.success
                         "always" -> "✓ Permitido nesta sessão" to Ui.p.success
+                        "auto" -> "✓ Aprovado pelo modo de permissões" to Ui.p.success
                         "deny" -> "✕ Negado" to Ui.p.danger
                         else -> "Expirou (o agente foi encerrado antes da resposta)" to Ui.p.muted
                     }

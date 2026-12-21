@@ -155,6 +155,8 @@ class TasksScreen(private val a: MainActivity) : Screen {
                 })
                 addView(bar, lp().margins(t = a.dp(12)))
                 onTap { a.openConversation(key) }
+                // Pressionar e segurar: menu da conversa (renomear, excluir)
+                setOnLongClickListener { v -> performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS); convMenu(v, key); true }
             })
             tag = this@Holder
         }
@@ -163,7 +165,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
             key = k
             avatarBox.removeAllViews()
             avatarBox.addView(Avatar(a, spec?.color ?: Ui.p.accent, spec?.glyph ?: "?", 38).apply { live = last.status == Status.RUNNING })
-            title.text = first.prompt
+            title.text = SessionStore.title(k) ?: first.prompt
             val tools = chain.sumOf { s -> s.cards.count { it.kind == "tool" } }
             val files = chain.flatMap { s -> s.cards.filter { it.kind == "file" }.map { it.body } }.toSet().size
             val usedModel = (last.modelUsed ?: last.model)?.let { Catalog.displayName(a, last.agent, it) }
@@ -178,6 +180,24 @@ class TasksScreen(private val a: MainActivity) : Screen {
             pillBox.addView(a.pill(label, color))
             bar.visibility = if (last.status == Status.RUNNING) View.VISIBLE else View.GONE
         }
+    }
+
+    /** Menu da conversa na lista (pressionar e segurar o cartão). */
+    private fun convMenu(anchor: View, key: String) {
+        val chain = SessionStore.conversation(key)
+        val last = chain.lastOrNull() ?: return
+        val live = chain.any { it.status == Status.RUNNING || it.status == Status.WAITING_YOU }
+        a.menu(anchor, SessionStore.title(key) ?: last.prompt.take(48), listOf(
+            MenuItem("Abrir") { a.openConversation(key) },
+            MenuItem("Renomear") { Pickers.ask(a, "Nome da conversa", SessionStore.title(key) ?: chain.first().prompt.take(60)) { SessionStore.rename(key, it) } },
+            MenuItem("Permissões: ${Pickers.modeLabel(Pickers.convMode(a, key, last))}", if (live) "Muda agora, sem interromper" else "Para as próximas mensagens") {
+                Pickers.pickMode(a, anchor, Pickers.convMode(a, key, last), "Permissões desta conversa", null) { m -> Pickers.setConvMode(a, key, last, m) }
+            },
+            MenuItem("Excluir", (if (live) "Encerra o agente, sem retomada. " else "") + "Os arquivos do projeto ficam", danger = true) {
+                a.menu(anchor, "Excluir esta conversa?", listOf(
+                    MenuItem("Excluir", "O histórico desta conversa será apagado do app", danger = true) { AgentService.deleteConversation(a, key) },
+                    MenuItem("Cancelar") {}))
+            }))
     }
 
     // ───────────── compositor ─────────────

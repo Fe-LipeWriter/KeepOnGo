@@ -19,11 +19,8 @@ impl Adapter for OpenCode {
 
     /// Política de permissões do OpenCode conforme o modo ("ask" gera session/request_permission).
     fn env(&self, t: &TaskSpec) -> Vec<(String, String)> {
-        let perm = match t.mode() {
-            "auto" => serde_json::json!({ "edit": "allow", "bash": "allow", "webfetch": "allow" }),
-            "edits" => serde_json::json!({ "edit": "allow", "bash": "ask", "webfetch": "ask" }),
-            _ => serde_json::json!({ "edit": "ask", "bash": "ask", "webfetch": "ask" }),
-        };
+        // Tudo "ask": o supervisor decide pelo modo atual (que pode mudar durante a sessão)
+        let perm = serde_json::json!({ "edit": "ask", "bash": "ask", "webfetch": "ask" });
         let mut cfg = serde_json::json!({ "permission": perm });
         if let Some(m) = &t.model { cfg["model"] = serde_json::Value::String(m.clone()); }
         vec![("OPENCODE_CONFIG_CONTENT".into(), cfg.to_string())]

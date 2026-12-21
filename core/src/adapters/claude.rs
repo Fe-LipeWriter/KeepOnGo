@@ -9,7 +9,8 @@ impl Adapter for Claude {
 
     fn command(&self, t: &TaskSpec) -> (String, Vec<String>) {
         // Prompt e respostas de permissão vão pelo stdin (stream-json); pedidos chegam como control_request
-        let mode = match t.mode() { "auto" => "bypassPermissions", "edits" => "acceptEdits", _ => "default" };
+        // Sempre "default": a política (ask/edits/auto) é aplicada pelo supervisor e pode mudar durante a sessão
+        let mode = "default";
         let mut a: Vec<String> = vec!["-p".into(), "--input-format".into(), "stream-json".into(), "--output-format".into(),
             "stream-json".into(), "--verbose".into(), "--permission-prompt-tool".into(), "stdio".into(),
             "--permission-mode".into(), mode.into()];

@@ -35,6 +35,8 @@ data class Session(
     val modelUsed: String? = null,
     val effortUsed: String? = null,
     val configConfirmed: Boolean = false,
+    /** Modo de permissões em vigor (ask | edits | auto); muda durante a sessão pelo evento "mode". */
+    val mode: String? = null,
 )
 
 /**
@@ -53,12 +55,54 @@ object SessionStore {
     @Volatile var permissionListener: ((Session, Card) -> Unit)? = null
     @Volatile var permissionDone: ((session: String, reqId: String) -> Unit)? = null
 
+    // ───────────── nomes e exclusão de conversas ─────────────
+
+    private var prefs: android.content.SharedPreferences? = null
+    private var dir: File? = null
+    /** Ids de sessões excluídas: eventos tardios (ex.: o encerramento) não as fazem reaparecer. */
+    private val deleted = java.util.Collections.synchronizedSet(HashSet<String>())
+
+    fun init(ctx: android.content.Context, sessionsDir: File) {
+        prefs = ctx.getSharedPreferences("conversations", android.content.Context.MODE_PRIVATE)
+        dir = sessionsDir
+        deleted.addAll(prefs!!.getStringSet("deleted", emptySet())!!)
+    }
+
+    /** Nome dado pelo usuário (null = o primeiro pedido da conversa). */
+    fun title(key: String): String? = prefs?.getString("title_$key", null)?.takeIf { it.isNotBlank() }
+
+    /** Renomear só muda o rótulo local: execução, histórico e contexto do agente ficam intactos. */
+    fun rename(key: String, name: String?) {
+        prefs?.edit()?.apply { if (name.isNullOrBlank()) remove("title_$key") else putString("title_$key", name.trim()) }?.apply()
+        notifyListeners()
+    }
+
+    /**
+     * Exclui a conversa (todas as sessões do fio): some da lista, o log é apagado e nada é retomado.
+     * Os arquivos do projeto não são tocados. Quem chama deve encerrar as sessões em execução antes.
+     */
+    fun delete(key: String): List<Session> {
+        val chain = conversation(key)
+        val ids = chain.map { it.id }
+        deleted.addAll(ids)
+        prefs?.edit()?.putStringSet("deleted", HashSet(deleted))?.remove("title_$key")?.apply()
+        synchronized(this) { sessions = sessions - ids.toSet() }
+        ids.forEach { deleteLog(it) }
+        notifyListeners()
+        return chain
+    }
+
+    fun isDeleted(id: String) = id in deleted
+    private fun deleteLog(id: String) { dir?.let { File(it, "$id.jsonl").delete() } }
+
     fun addListener(l: () -> Unit) = listeners.add(l)
     fun removeListener(l: () -> Unit) = listeners.remove(l)
 
     fun onEvent(json: String) {
         val o = runCatching { JSONObject(json) }.getOrNull() ?: return
         if (o.optString("kind").startsWith("pty")) { Logins.onEvent(o); return }
+        // Conversa excluída: ignora eventos tardios e apaga o que o núcleo ainda gravou no log
+        if (o.optString("session") in deleted) { if (o.optString("kind") == "_ended") deleteLog(o.optString("session")); return }
         val before = sessions[o.optString("session")]
         synchronized(this) { sessions = apply(sessions, o) }
         // Pedido de permissão ao vivo (não no replay): o serviço mostra notificação com Permitir/Negar
@@ -85,6 +129,7 @@ object SessionStore {
         val files = dir.listFiles { f -> f.name.endsWith(".jsonl") }?.sortedBy { it.lastModified() } ?: return
         var map = emptyMap<String, Session>()
         for (f in files) {
+            if (f.name.removeSuffix(".jsonl") in deleted) { f.delete(); continue }
             runCatching {
                 f.forEachLine { line -> runCatching { map = apply(map, JSONObject(line)) } }
             }
@@ -135,7 +180,8 @@ object SessionStore {
             val s = Session(id, o.optString("agent"), o.optString("prompt"), o.optString("cwd"), ts,
                 resumeOf = o.optString("resume_of").takeIf { it.isNotEmpty() && it != "null" },
                 model = o.optString("model").takeIf { it.isNotEmpty() && it != "null" },
-                effort = o.optString("effort").takeIf { it.isNotEmpty() && it != "null" })
+                effort = o.optString("effort").takeIf { it.isNotEmpty() && it != "null" },
+                mode = o.optString("mode").takeIf { it.isNotEmpty() && it != "null" })
             return map + (id to (map[id] ?: s))
         }
         val s = map[id] ?: return map
@@ -149,6 +195,8 @@ object SessionStore {
             modelUsed = o.optString("model").takeIf { it.isNotEmpty() && it != "null" } ?: s.modelUsed,
             effortUsed = o.optString("effort").takeIf { it.isNotEmpty() && it != "null" },
             configConfirmed = o.optBoolean("confirmed"))
+        "mode" -> s.copy(mode = o.optString("mode").ifEmpty { s.mode },
+            cards = s.cards + Card("mode", "Permissões", o.optString("mode")))
         "message" -> {
             val text = o.optString("text")
             val last = s.cards.lastOrNull()

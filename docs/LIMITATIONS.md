@@ -48,6 +48,19 @@ Atualizado em 2026-12-20 (fase 2). Os resultados detalhados e os testes estão e
 - `pkg remove` não remove dependências órfãs nem pacotes da base inicial.
 - O Antigravity se atualiza sozinho; uma versão nova pode mudar o comportamento do ACP.
 
+### Fase 7 (v0.7.0)
+- **Validação pendente da interface:** os itens abaixo compilam e passam na verificação do APK (244 classes, JNI), mas não foram vistos rodando no aparelho:
+  - chip de permissões na conversa;
+  - "alterar modo" no cartão de permissão;
+  - menu ⋯ com Permissões, Renomear e Excluir;
+  - menu de pressionar e segurar na lista;
+  - confirmação de exclusão;
+  - nome personalizado na lista e no cabeçalho.
+- Codex: a troca de modo de permissões só vale a partir da próxima mensagem (o `codex exec` não pede aprovações).
+- Claude em "Edições livres": só as ferramentas de edição são aprovadas sem perguntar; comandos de shell (ex.: `mkdir`) passam a pedir aprovação, diferente do `acceptEdits` nativo.
+- Excluir uma conversa não remove uma notificação de permissão já exibida; tocar nela não tem efeito.
+- Antigravity: a troca de modo ao vivo não foi testada (exige login).
+
 ## Próximos passos sugeridos
 1. Rodar o roteiro da RESULTS.md §5 no aparelho (tela bloqueada e recuperação dentro do app).
 2. Aprovação de permissões pela notificação (Claude `--permission-prompt-tool` → MCP local no núcleo Rust).

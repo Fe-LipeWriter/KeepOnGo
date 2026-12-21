@@ -14,6 +14,8 @@ object NativeCore {
     external fun permission(session: String, requestId: String, decision: String): Boolean
     /** Catálogo do próprio CLI: {"agent","effortSupported","models":[{"id","name","efforts",…}]} ou "error:…". Bloqueante. */
     external fun models(agent: String, cwd: String): String
+    /** Troca o modo de permissões de uma sessão em execução (vale para pedidos pendentes e futuros). */
+    external fun setMode(session: String, mode: String): Boolean
     external fun stop(session: String): Boolean
     external fun runningCount(): Int
     /** Extrai um .deb do Termux relocando caminhos. "ok:<n>" ou "error:<msg>". */

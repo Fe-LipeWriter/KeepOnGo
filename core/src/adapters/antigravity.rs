@@ -12,7 +12,6 @@ impl Adapter for Antigravity {
     fn command(&self, t: &TaskSpec) -> (String, Vec<String>) {
         // Permissões interativas via session/request_permission; "auto" aprova tudo (pasta confiável)
         let mut a: Vec<String> = vec!["acp".into(), "--disable-telemetry".into()];
-        if t.mode() == "auto" { a.push("--dangerously-skip-permissions".into()); }
         a.extend(t.extra_args.iter().cloned());
         ("antigravity".into(), a)
     }

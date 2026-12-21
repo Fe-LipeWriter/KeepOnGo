@@ -114,11 +114,11 @@ class AgentService : Service() {
         val now = System.currentTimeMillis()
         for (s in SessionStore.sessions.values) {
             if (s.status != Status.KILLED || s.agentSessionId == null) continue
-            if (s.id in userStopped || s.id in autoResumed || SessionStore.wasResumed(s)) continue
+            if (s.id in userStopped || s.id in autoResumed || SessionStore.wasResumed(s) || SessionStore.isDeleted(s.id)) continue
             if (now - s.lastEventMs > 6 * 3600_000L || SessionStore.chainLength(s) >= MAX_CHAIN) continue
             autoResumed.add(s.id)
             NativeCore.start(s.agent, "A execução anterior foi interrompida ($reason). Verifique o estado atual e continue a tarefa de onde parou.",
-                s.cwd, s.agentSessionId, modeFor(this), s.model, s.effort) // exatamente o que a execução interrompida usava
+                s.cwd, s.agentSessionId, s.mode ?: modeFor(this), s.model, s.effort) // exatamente o que a execução interrompida usava
             notifyAlert(RESUME_ID, "Sessão retomada automaticamente", s.prompt.take(80))
         }
     }
@@ -278,15 +278,16 @@ class AgentService : Service() {
             NativeCore.init(Runtime.sessionsDir(app).path, env.getValue("PATH"), env.getValue("HOME"),
                 env.entries.joinToString("\n") { "${it.key}=${it.value}" }) { json -> SessionStore.onEvent(json) }
             coreReady = true
+            SessionStore.init(app, Runtime.sessionsDir(app))
             SessionStore.loadFromDisk(Runtime.sessionsDir(app), emptySet())
         }
 
         /** Modelo/esforço explícitos (null = padrão do agente/modelo); por padrão, os escolhidos para novas tarefas. */
         fun start(ctx: Context, agent: String, prompt: String, cwd: String, resume: String? = null,
-                  model: String? = modelFor(ctx, agent), effort: String? = effortFor(ctx, agent)) {
+                  model: String? = modelFor(ctx, agent), effort: String? = effortFor(ctx, agent), mode: String = modeFor(ctx)) {
             ctx.startForegroundService(Intent(ctx, AgentService::class.java).setAction(ACTION_START)
                 .putExtra("agent", agent).putExtra("prompt", prompt).putExtra("cwd", cwd)
-                .putExtra("mode", modeFor(ctx)).putExtra("model", model)
+                .putExtra("mode", mode).putExtra("model", model)
                 .putExtra("effort", effort).putExtra("resume", resume))
         }
 
@@ -299,6 +300,16 @@ class AgentService : Service() {
         fun bootstrap(ctx: Context, agents: List<String>) {
             ctx.startForegroundService(Intent(ctx, AgentService::class.java).setAction(ACTION_BOOTSTRAP)
                 .putExtra("agents", agents.toTypedArray()))
+        }
+
+        /** Modo de permissões ao vivo: o núcleo reavalia pedidos pendentes e futuros sem reiniciar o agente. */
+        fun setMode(session: String, mode: String) = runCatching { NativeCore.setMode(session, mode) }.getOrDefault(false)
+
+        /** Exclui a conversa: encerra o que estiver rodando (sem retomada) e apaga o histórico local. */
+        fun deleteConversation(ctx: Context, key: String) {
+            for (s in SessionStore.conversation(key))
+                if (s.status == Status.RUNNING || s.status == Status.WAITING_YOU) stop(ctx, s.id)
+            SessionStore.delete(key)
         }
 
         fun stop(ctx: Context, session: String) {

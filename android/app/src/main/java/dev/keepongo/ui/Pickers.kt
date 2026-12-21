@@ -28,14 +28,35 @@ object Pickers {
     fun modeLabel(id: String) = MODES.firstOrNull { it.first == id }?.second ?: id
     fun mode(a: Context) = dev.keepongo.service.AgentService.modeFor(a)
 
-    fun pickMode(a: MainActivity, anchor: android.view.View, done: () -> Unit) {
-        val cur = mode(a)
+    fun pickMode(a: MainActivity, anchor: android.view.View, done: () -> Unit) =
+        pickMode(a, anchor, mode(a), "Permissões para novas tarefas", null) { prefs(a).edit().putString("mode", it).apply(); done() }
+
+    /** Popover de modo genérico (padrão de novas tarefas ou uma conversa específica). */
+    fun pickMode(a: MainActivity, anchor: android.view.View, cur: String, title: String, note: String?, pick: (String) -> Unit) {
         Popover(a, anchor).apply {
-            header("Permissões dos agentes")
-            for ((id, title, sub) in MODES) item(title, sub, selected = id == cur, tone = if (id == "auto") Ui.p.warn else Ui.p.text) {
-                prefs(a).edit().putString("mode", id).apply(); done()
-            }
+            header(title, note)
+            for ((id, t, sub) in MODES) item(t, sub, selected = id == cur, tone = if (id == "auto") Ui.p.warn else Ui.p.text) { pick(id) }
         }.show()
+    }
+
+    /** Modo de uma conversa: escolha explícita dela, senão o que a última execução usou, senão o padrão. */
+    fun convMode(a: Context, key: String, last: Session?): String =
+        a.getSharedPreferences("conv", Context.MODE_PRIVATE).getString("p_$key", null) ?: last?.mode ?: mode(a)
+
+    /**
+     * Troca o modo de uma conversa: grava para as próximas mensagens e, se o agente estiver
+     * trabalhando, aplica na hora (pedidos pendentes e futuros), sem reiniciar a tarefa.
+     */
+    fun setConvMode(a: MainActivity, key: String, last: Session?, m: String) {
+        a.getSharedPreferences("conv", Context.MODE_PRIVATE).edit().putString("p_$key", m).apply()
+        val live = last != null && (last.status == Status.RUNNING || last.status == Status.WAITING_YOU)
+        val msg = when {
+            !live -> "${modeLabel(m)} · vale a partir da próxima mensagem"
+            last!!.agent == "codex" -> "O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem"
+            dev.keepongo.service.AgentService.setMode(last.id, m) -> "${modeLabel(m)} · aplicado agora"
+            else -> "${modeLabel(m)} · vale a partir da próxima mensagem"
+        }
+        Toast.makeText(a, msg, Toast.LENGTH_SHORT).show()
     }
 
     // ───────────── modelos e esforço ─────────────

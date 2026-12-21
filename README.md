@@ -1,6 +1,6 @@
 # KeepOnGo
 
-**Versão 0.6.0** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.0** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
 > **Situação:** pré-aprovado pela Direção, aguardando **testes de usabilidade em tarefas reais**.
 > Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
@@ -55,9 +55,12 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 - **Instalação de ferramentas sob demanda** (`pkg`). Testados no aparelho: Git, Node.js, Python (venv e pip), C/clang, make, Rust (`cargo run`), Java 21, aapt2, d8 e curl.
 - Copiar a resposta, a conversa inteira ou o caminho da pasta.
 
+- **Modo de permissões ao vivo** (núcleo e JNI): trocar o modo no meio da tarefa aprova na hora os pedidos pendentes que o novo modo permite, sem reiniciar o agente (Claude e OpenCode; o Codex aplica na próxima mensagem).
+
 ### 🧪 Experimentais (compilam e passam na verificação do APK; não foram vistas rodando)
 - Popovers compactos e animados para modelo, esforço e permissões, e menus ⋯ das conversas e dos agentes.
-- Chips "Próxima mensagem: modelo · esforço" na conversa.
+- Chips "Próxima mensagem: modelo · esforço" na conversa, mais o chip de permissões (sempre visível).
+- Permissões no menu ⋯ da conversa, no cartão de permissão e na lista; renomear e excluir conversas (menu ⋯ e pressionar e segurar o cartão).
 - Login nativo do OpenCode. O envio da chave pela linha de comando e a leitura das perguntas reais foram validados.
 - Seção **Ferramentas de desenvolvimento** (instalar e remover conjuntos com o tamanho do download).
 - Reforços no login do Codex:

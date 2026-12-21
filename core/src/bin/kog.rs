@@ -74,7 +74,11 @@ fn main() -> anyhow::Result<()> {
     let (s2, sid2) = (sup.clone(), session.clone());
     std::thread::spawn(move || {
         for l in std::io::stdin().lock().lines().map_while(Result::ok) {
-            if let Some((d, id)) = l.split_once(' ') { s2.permission(&sid2, id.trim(), d.trim()); }
+            match l.split_once(' ') {
+                Some(("mode", m)) => { s2.set_mode(&sid2, m.trim()); }
+                Some((d, id)) => { s2.permission(&sid2, id.trim(), d.trim()); }
+                None => {}
+            }
         }
     });
     for l in rx {

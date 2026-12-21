@@ -7,7 +7,10 @@ use serde::{Deserialize, Serialize};
 pub enum AgentEvent {
     /// Primeiro evento de todo log: torna o JSONL autossuficiente para replay/retomada.
     Created { agent: String, prompt: String, cwd: String, resume_of: Option<String>,
-        #[serde(default)] model: Option<String>, #[serde(default)] effort: Option<String> },
+        #[serde(default)] model: Option<String>, #[serde(default)] effort: Option<String>,
+        #[serde(default)] mode: Option<String> },
+    /// Modo de permissões em vigor (inicial ou alterado durante a sessão): ask | edits | auto.
+    Mode { mode: String },
     /// Configuração efetiva da sessão. `confirmed`: o próprio agente ecoou o valor (não só o que pedimos).
     Config { model: Option<String>, effort: Option<String>, confirmed: bool },
     /// O agente informou seu id de sessão (usado para retomar após morte do processo).
@@ -19,7 +22,7 @@ pub enum AgentEvent {
     ToolResult { id: Option<String>, ok: bool, output: String },
     FileChange { path: String, change: String },
     PermissionRequest { id: String, tool: String, summary: String },
-    /// O usuário respondeu (allow | always | deny): a UI esconde os botões, inclusive no replay.
+    /// Resposta (allow | always | deny; "auto" = aprovado pelo modo de permissões): a UI esconde os botões, inclusive no replay.
     PermissionResolved { id: String, decision: String },
     Usage { input_tokens: u64, output_tokens: u64, cost_usd: Option<f64> },
     /// Linha que o adaptador não reconheceu (exibida em modo "bruto").

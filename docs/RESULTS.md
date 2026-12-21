@@ -317,3 +317,43 @@ Interface: seção **Ferramentas de desenvolvimento** em Agentes (conjuntos com 
 - 10/10 símbolos JNI; `libkogtool.so` no APK; `cargo test` ok (incluindo o teste com saída real do OpenCode).
 
 Erros meus encontrados e corrigidos durante a fase: ordem de declaração (instalador do Antigravity), `set -e` no script de build, testes iniciais que não passavam as variáveis pelo `env -i` do `tools/kog` (refeitos).
+
+# Fase 7 — permissões ao vivo, renomear e excluir conversas (v0.7.0)
+
+APK: `/sdcard/Download/KeepOnGo.apk` · **0.7.0** · SHA-256 `463bb39d…9570e809` (idêntico ao build) · mesmo certificado (`b65f4252…669971`).
+
+## Como funciona
+- **Política de permissões no núcleo:** as CLIs agora rodam sempre no modo mais restrito (Claude `default`, OpenCode tudo `ask`, Antigravity sem `--dangerously-skip-permissions`). O supervisor decide cada pedido pelo modo **atual** da sessão:
+  - `ask`: pergunta sempre;
+  - `edits`: aprova Edit, Write, MultiEdit e semelhantes e pergunta o resto;
+  - `auto`: aprova tudo.
+- **Troca ao vivo:** `setMode` (JNI) envia o novo modo ao laço da sessão, que registra um evento `mode` no log e aprova na hora os pedidos **pendentes** que o novo modo permite. Os pedidos futuros seguem o novo modo. O processo não é reiniciado e o contexto continua o mesmo.
+- **Pedidos aprovados pelo modo:** são registrados como `decision: "auto"` e aparecem como "Aprovado pelo modo de permissões".
+- **Por conversa:** o modo escolhido vale também para as próximas mensagens e para a retomada automática (antes, as duas usavam o padrão global).
+- **Codex:** não oferece aprovações interativas no modo não interativo, então a troca de modo vale a partir da próxima mensagem (o app avisa).
+- **Renomear:** muda só um rótulo local da conversa; execução, histórico e sessão do agente não mudam.
+- **Excluir:** encerra as sessões em execução, guarda os ids como excluídos (o que impede a retomada automática e faz eventos tardios serem ignorados) e apaga os logs. A pasta do projeto não é tocada.
+
+## Testes realizados
+| Teste | Resultado |
+|---|---|
+| Claude, modo `ask`: Write pendente → troca para `edits` | ✅ aprovado na hora (`decision: auto`); tarefa concluída sem reinício; arquivo criado |
+| Claude, modo `ask`: Bash pendente → `edits` (continua pendente) → `auto` | ✅ só aprovado ao passar para `auto` |
+| OpenCode em `auto` com a CLI em `ask` | ✅ pedido `edit` aprovado pelo supervisor; arquivo criado |
+| **JNI no ART com o código do APK:** `start(ask)` → pedido Bash → `setMode(auto)` → resolvido → `finished ok` | ✅; `setMode` em sessão inexistente devolve `false` |
+| Teste unitário `permission_modes` | ✅ (`cargo test`: 8 testes) |
+| APK: 244/244 classes no ART; 11/11 símbolos JNI (novo: `setMode`) | ✅ |
+
+## Interface (compila; ❌ não vista rodando)
+- **Conversa:**
+  - chip "◎ modo" sempre visível, inclusive com o agente trabalhando (o rótulo muda para "Agora:");
+  - menu ⋯ com "Permissões: …", "Renomear conversa" e "Excluir conversa" (com confirmação);
+  - na timeline, uma nota "◎ Permissões: …" a cada troca.
+- **Cartão de permissão:** link "◎ modo · alterar modo", que abre o mesmo popover. Trocar de modo resolve o cartão se o novo modo permitir.
+- **Lista de tarefas:** pressionar e segurar um cartão abre o popover (com vibração) com Abrir, Renomear, Permissões e Excluir. A exclusão pede confirmação.
+- O nome dado pelo usuário aparece na lista e no cabeçalho da conversa.
+
+## Limitações
+- Codex: troca de modo só na próxima mensagem.
+- Claude no modo `edits`: antes, o próprio `acceptEdits` do Claude aprovava também alguns comandos de arquivo (ex.: `mkdir`). Agora só as ferramentas de edição são aprovadas sem perguntar; comandos Bash são perguntados.
+- Uma notificação de permissão de uma conversa excluída pode continuar visível até ser dispensada; tocar nela não tem efeito.

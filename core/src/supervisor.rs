@@ -25,10 +25,29 @@ pub struct Config {
     pub extra_env: Vec<(String, String)>,
 }
 
+/// Comandos para o laço de uma sessão em execução.
+enum Ctl {
+    /// Resposta do usuário a um pedido de permissão.
+    Decide(String, crate::protocol::Decision),
+    /// Novo modo de permissões: vale na hora para pedidos pendentes e futuros.
+    Mode(String),
+}
+
+/// O modo aprova este pedido sem perguntar? (as CLIs rodam sempre no modo mais restrito;
+/// a política fica aqui, para poder mudar durante a sessão)
+pub fn mode_allows(mode: &str, tool: &str) -> bool {
+    match mode {
+        "auto" => true,
+        "edits" => matches!(tool.to_lowercase().as_str(),
+            "edit" | "write" | "multiedit" | "notebookedit" | "replace" | "write_file" | "patch" | "apply_patch"),
+        _ => false,
+    }
+}
+
 struct Running {
     pid: Option<u32>,
     /// Decisões de permissão vindas da UI → tarefa leitora (que possui o protocolo e o stdin).
-    ctl: tokio::sync::mpsc::UnboundedSender<(String, crate::protocol::Decision)>,
+    ctl: tokio::sync::mpsc::UnboundedSender<Ctl>,
 }
 
 pub struct Supervisor {
@@ -95,7 +114,7 @@ impl Supervisor {
             .process_group(0); // grupo próprio: `stop` mata o agente e seus filhos
 
         let mut child = { let _g = self.rt.enter(); cmd.spawn()? };
-        let (ctl_tx, mut ctl_rx) = tokio::sync::mpsc::unbounded_channel::<(String, crate::protocol::Decision)>();
+        let (ctl_tx, mut ctl_rx) = tokio::sync::mpsc::unbounded_channel::<Ctl>();
         self.sessions.lock().unwrap().insert(session.clone(), Running { pid: child.id(), ctl: ctl_tx });
 
         let stdout = child.stdout.take().unwrap();
@@ -107,6 +126,7 @@ impl Supervisor {
         let sid = session.clone();
         let (agent_id, prompt_txt, cwd_txt, resume_of) = (agent.to_string(), task.prompt.clone(), task.cwd.clone(), task.resume.clone());
         let (req_model, req_effort) = (task.model.clone(), task.effort.clone());
+        let mut mode = task.mode().to_string();
 
         self.rt.spawn(async move {
             let mut log = tokio::fs::OpenOptions::new().create(true).append(true).open(&log_path).await.ok();
@@ -138,7 +158,7 @@ impl Supervisor {
             // Primeiro evento: torna o log autossuficiente (replay e retomada)
             {
                 let line = emit(AgentEvent::Created { agent: agent_id, prompt: prompt_txt, cwd: cwd_txt, resume_of,
-                    model: req_model, effort: req_effort });
+                    model: req_model, effort: req_effort, mode: Some(mode.clone()) });
                 persist(&mut log, &line).await;
                 if let Some(f) = log.as_mut() { let _ = f.sync_data().await; }
             }
@@ -159,14 +179,38 @@ impl Supervisor {
             });
 
             let mut lines = BufReader::new(stdout).lines();
+            // Pedidos de permissão aguardando resposta: id → ferramenta
+            let mut waiting: HashMap<String, String> = HashMap::new();
             loop {
-                let out = tokio::select! {
+                let mut out = tokio::select! {
                     l = lines.next_line() => match l {
                         Ok(Some(l)) => protocol.on_line(&l),
                         _ => break,
                     },
-                    Some((id, d)) = ctl_rx.recv() => protocol.on_decision(&id, d),
+                    Some(c) = ctl_rx.recv() => match c {
+                        Ctl::Decide(id, d) => { waiting.remove(&id); protocol.on_decision(&id, d) }
+                        Ctl::Mode(m) => {
+                            mode = m.clone();
+                            let mut o = crate::protocol::Out::default();
+                            o.events.push(AgentEvent::Mode { mode: m });
+                            o
+                        }
+                    },
                 };
+                // Pedidos novos: registra; os que o modo atual já permite são aprovados na hora
+                for ev in &out.events {
+                    if let AgentEvent::PermissionRequest { id, tool, .. } = ev { waiting.insert(id.clone(), tool.clone()); }
+                }
+                let auto: Vec<String> = waiting.iter().filter(|(_, t)| mode_allows(&mode, t)).map(|(i, _)| i.clone()).collect();
+                for id in auto {
+                    waiting.remove(&id);
+                    let o = protocol.on_decision(&id, crate::protocol::Decision::Allow);
+                    out.replies.extend(o.replies);
+                    out.events.extend(o.events.into_iter().map(|e| match e {
+                        AgentEvent::PermissionResolved { id, .. } => AgentEvent::PermissionResolved { id, decision: "auto".into() },
+                        e => e,
+                    }));
+                }
                 for ev in out.events {
                     if let AgentEvent::SessionStarted { .. } = ev {
                         if have_session_id { continue; }
@@ -217,7 +261,14 @@ impl Supervisor {
     /// Resposta do usuário a um pedido de permissão ("allow" | "always" | "deny").
     pub fn permission(&self, session: &str, request_id: &str, decision: &str) -> bool {
         let tx = self.sessions.lock().unwrap().get(session).map(|r| r.ctl.clone());
-        tx.map(|t| t.send((request_id.to_string(), crate::protocol::Decision::parse(decision))).is_ok()).unwrap_or(false)
+        tx.map(|t| t.send(Ctl::Decide(request_id.to_string(), crate::protocol::Decision::parse(decision))).is_ok()).unwrap_or(false)
+    }
+
+    /// Troca o modo de permissões de uma sessão em execução, sem reiniciá-la.
+    pub fn set_mode(&self, session: &str, mode: &str) -> bool {
+        if !matches!(mode, "ask" | "edits" | "auto") { return false; }
+        let tx = self.sessions.lock().unwrap().get(session).map(|r| r.ctl.clone());
+        tx.map(|t| t.send(Ctl::Mode(mode.to_string())).is_ok()).unwrap_or(false)
     }
 
     /// Para uma sessão: SIGTERM no grupo, SIGKILL após 3 s.
@@ -262,5 +313,17 @@ impl Supervisor {
     pub fn replay(&self, session: &str) -> Vec<String> {
         let p = self.cfg.data_dir.join(format!("{session}.jsonl"));
         std::fs::read_to_string(p).map(|s| s.lines().map(String::from).collect()).unwrap_or_default()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::mode_allows;
+    #[test]
+    fn permission_modes() {
+        assert!(!mode_allows("ask", "Edit") && !mode_allows("ask", "Bash"));
+        assert!(mode_allows("edits", "Edit") && mode_allows("edits", "write") && mode_allows("edits", "MultiEdit"));
+        assert!(!mode_allows("edits", "Bash") && !mode_allows("edits", "webfetch"));
+        assert!(mode_allows("auto", "Bash") && mode_allows("auto", "anything"));
     }
 }

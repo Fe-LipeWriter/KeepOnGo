@@ -69,6 +69,13 @@ pub extern "system" fn Java_dev_keepongo_core_NativeCore_permission(
     SUP.get().map(|sup| sup.permission(&s, &r, &d)).unwrap_or(false) as jboolean
 }
 
+/// setMode(session, "ask|edits|auto"): vale na hora para pedidos pendentes e futuros, sem reiniciar.
+#[no_mangle]
+pub extern "system" fn Java_dev_keepongo_core_NativeCore_setMode(mut env: JNIEnv, _c: JClass, session: JString, mode: JString) -> jboolean {
+    let (s, m) = (js(&mut env, &session), js(&mut env, &mode));
+    SUP.get().map(|sup| sup.set_mode(&s, &m)).unwrap_or(false) as jboolean
+}
+
 #[no_mangle]
 pub extern "system" fn Java_dev_keepongo_core_NativeCore_stop(mut env: JNIEnv, _c: JClass, session: JString) -> jboolean {
     let s = js(&mut env, &session);
