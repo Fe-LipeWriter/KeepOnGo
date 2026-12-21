@@ -1,0 +1,56 @@
+# Limitações e estado atual
+
+Atualizado em 2026-12-20 (fase 2). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
+
+## Estado
+- **Implementado e testado no aparelho:** núcleo Rust (supervisor, adaptadores, log/replay, proxy DNS, instalador de .deb),
+  hooks `kogexec` (bionic + musl), carregador `kogload`, build completo do APK sem PC, os 4 agentes iniciando em modo headless,
+  Claude Code e OpenCode executando tarefas reais, kill e retomada.
+- **Implementado, sem teste em execução:** UI (Views), AgentService (FGS + WakeLock + WifiLock + START_STICKY),
+  retomada automática (até 3 seguidas, janela de 6 h), bootstrap do runtime dentro do app.
+
+## Limitações conhecidas
+
+### Execução em segundo plano
+1. **Phantom process killer (Android 12+)**: o sistema pode matar processos filhos mesmo com o FGS ativo. O app não consegue impedir isso,
+   só recuperar: evento `killed` → retomada automática pelo id de sessão do agente (validada fora do app).
+   Mitigação pelo usuário: Opções do desenvolvedor → "Desativar restrições de processos filhos" (Android 14+).
+2. **HyperOS/MIUI** (o aparelho de teste é Xiaomi): sem "Sem restrições" + "Início automático", o sistema pode matar o FGS.
+3. **"Forçar parada"** desativa o START_STICKY (regra do Android): a retomada nesse caso é manual.
+4. `specialUse` exige justificativa na revisão da Play Store; para sideload, não há restrição.
+
+### Runtime
+5. A técnica `linker64` depende de o Android continuar permitindo mmap executável de arquivos do app. Se o Google fechar
+   isso, o plano B é empacotar todos os binários no APK (ADR 7) ou usar `targetSdk 28` (sideload).
+6. `/proc/self/exe` só é falsificado para chamadas via libc. Programas que usam syscalls diretas (Bun/Zig, Go) veem o loader.
+   O Codex se reexecuta assim para o sandbox Landlock, por isso roda com `--sandbox danger-full-access` (o sandbox do Android é a fronteira).
+7. Processos sem hook (Codex estático) não executam binários do prefixo, só os do APK (`bash` está no APK). Ferramentas como
+   `git` chamadas pelo Codex podem falhar: comandos dentro de `bash` funcionam, porque o bash carrega o hook.
+8. DNS em musl depende do proxy (só HTTP/HTTPS). Outros protocolos em processos musl (ex.: `ssh` musl) não resolvem nomes.
+   Alternativa futura: compilar o musl com `resolv.conf` dentro do prefixo.
+9. O applicationId precisa ter 16 caracteres (`dev.keepongo.app`), por causa da relocação de mesmo tamanho.
+   Só funciona para o usuário 0 (`/data/data` → `/data/user/0`).
+10. O Claude Code e o OpenCode usam builds `linux-musl`, não suportados oficialmente no Android: atualizações podem quebrar.
+11. Download inicial grande: runtime de cerca de 60 MB + Claude de cerca de 330 MB.
+12. O npm 11 bloqueia `postinstall` por padrão: por isso os builds musl são instalados diretamente (`--force`) e ligados em `bin/`.
+
+### Produto
+13. Sem aprovação interativa de permissões (o modo atual é "aceitar edições" e, no Claude, as ferramentas não autorizadas são negadas).
+14. Sem visualização de diffs; sem clone de repositório pela UI (hoje se usa uma tarefa como "clone X").
+15. `classes.dex` de 2,4 MB: a kotlin-stdlib inteira, sem R8. Dá para reduzir.
+16. Proxy em loopback: protegido por token, mas qualquer app local pode tentar conexões (recebe 407).
+
+### Fase 6 (v0.6.0)
+- Login completo do Codex e do Antigravity, modelos/esforço do Antigravity e do Codex: dependem das suas contas.
+- Telas novas (popovers, login nativo do OpenCode, Ferramentas, chips da conversa) não foram vistas rodando.
+- Compilar o KeepOnGo dentro do próprio app: scripts preparados, não executados no app; `android.jar` precisa ser copiado.
+- O hook musl (`libkogexec-musl.so`) só é recompilado onde houver o sysroot Alpine; dentro do app usa a cópia versionada.
+- `pkg remove` não remove dependências órfãs nem pacotes da base inicial.
+- O Antigravity se atualiza sozinho; uma versão nova pode mudar o comportamento do ACP.
+
+## Próximos passos sugeridos
+1. Rodar o roteiro da RESULTS.md §5 no aparelho (tela bloqueada e recuperação dentro do app).
+2. Aprovação de permissões pela notificação (Claude `--permission-prompt-tool` → MCP local no núcleo Rust).
+3. Adaptador ACP genérico (permissões interativas para todos os agentes).
+4. musl próprio com `resolv.conf` no prefixo (DNS completo sem proxy).
+5. Checkpoints git e "comparar agentes" em worktrees.

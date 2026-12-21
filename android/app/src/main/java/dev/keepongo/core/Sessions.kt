@@ -1,0 +1,188 @@
+package dev.keepongo.core
+
+import android.os.Handler
+import android.os.Looper
+import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
+
+enum class Status { RUNNING, WAITING_YOU, DONE, FAILED, KILLED }
+
+data class Card(
+    val kind: String, val title: String, val body: String = "", val ok: Boolean = true,
+    /** Pedido de permissão: id no protocolo do agente e a decisão (null = pendente). */
+    val reqId: String? = null, val resolved: String? = null,
+)
+
+data class Session(
+    val id: String,
+    val agent: String,
+    val prompt: String,
+    val cwd: String,
+    val createdMs: Long,
+    val status: Status = Status.RUNNING,
+    val agentSessionId: String? = null,
+    /** id de sessão do agente que esta sessão retoma (cadeia de recuperação). */
+    val resumeOf: String? = null,
+    val cards: List<Card> = emptyList(),
+    val tokens: Long = 0,
+    val costUsd: Double = 0.0,
+    val lastEventMs: Long = createdMs,
+    /** Modelo e esforço pedidos ao iniciar (null = padrão do agente). */
+    val model: String? = null,
+    val effort: String? = null,
+    /** Modelo informado pelo próprio agente e esforço efetivo, quando o agente confirma. */
+    val modelUsed: String? = null,
+    val effortUsed: String? = null,
+    val configConfirmed: Boolean = false,
+)
+
+/**
+ * Estado único da UI, reconstruído a partir dos eventos do núcleo Rust.
+ * Os mesmos eventos ficam em `sessions/<id>.jsonl`, então o estado sobrevive à morte do processo.
+ */
+object SessionStore {
+    private val main = Handler(Looper.getMainLooper())
+    private val listeners = CopyOnWriteArrayList<() -> Unit>()
+    @Volatile private var pending = false
+
+    @Volatile var sessions: Map<String, Session> = emptyMap()
+        private set
+
+    /** Ganchos do AgentService para notificações de permissão. */
+    @Volatile var permissionListener: ((Session, Card) -> Unit)? = null
+    @Volatile var permissionDone: ((session: String, reqId: String) -> Unit)? = null
+
+    fun addListener(l: () -> Unit) = listeners.add(l)
+    fun removeListener(l: () -> Unit) = listeners.remove(l)
+
+    fun onEvent(json: String) {
+        val o = runCatching { JSONObject(json) }.getOrNull() ?: return
+        if (o.optString("kind").startsWith("pty")) { Logins.onEvent(o); return }
+        val before = sessions[o.optString("session")]
+        synchronized(this) { sessions = apply(sessions, o) }
+        // Pedido de permissão ao vivo (não no replay): o serviço mostra notificação com Permitir/Negar
+        if (o.optString("kind") == "permission_request") sessions[o.optString("session")]?.let { s ->
+            s.cards.lastOrNull { it.kind == "permission" }?.let { c -> permissionListener?.invoke(s, c) }
+        }
+        if (o.optString("kind") == "permission_resolved" || (before?.status == Status.WAITING_YOU && sessions[o.optString("session")]?.status != Status.WAITING_YOU))
+            permissionDone?.invoke(o.optString("session"), o.optString("id"))
+        notifyListeners()
+    }
+
+    /** Coalesce: no máximo uma atualização de UI por quadro, mesmo com rajadas de eventos. */
+    private fun notifyListeners() {
+        if (pending) return
+        pending = true
+        main.postDelayed({ pending = false; listeners.forEach { it() } }, 16)
+    }
+
+    /**
+     * Recarrega todas as sessões do disco. Sessões que estavam RUNNING mas cujo processo não existe
+     * mais (o app foi morto) viram KILLED: candidatas a retomada.
+     */
+    fun loadFromDisk(dir: File, runningIds: Set<String>) {
+        val files = dir.listFiles { f -> f.name.endsWith(".jsonl") }?.sortedBy { it.lastModified() } ?: return
+        var map = emptyMap<String, Session>()
+        for (f in files) {
+            runCatching {
+                f.forEachLine { line -> runCatching { map = apply(map, JSONObject(line)) } }
+            }
+        }
+        map = map.mapValues { (id, s) ->
+            if ((s.status == Status.RUNNING || s.status == Status.WAITING_YOU) && id !in runningIds)
+                s.copy(status = Status.KILLED, cards = s.cards.map { if (it.kind == "permission" && it.resolved == null) it.copy(resolved = "expired") else it } +
+                    Card("error", "Interrompida", "O processo do app foi encerrado durante a execução.", false))
+            else s
+        }
+        synchronized(this) { sessions = map + sessions.filterKeys { it in runningIds } }
+        notifyListeners()
+    }
+
+    /**
+     * Conversas: uma sessão e suas retomadas/continuações (mesmo id de sessão do agente) formam um fio.
+     * Chave = id de sessão do agente da raiz, ou o id local enquanto o agente não informou o dele.
+     */
+    fun convKey(s: Session) = s.resumeOf ?: s.agentSessionId ?: s.id
+
+    /** Sessões da conversa, em ordem cronológica. */
+    fun conversation(key: String) = sessions.values.filter { convKey(it) == key }.sortedBy { it.createdMs }
+
+    /** Uma entrada por conversa (a sessão mais recente), mais recentes primeiro. */
+    fun conversations(): List<Pair<String, List<Session>>> =
+        sessions.values.groupBy { convKey(it) }.map { (k, v) -> k to v.sortedBy { it.createdMs } }
+            .sortedByDescending { it.second.last().lastEventMs }
+
+    /** A sessão já foi retomada por outra (evita retomar duas vezes)? */
+    fun wasResumed(s: Session) = s.agentSessionId != null &&
+        sessions.values.any { it.resumeOf == s.agentSessionId && it.createdMs >= s.createdMs }
+
+    /** Tamanho da cadeia de retomadas que termina em `s` (limita a recuperação automática). */
+    fun chainLength(s: Session): Int {
+        var n = 0
+        var cur: Session? = s
+        while (cur?.resumeOf != null && n < 20) {
+            n++
+            cur = sessions.values.firstOrNull { it.agentSessionId == cur!!.resumeOf && it.id != cur!!.id }
+        }
+        return n
+    }
+
+    private fun apply(map: Map<String, Session>, o: JSONObject): Map<String, Session> {
+        val id = o.optString("session")
+        val ts = o.optLong("ts_ms", System.currentTimeMillis())
+        if (o.optString("kind") == "created") {
+            val s = Session(id, o.optString("agent"), o.optString("prompt"), o.optString("cwd"), ts,
+                resumeOf = o.optString("resume_of").takeIf { it.isNotEmpty() && it != "null" },
+                model = o.optString("model").takeIf { it.isNotEmpty() && it != "null" },
+                effort = o.optString("effort").takeIf { it.isNotEmpty() && it != "null" })
+            return map + (id to (map[id] ?: s))
+        }
+        val s = map[id] ?: return map
+        return map + (id to reduce(s, o).copy(lastEventMs = ts))
+    }
+
+    private fun reduce(s: Session, o: JSONObject): Session = when (o.optString("kind")) {
+        "session_started" -> s.copy(agentSessionId = o.optString("agent_session_id").ifEmpty { s.agentSessionId },
+            modelUsed = o.optString("model").takeIf { it.isNotEmpty() && it != "null" } ?: s.modelUsed)
+        "config" -> s.copy(
+            modelUsed = o.optString("model").takeIf { it.isNotEmpty() && it != "null" } ?: s.modelUsed,
+            effortUsed = o.optString("effort").takeIf { it.isNotEmpty() && it != "null" },
+            configConfirmed = o.optBoolean("confirmed"))
+        "message" -> {
+            val text = o.optString("text")
+            val last = s.cards.lastOrNull()
+            if (o.optBoolean("delta") && last?.kind == "message")
+                s.copy(cards = s.cards.dropLast(1) + last.copy(body = last.body + text))
+            else s.copy(cards = s.cards + Card("message", "", text))
+        }
+        "thinking" -> s.copy(cards = s.cards + Card("thinking", "Pensando", o.optString("text")))
+        "tool_call" -> s.copy(cards = s.cards + Card("tool", o.optString("tool"), o.optString("summary")))
+        "tool_result" -> {
+            val idx = s.cards.indexOfLast { it.kind == "tool" }
+            if (idx < 0) s else s.copy(cards = s.cards.toMutableList().also {
+                it[idx] = it[idx].copy(ok = o.optBoolean("ok", true))
+            })
+        }
+        "file_change" -> s.copy(cards = s.cards + Card("file", o.optString("change"), o.optString("path")))
+        "permission_request" -> s.copy(status = Status.WAITING_YOU,
+            cards = s.cards + Card("permission", o.optString("tool"), o.optString("summary"), reqId = o.optString("id")))
+        "permission_resolved" -> {
+            val id = o.optString("id")
+            val cards = s.cards.map { if (it.kind == "permission" && it.reqId == id && it.resolved == null) it.copy(resolved = o.optString("decision")) else it }
+            val stillPending = cards.any { it.kind == "permission" && it.resolved == null }
+            s.copy(cards = cards, status = if (!stillPending && s.status == Status.WAITING_YOU) Status.RUNNING else s.status)
+        }
+        "usage" -> s.copy(tokens = s.tokens + o.optLong("input_tokens") + o.optLong("output_tokens"),
+            costUsd = s.costUsd + o.optDouble("cost_usd", 0.0).let { if (it.isNaN()) 0.0 else it })
+        "finished" -> s.copy(status = if (o.optBoolean("ok")) Status.DONE else Status.FAILED,
+            cards = o.optString("summary").takeIf { it.isNotEmpty() && it != "null" }
+                ?.let { s.cards + Card("summary", "Resultado", it, o.optBoolean("ok")) } ?: s.cards)
+        "killed" -> s.copy(status = Status.KILLED, cards = s.cards.map { if (it.kind == "permission" && it.resolved == null) it.copy(resolved = "expired") else it }) .let { k -> k.copy(
+            cards = k.cards + Card("error", "Processo encerrado", "sinal=${o.opt("signal")} código=${o.opt("exit_code")}", false)) }
+        "stderr" -> s.copy(cards = s.cards + Card("stderr", "stderr", o.optString("line"), false))
+        "raw" -> s.copy(cards = s.cards + Card("raw", "", o.optString("line")))
+        "_ended" -> if (s.status == Status.RUNNING) s.copy(status = Status.DONE) else s
+        else -> s
+    }
+}

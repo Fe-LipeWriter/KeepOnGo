@@ -1,0 +1,35 @@
+[package]
+name = "keepongo-core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "kog"          # CLI de desktop para testar adaptadores sem Android
+path = "src/bin/kog.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["rt-multi-thread", "process", "net", "io-util", "sync", "macros", "time", "fs"] }
+once_cell = "1"
+anyhow = "1"
+libc = "0.2"
+tar = { version = "0.4", default-features = false }
+lzma-rs = "0.3"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[[bin]]
+name = "kogtool"
+path = "src/bin/kogtool.rs"

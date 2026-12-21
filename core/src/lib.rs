@@ -1,0 +1,13 @@
+//! keepongo-core: supervisor de agentes de IA para o KeepOnGo.
+pub mod adapters;
+pub mod event;
+pub mod models;
+pub mod pkg;
+pub mod protocol;
+pub mod proxy;
+pub mod pty;
+pub mod supervisor;
+pub mod toolbox;
+
+#[cfg(target_os = "android")]
+mod jni_bridge;

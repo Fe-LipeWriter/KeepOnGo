@@ -1,0 +1,26 @@
+package dev.keepongo.core
+
+/** Espelho Kotlin de core/src/jni_bridge.rs. */
+object NativeCore {
+    fun interface Listener { fun onEvent(json: String) }
+
+    init { System.loadLibrary("keepongo_core") }
+
+    /** extraEnv: linhas "CHAVE=valor". */
+    external fun init(dataDir: String, path: String, home: String, extraEnv: String, listener: Listener)
+    /** mode: "ask" | "edits" | "auto". Retorna o id da sessão ou "error:<mensagem>". */
+    external fun start(agent: String, prompt: String, cwd: String, resume: String?, mode: String, model: String?, effort: String?): String
+    /** Resposta a um pedido de permissão: decision = "allow" | "always" | "deny". */
+    external fun permission(session: String, requestId: String, decision: String): Boolean
+    /** Catálogo do próprio CLI: {"agent","effortSupported","models":[{"id","name","efforts",…}]} ou "error:…". Bloqueante. */
+    external fun models(agent: String, cwd: String): String
+    external fun stop(session: String): Boolean
+    external fun runningCount(): Int
+    /** Extrai um .deb do Termux relocando caminhos. "ok:<n>" ou "error:<msg>". */
+    external fun installDeb(debPath: String, prefix: String, home: String): String
+
+    /** Comando interativo num PTY (logins oficiais). argv separado por '\u0000'. Id ou "error:<msg>". */
+    external fun ptyStart(argv: String, extraEnv: String, cwd: String): String
+    external fun ptyWrite(id: String, data: String): Boolean
+    external fun ptyKill(id: String): Boolean
+}

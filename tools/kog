@@ -1,0 +1,26 @@
+#!/system/bin/sh
+# Executa um comando no ambiente de desenvolvimento KeepOnGo, com AMBIENTE LIMPO
+# (igual ao que o app usa: toolchain Termux relocada + hooks kogexec).
+# uso: sh tools/kog <comando> [args...]      ex.: sh tools/kog cargo build
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+# Dentro do próprio KeepOnGo o ambiente já é o certo (prefixo, hooks, HOME): só executa.
+if [ "$KOG_PREFIX" = /data/data/dev.keepongo.app/usr ]; then exec "$@"; fi
+K=/data/data/com.vscodroid/kogusr
+LDSO="${KOG_MUSL_LDSO:-$(/system/bin/dirname "$(/system/bin/readlink /data/user/0/com.vscodroid/files/usr/bin/node)")/libldmusl.so}"
+/system/bin/mkdir -p "$K/tmp" /data/data/com.vscodroid/koghome
+exec /system/bin/env -i \
+  HOME=/data/data/com.vscodroid/koghome \
+  PATH="$K/lib/jvm/java-21-openjdk/bin:$K/bin:/system/bin" \
+  PREFIX="$K" KOG_PREFIX="$K" TMPDIR="$K/tmp" LANG=en_US.UTF-8 TERM="${TERM:-dumb}" \
+  SHELL="$K/bin/bash" LD_LIBRARY_PATH="$K/lib" \
+  KOG_HOOK_BIONIC="$HERE/runtime/kogexec/libkogexec.so" \
+  KOG_HOOK_MUSL="$HERE/runtime/kogexec/libkogexec-musl.so" KOG_STATIC_LOADER="$HERE/runtime/kogexec/kogload" \
+  KOG_MUSL_LDSO="$LDSO" KOG_MUSL_LIBPATH="$K/musl/lib" \
+  LD_PRELOAD="$HERE/runtime/kogexec/libkogexec.so" \
+  TERMUX_VERSION=0.118.3 SSL_CERT_FILE="$K/etc/tls/cert.pem" \
+  JAVA_HOME="$K/lib/jvm/java-21-openjdk" ANDROID_JAR=/data/data/com.vscodroid/kogsdk/android.jar \
+  CARGO_HOME=/data/data/com.vscodroid/kogcargo \
+  NPM_CONFIG_PREFIX="$K" NPM_CONFIG_CACHE=/data/data/com.vscodroid/kogcache/npm \
+  NPM_CONFIG_USERCONFIG="$HERE/tools/npmrc" NPM_CONFIG_GLOBALCONFIG=/dev/null NPM_CONFIG_SCRIPT_SHELL="$K/bin/sh" \
+  ${KOG_EXTRA_ENV} \
+  /system/bin/sh -c 'exec "$0" "$@"' "$@"

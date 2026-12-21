@@ -1,0 +1,4 @@
+# npmrc do ambiente KeepOnGo
+fund=false
+audit=false
+update-notifier=false

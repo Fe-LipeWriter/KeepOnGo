@@ -1,0 +1,319 @@
+# Resultados — fase 2: primeiro APK compilado no próprio aparelho
+
+Data: 2026-12-20 · Aparelho: Xiaomi, Android 15 (API 35), aarch64 · Host: VSCodroid (sem root, sem PC)
+
+## 1. Resumo
+
+| Objetivo | Estado |
+|---|---|
+| Compilar sem computador | ✅ Toolchain completa no aparelho (rustc 1.100, kotlinc 2.5, d8, aapt2, apksigner, openjdk 21) |
+| APK instalável | ✅ `build/KeepOnGo.apk` (6,4 MB, assinatura v3 verificada), copiado para `/sdcard/Download/` |
+| Agentes reais no Android | ✅ Claude Code e OpenCode executaram tarefas reais com ferramentas · ⚠️ Gemini e Codex iniciam e reportam erro de autenticação (sem chaves disponíveis para o teste) |
+| Recuperação de sessão interrompida | ✅ Validada com Claude Code: kill -9 no meio da tarefa → evento `killed` → retomada com contexto → tarefa concluída |
+| Execução em segundo plano / tela bloqueada | ⚠️ **Implementada, mas não testada dentro do app.** Instalar o APK e rodar uma tarefa é o próximo passo (roteiro na seção 5) |
+
+## 2. Descobertas técnicas (verificadas neste aparelho)
+
+1. **W^X**: `execve()` de qualquer arquivo no diretório do app é negado (SELinux), inclusive scripts.
+   **`/system/bin/linker64 <elf>` funciona**: o loader do sistema pode mapear ELFs do app.
+2. **Hook `kogexec` (LD_PRELOAD)**: redireciona cada `execve` para o loader certo, interpreta shebangs,
+   reescreve caminhos do Termux e falsifica `/proc/self/exe` (sob `linker64`, ele aponta para o loader, o que fazia o clang
+   procurar headers no lugar errado e o rustc perder o sysroot). Com ele, `bash → cargo → rustc → cc → ld.lld` e
+   `npm → node → postinstall` funcionam sem modificação.
+3. **Relocação por troca de bytes de mesmo tamanho**: `/data/data/com.termux/files/usr` e `/data/data/dev.keepongo.app/usr`
+   têm ambos 31 bytes, então os pacotes `.deb` do Termux funcionam depois da troca no lugar. O clang do Termux espera
+   `<sysroot>/usr/lib`, o que reforça usar um prefixo terminado em `/usr`.
+4. **Três tipos de binário de agente**, cada um com um caminho:
+
+   | Agente | Binário disponível | Como roda |
+   |---|---|---|
+   | Claude Code 2.1.353 | `linux-arm64-musl` (não há build Android no npm) | `ld-musl --preload libkogexec-musl.so` |
+   | OpenCode 1.19.6 | `opencode-linux-arm64-musl` (+ libstdc++/libgcc do Alpine) | idem, com `--library-path` musl |
+   | Gemini CLI 0.74.1 | JS puro | node do Termux (exige `TERMUX_VERSION` por causa do `clipboardy`) |
+   | Codex 0.179.0 | musl **estático** (`ET_EXEC`) | **`kogload`**: carregador ELF em espaço de usuário escrito para isso |
+5. **DNS em processos musl**: musl lê `/etc/resolv.conf`, que não existe no Android (EAI_AGAIN). Solução: um proxy
+   HTTP CONNECT dentro do supervisor Rust, que resolve nomes pelo bionic, com token, porque o loopback é compartilhado entre apps.
+   Os agentes recebem `HTTPS_PROXY`. Antes, o Claude falhava após 10 tentativas; depois, passou a funcionar.
+6. Um processo musl não carrega um hook bionic (`__errno: symbol not found`), e vice-versa. Por isso há duas variantes do hook,
+   que passam o controle uma à outra a cada exec (testado: Claude musl → bash bionic do prefixo, com o hook ativo).
+
+## 3. Testes realizados (reais, neste aparelho)
+
+| # | Teste | Resultado |
+|---|---|---|
+| T1 | `cargo test --release` do núcleo (5 testes: adaptadores + relocação) | ✅ 5/5 |
+| T2 | Ponte JNI compila para `aarch64-linux-android` | ✅ (é o próprio host) |
+| T3 | Claude Code via supervisor: Bash + Write | ✅ eventos `session_started → tool_call → file_change → tool_result → message → usage → finished`; arquivo criado; US$ 0,003 |
+| T4 | Hook dentro do processo musl: o Claude executou `$PREFIX/bin/bash` | ✅ |
+| T5 | Retomada (`--resume`) recupera o contexto | ✅ ("banana") |
+| T6 | **kill -9 do agente no meio de `sleep 25`** | ✅ supervisor emite `killed signal=9` |
+| T7 | Retomada da T6 com o prompt de recuperação automática | ✅ agente verificou o estado, refez o passo e criou `done.txt` |
+| T8 | OpenCode (modelo gratuito) via supervisor: bash + write | ✅ |
+| T9 | Gemini CLI headless sem credencial | ✅ inicia; `finished ok=false "código 41: Please set an Auth method…"` |
+| T10 | Codex headless sem credencial | ✅ inicia via `kogload`; `finished ok=false "Not logged in"` |
+| T11 | APK: `aapt2 dump badging`, `apksigner verify` | ✅ `dev.keepongo.app`, min 29 / target 35, v3 |
+
+Bugs encontrados pelos testes e corrigidos: saída com código de erro era tratada como `killed`, o que levaria a retomadas automáticas em loop
+num erro de autenticação; saída limpa sem evento final era tratada como falha; evento `created` emitido antes da closure
+de emissão; extração silenciosamente incompleta do `ndk-sysroot`.
+
+## 4. O que NÃO foi testado
+
+- **O app instalado.** A instalação exige um toque do usuário (o `am` não é permitido ao VSCodroid). Portanto não foram verificados
+  em execução: a UI, o bootstrap dentro do sandbox do app, o Foreground Service, o WakeLock, o comportamento com a tela bloqueada, o
+  START_STICKY e a retomada automática disparada pelo serviço.
+- Execução de comandos pelo Codex guiada por modelo (sem chave OpenAI). Processos sem hook (Codex é estático) só conseguem executar
+  binários do APK: por isso `bash` vai no APK como `libbash.so`, e `$PREFIX/bin/bash` aponta para ele.
+- Gemini com credencial real.
+
+## 5. Roteiro de validação no aparelho (próximo passo)
+
+1. Instalar `Download/KeepOnGo.apk` (permitir "instalar apps desconhecidos" para o app Arquivos).
+2. Abrir → **Ambiente** → conceder notificações → "Permitir execução contínua" (isenção de bateria).
+   No HyperOS: Ajustes do app → Economia de bateria → **Sem restrições**; ativar **Início automático**.
+3. Marcar Claude Code → **Instalar / atualizar** (baixa cerca de 60 MB de pacotes + cerca de 330 MB do Claude). Acompanhar o log.
+4. Colar `CLAUDE_CODE_OAUTH_TOKEN` (gerado com `claude setup-token`) ou `ANTHROPIC_API_KEY` e reiniciar o app.
+5. Tarefa de teste: *"Rode `for i in $(seq 1 30); do date; sleep 20; done` e depois crie relatorio.txt com o horário final"* (cerca de 10 min).
+   Bloquear a tela imediatamente e não tocar no aparelho. Verificar ao final: a tarefa concluiu e não há lacunas maiores que cerca de 20 s nos horários.
+6. Recuperação: durante uma tarefa, em Ajustes → Apps → KeepOnGo → **Forçar parada**. Reabrir: a sessão deve aparecer
+   como interrompida. Com "Retomar automaticamente", o serviço só volta sozinho se o sistema (e não o usuário) matou o processo.
+   Forçar parada desativa START_STICKY por design do Android, então nesse caso use "Continuar" manualmente.
+
+---
+
+# Fase 3 — login oficial, configuração simplificada e nova identidade visual (v0.3.0)
+
+Data: 2026-12-21 · APK: `Download/KeepOnGo.apk` (5,8 MB; dex 134 KB)
+
+## Login com as contas existentes (sem chave de API)
+Cada agente usa **o próprio fluxo oficial do CLI**, rodando num pseudo-terminal criado pelo núcleo Rust (`core/src/pty.rs`).
+Ele passa pelo supervisor, portanto com os hooks e o proxy de DNS. O app só faz a ponte: abre a página oficial no navegador e, quando o CLI pede, entrega o código colado.
+
+| Agente | Comando oficial | Como conclui | Verificado no aparelho |
+|---|---|---|---|
+| Claude Code | `claude auth login` (assinatura Pro/Max; opção Console) | cola o código mostrado pela claude.ai | URL + pedido de código detectados |
+| Codex | `codex login` | **sozinho**: o navegador do celular chama o servidor de callback do CLI em `127.0.0.1:1455` | URL detectada; servidor sobe |
+| Gemini CLI | `gemini` interativo com `NO_BROWSER=true` + `selectedType=oauth-personal` | cola o código do Google | URL + pedido de código detectados (só funciona com TTY: por isso o PTY) |
+| OpenCode | `opencode auth login` | menu do próprio CLI (ChatGPT, Copilot, Anthropic…) com teclas na tela | menu renderizado corretamente pelo emulador VT |
+
+- A conclusão é detectada pelo **arquivo de credenciais** que cada CLI grava (`~/.claude/.credentials.json`, `~/.codex/auth.json`,
+  `~/.gemini/oauth_creds.json`, `~/.local/share/opencode/auth.json`), e não por interpretação de texto.
+- Durante o login, o **Foreground Service fica ativo**: o usuário vai ao navegador, e sem isso o Android poderia congelar o app
+  e o servidor de callback do Codex.
+- Chaves de API continuam possíveis, mas escondidas em "Avançado".
+- Teste: as saídas reais dos 4 CLIs foram capturadas pelo PTY do supervisor e processadas pelo `Terminal` + detectores no JVM (veja a tabela).
+  **Um login completo não foi feito**: exige suas contas e o navegador.
+
+## Configuração simplificada
+- Tela **Agentes**: um cartão por agente com um único próximo passo (Instalar → Entrar → Conectado), progresso em
+  linguagem simples ("Preparando o ambiente 42%", "Baixando Claude Code…"), sem log técnico (ele fica em Avançado → Registro).
+- **Execução contínua** como checklist (bateria, notificações, retomada automática) e dica específica do fabricante (Xiaomi/Samsung/Huawei).
+- Na primeira abertura, o app vai direto para Agentes; em Tarefas, avisos contextuais ("Conecte um agente", "Permita a execução contínua").
+
+## Identidade visual e desempenho
+- Design system próprio em Views nativas (`ui/Theme.kt`): tema claro/escuro conforme o sistema, cor de destaque em degradê violeta→ciano,
+  cartões arredondados, avatares por agente com indicador "ao vivo", ripple e haptics, ícone adaptativo "»" (com versão monocromática
+  para ícones temáticos) e ícone próprio na barra de status.
+- **Conversas**: a tarefa e todas as continuações/retomadas aparecem num fio só; resposta direta no rodapé (continua a sessão do agente
+  com contexto); retomadas automáticas aparecem como nota discreta; detalhes técnicos (stderr/bruto) ocultos por padrão (menu ⋯).
+- Compositor flutuante com seleção de agente, pasta do projeto (inclui **criar pasta** e **clonar repositório Git**) e sugestões no estado vazio.
+- Desempenho: telas construídas uma vez e listas recicladas (ListView), em vez de reconstruir tudo a cada evento; atualizações de UI
+  coalescidas por quadro; o serviço reavalia notificação/WakeLock no máximo 1x/s; **R8** reduziu o dex de 2,4 MB para 134 KB;
+  a barra de atividade só anima enquanto visível.
+
+## Limitações desta fase
+- **Interface e logins não testados no app instalado** (nenhuma tela foi vista rodando; não há emulador aqui). Há risco de ajustes visuais.
+- Login do Claude: a página pode mostrar o código para copiar ou redirecionar sozinha. Os dois casos são tratados, mas só o primeiro foi observado.
+- O OpenCode exige navegar no menu do CLI com as teclas da tela; é funcional, mas menos polido que os outros.
+- O Gemini usa o modo interativo só para o login; depois de salvar a credencial, o app encerra o CLI.
+- "Sair" no OpenCode apaga todas as credenciais dele (o CLI não tem logout não interativo por provedor).
+- A cópia do código no navegador depende do usuário; o app sugere o conteúdo da área de transferência ao voltar (Android mostra o aviso de colagem).
+
+---
+
+# Fase 3.1 — correção de estabilidade (v0.3.1)
+
+Data: 2026-12-21 · Relato: a v0.3.0 fechava ao abrir; o APK não foi encontrado em Downloads.
+
+## Investigação (testes reais neste aparelho)
+O `logcat` só mostra processos do próprio VSCodroid: **não foi possível ler o crash do KeepOnGo**. Em vez de supor,
+o APK da v0.3.0 foi examinado no **ART real** do Android 15 (`/apex/com.android.art/bin/dalvikvm64`, `dexdump`):
+
+| Verificação | v0.3.0 (R8) | v0.3.1 (d8) |
+|---|---|---|
+| Carga + verificação de todas as classes do app | 69/69 OK | 123/123 OK |
+| Referências externas do dex resolvidas no runtime do aparelho | 528/528 OK¹ | 1338/1338 OK |
+| `dlopen` de `libkeepongo_core.so` / `libkogexec.so` | OK | OK |
+| `NativeCore.<clinit>` + `NativeCore.init` (supervisor Rust, proxy) no ART | OK | OK |
+| Listener JNI `onEvent` presente após R8 | sim (R8 fundiu as lambdas em `Agents$0`) | n/a |
+| R8 sem `-dontwarn` | só faltam `org.jetbrains.annotations.*` (inofensivo) | n/a |
+
+¹ 13 "ausentes" eram falsos positivos do extrator (chamadas de método classificadas como campo); corrigido na v0.3.1.
+
+Tentativa adicional: executar as telas reais fora do app registrando os nativos do framework (`AndroidRuntime::startReg`)
+numa cópia do ART. Isso esbarrou no isolamento de namespaces do linker (`libbase` do ART vs. do sistema) e foi interrompido.
+
+**Conclusão honesta:** a causa raiz **não foi confirmada**. O dex, as referências e a camada nativa foram descartados
+com execução real. O crash está na lógica executada com o framework completo (UI/serviço), que não pode ser reproduzida aqui.
+
+## Correções na v0.3.1
+1. **R8 removido do build padrão** (volta ao `d8`, o pipeline da v0.2, que funcionava). O R8 fica opcional (`USE_R8=1`),
+   e o filtro de log quebrado após ele foi corrigido (`grep` do Android não aceita `\s`).
+2. **Captura de falhas** (`CrashLog` + `App`): qualquer exceção não tratada é gravada em `files/crash.txt` e exportada
+   para **`Download/KeepOnGo-erro.txt`** via MediaStore (sem permissão).
+3. **Abertura protegida**: se a montagem da interface falhar, o app mostra uma tela simples com o erro e o botão "Continuar",
+   em vez de fechar. Uma falha registrada antes também é exibida na abertura seguinte, o que evita loop de crash.
+4. Entrega do APK: a cópia antiga é removida antes de copiar (o arquivo é recriado e reindexado). Verificado no destino:
+   SHA-256 idêntico ao build, `versionName 0.3.1`, assinatura v3 válida, mesmo certificado da v0.3.0 (atualização preserva os dados).
+
+## Limitações
+- Se o crash era causado pelo R8, a v0.3.1 abre normalmente. Se a causa estiver em outro ponto da UI, a v0.3.1
+  **não fecha mais**: mostra o erro e grava `Download/KeepOnGo-erro.txt`, cujo conteúdo permite a correção definitiva.
+- Sem R8, o dex voltou a 2,4 MB (como na v0.2): estabilidade antes de tamanho.
+
+---
+
+# Fase 4 — v0.4.0: correções, permissões interativas, modelos, cópia e pastas do usuário
+
+Data: 2026-12-21 · APK: `Download/KeepOnGo.apk` (SHA-256 `23094d3b…015b9`, mesmo certificado → atualiza preservando dados)
+
+## Causas raiz encontradas
+| Problema | Causa (evidência) | Correção |
+|---|---|---|
+| Crash ao abrir (0.3.x) | `NullPointerException` em `PhoneWindow.getInsetsController()`: `setupWindow()` rodava antes do `setContentView`, quando a DecorView ainda não existe (Xiaomi/Android 15; log do usuário). O R8 era inocente. | `setupWindow()` após `setContentView` e `window.decorView` garantida antes |
+| Login do Codex falha | Reproduzido simulando o callback do navegador: "Token exchange error: error sending request". O proxy funcionava (CONNECT 200 em 67 ms); faltavam **certificados raiz**: o Codex estático procura `/etc/ssl`, inexistente no Android | `SSL_CERT_FILE`/`SSL_CERT_DIR` → `$PREFIX/etc/tls`. Depois disso, `codex login --device-auth` gerou um código real |
+| Gemini sai com código 55 | Reproduzido: "not running in a trusted directory" (folder trust) | `--skip-trust` no lançamento (a pasta é escolhida pelo usuário); validado: o Gemini passa a chegar à API |
+| Git em pastas compartilhadas | Reproduzido: "dubious ownership" (arquivos pertencem ao provedor de mídia) | `~/.gitconfig` com `safe.directory=*` e `core.fileMode=false`; validado: commit criado em `/sdcard/Documents/...` |
+
+## Novas funcionalidades
+- **Permissões interativas**, com o protocolo nativo de cada agente, no núcleo Rust (`core/src/protocol.rs`):
+  Claude Code → protocolo de controle (`--permission-prompt-tool stdio`, `can_use_tool`);
+  Gemini CLI e OpenCode → **ACP** (`session/request_permission`). Cartões com **Permitir / Sempre / Negar** na conversa e
+  **na notificação** (funciona com a tela bloqueada); o agente fica aguardando. Modos: Perguntar / Edições livres / Autonomia total.
+- **Modelos por agente**: lista real lida do CLI (Gemini e OpenCode via ACP), apelidos oficiais do Claude (opus/sonnet/haiku),
+  "Padrão" e "Outro…" para todos (o Codex não oferece listagem não interativa).
+- **Copiar**: "Copiar" em cada resposta, e no menu ⋯ "Copiar conversa inteira" (Markdown) e "Copiar última resposta".
+- **Pastas do usuário**: navegador de pastas (projetos do app + armazenamento interno com "Acesso a todos os arquivos").
+- Codex: login alternativo por **código de dispositivo**, com cópia do código.
+- Mensagens de erro do ACP legíveis (ex.: "API key not valid…" em vez de JSON aninhado).
+
+## Testes realizados (reais, neste aparelho)
+| # | Teste | Resultado |
+|---|---|---|
+| 1 | OpenCode (ACP) via supervisor, modo "perguntar": permitir | ✅ pedido → permitido → arquivo criado |
+| 2 | OpenCode: negar | ✅ agente recebeu "rejected"; arquivo **não** criado |
+| 3 | Claude Code (stdio) via supervisor: permitir | ✅ arquivo criado |
+| 4 | Claude Code: negar | ✅ "O usuário negou…"; agente respondeu NEGADO; arquivo não criado |
+| 5 | Claude Code: aprovação **60 s depois** do pedido | ✅ o agente esperou e concluiu |
+| 6 | Gemini (ACP) em pasta nunca marcada como confiável | ✅ sessão criada, prompt chegou à API (chave falsa → erro legível) |
+| 7 | Descoberta de modelos | ✅ OpenCode 40, Gemini 6 (`auto`, `gemini-3.1-pro-preview`…) |
+| 8 | Claude criando arquivo + `git commit` em `/sdcard/Documents/...` | ✅ (após correção do safe.directory) |
+| 9 | Codex: troca de token com certificados | ✅ device-auth gerou código; ❌ antes da correção |
+| 10 | **Caminho JNI do APK no ART**: `init` → `start(ask)` → `permission(allow)` → fim; `models()` | ✅ com o dex e a `.so` do APK 0.4.0 |
+| 11 | APK: 152/152 classes verificadas no ART; 1358/1358 referências; 10/10 métodos JNI com símbolo; `dlopen` | ✅ |
+| 12 | `cargo test` | ✅ 6/6 |
+
+## NÃO testado (não considerar validado)
+- **A interface no aparelho**: cartões de permissão, botões da notificação, seletores de modelo/modo/pasta, cópia,
+  tela de login do Codex por código. Compilam e as camadas abaixo foram testadas, mas nenhuma tela foi vista rodando.
+- **A correção do crash de abertura** só será confirmada quando você abrir o app (a causa foi identificada pelo seu log).
+- Login completo do Codex e do Gemini com conta real (precisa das suas contas); Gemini executando tarefa real.
+- Concessão de "Acesso a todos os arquivos" e trabalho em pastas compartilhadas **dentro do app** (validado só pelo supervisor no VSCodroid).
+- Codex: sem aprovações interativas (o `codex exec` não oferece); ele sempre age na pasta escolhida.
+
+---
+
+# Fase 5 — v0.5.0: modelos e esforço de raciocínio dinâmicos
+
+Data: 2026-12-21 · APK: `Download/KeepOnGo.apk` (mesmo certificado → atualiza preservando dados)
+
+## Fontes dinâmicas (nada de listas fixas) — `core/src/models.rs`
+| Agente | Modelos (ID exato + nome) | Esforço por modelo | Aplicação na execução | Confirmação |
+|---|---|---|---|---|
+| Claude Code | control_request `initialize` → `models` (`resolvedModel`, `displayName`) | `supportedEffortLevels` (ex.: Opus 4.6 sem `xhigh`; Haiku 4.5 sem esforço) | `--model <id> --effort <nível>` | modelo ecoado no `init`; o esforço **não** é ecoado (só `per_turn_effort_active`); o CLI valida e rejeita valores inválidos |
+| Codex | `codex app-server` → `model/list` (paginado) | `supportedReasoningEfforts` + `defaultReasoningEffort` | `-m <id> -c model_reasoning_effort="<nível>"` | **não verificado** (sem login, o Codex para antes) |
+| Gemini CLI | ACP `session/new` → `models.availableModels` | **não oferecido** pelo CLI (thinking fixo internamente) → o app não mostra opção | `-m <id>` | `currentModelId` ecoado |
+| OpenCode | ACP `configOptions[model]` + `opencode models --verbose` | `variants` do modelo | ACP `session/set_config_option` (model → effort) | `currentValue` ecoado |
+
+## Testes realizados
+| Teste | Resultado |
+|---|---|
+| Catálogo dos 4 agentes pelo supervisor | ✅ Claude 12, Codex 12, Gemini 6, OpenCode 10 modelos, com esforços por modelo |
+| OpenCode `deepseek…free` + `high` | ✅ agente confirmou `effort: high` |
+| OpenCode modelo sem variantes + `high` | ✅ aviso na conversa, esforço padrão (não aplica o que não é suportado) |
+| Gemini `-m gemini-2.5-pro` | ✅ agente confirmou o modelo |
+| Claude `claude-haiku-5-5` + `low` | ✅ modelo confirmado; flag de esforço aceita (valor inválido gera aviso do CLI) |
+| Parser de variantes com saída real do OpenCode | ✅ teste automatizado (`tests/models.rs`) |
+| JNI no ART com o APK: `start(…, effort="max")` → `config confirmed max` → permissão → fim; `models()` | ✅ |
+| APK: 161/161 classes, 1363/1363 referências, 10/10 JNI; `cargo test` 7/7 | ✅ |
+
+Bugs achados e corrigidos nos testes: variantes do OpenCode vazias (stdin em pipe aberto); ordem dos níveis (agora preserva a do CLI).
+
+## Interface (compila; não testada visualmente)
+- Seletor de modelo com **nome + ID exato + descrição**, "Padrão do agente — <modelo>", modelos anteriores no fim, "Atualizar lista" e "Outro…".
+- Seletor de esforço logo após escolher o modelo, **só com os níveis daquele modelo** (rótulo em português + valor exato); chip ⚡ no compositor some quando não há suporte (Gemini, modelos sem variantes).
+- Cabeçalho de cada conversa: "Nome · id-exato · esforço … · confirmado pelo agente | modelo confirmado; esforço solicitado | solicitado". O modelo também aparece na lista de tarefas.
+- Catálogo em cache por 6 h, atualizado em segundo plano.
+
+## Limitações
+- Codex: aplicação do esforço não comprovada sem conta (o argumento é o documentado pelo CLI).
+- Claude: o esforço efetivo não é ecoado pelo CLI; a conversa o indica como "solicitado".
+- Gemini: sem ajuste de esforço (limitação do próprio CLI).
+
+# Fase 6 — autenticação, Antigravity, popovers, troca de modelo na conversa e autossuficiência (v0.6.0)
+
+APK: `/sdcard/Download/KeepOnGo.apk` · versão **0.6.0** · SHA-256 `a141313a…3cf40f98` (idêntico ao do build) · mesmo certificado (`b65f4252…669971`) → instala por cima, com dados e logins preservados.
+
+## Autenticação
+| Item | O que foi feito | Validação |
+|---|---|---|
+| Codex | Login pelo navegador reproduzido com um callback simulado: a rede e os certificados chegam ao endpoint de tokens da OpenAI (401 com código falso, como esperado). Sem a conta não dá para fechar o ciclo. Reforços: abre o **navegador padrão** (evita que um app como o do ChatGPT capture `auth.openai.com`); campo para **colar o endereço de retorno** (`localhost:1455/...`), que o app entrega ao CLI; mensagem **real** do CLI na falha, com dica; atalho para o código de dispositivo; a base do runtime se **completa sozinha** (certificados/curl) em instalações antigas | ✅ fluxo até o endpoint de tokens; ✅ `--device-auth` gera código; ❌ login completo (precisa da sua conta) |
+| OpenCode | Login **nativo**: lista de provedores (catálogo do próprio OpenCode, com busca e "conectado ✓"); `opencode auth login -p <provedor>`; as perguntas do CLI viram **opções nativas** e **campo de chave com Colar**; a chave vai para o CLI, que grava `auth.json` | ✅ chave gravada pelo CLI no fluxo por PTY; ✅ parser no ART com a saída real (menu da OpenAI com 3 métodos; chave da Anthropic marcada como secreta); ❌ telas não vistas |
+| Antigravity | Ver abaixo | |
+
+## Antigravity (substitui o Gemini CLI)
+| Verificação | Resultado |
+|---|---|
+| Build oficial para Android no manifesto do instalador do Google (`android_arm64`, v1.6.1) | ✅ SHA-512 confere; ELF bionic (`/system/bin/linker64`, NDK r29) |
+| Executa pelo hook do KeepOnGo (`--version`, `--help`) | ✅ |
+| `antigravity acp`: `initialize` | ✅ `loadSession`, retomada, permissões; métodos de login: conta Google, chave Gemini, Agent Platform |
+| `session/new` sem login | ✅ "Authentication required" → mensagem amigável; o supervisor encerra sem retomar em loop |
+| Login oficial `antigravity login --no-browser` | ✅ mostra a URL do Google e pede o código (mesmo fluxo de colar código do app); sucesso confirmado por `login --status` |
+| Instalador do app (manifesto → download → SHA-512 → extração → `bin/antigravity`) | ✅ executado no prefixo de desenvolvimento |
+| Modelos, esforço e tarefa real | ❌ exigem login com sua conta; o catálogo é lido do ACP e o esforço só aparece se o agente expuser a opção |
+
+## Modelo e esforço
+| Teste | Resultado |
+|---|---|
+| Claude: Haiku → **Sonnet + low** na mesma conversa (`--resume`) | ✅ mesmo ID de sessão; respondeu a palavra combinada no turno anterior; modelo confirmado |
+| OpenCode: big-pickle → **deepseek + high** na mesma conversa (`session/load`) | ✅ mesmo ID de sessão; respondeu a cor combinada antes; `config confirmed high` |
+| OpenCode: esforço não oferecido (big-pickle + high) | ✅ **recusado sem executar**, com explicação (antes caía no padrão) |
+| Retomada automática | usa exatamente o modelo/esforço da execução interrompida (antes podia herdar o padrão global) |
+
+## Autossuficiência
+| Ferramenta (via `pkg`, mesmo mecanismo do app) | Resultado |
+|---|---|
+| `pkg install jq` → executar → `pkg remove jq` | ✅ dependências resolvidas, binário funcional, arquivos removidos |
+| Git (init/commit/log), Node.js, clang (C), Rust (`cargo new` + `cargo run`), Java 21, aapt2, d8, curl | ✅ |
+| Python 3.14 + venv + `pip install` | ✅ após incluir `python-ensurepip-wheels` no conjunto (o Termux remove o wheel do pip) |
+| make | ✅ |
+| Go, Kotlin CLI (`kotlinc -version` falha no jansi/glibc, mas compila o app), cmake, Ruby, PHP | ⚠️ não testados nesta fase (Go 219 MB) ou só parcialmente |
+
+**Bug de runtime encontrado e corrigido:** executar programas por caminho relativo (`./hello`, `target/debug/app`) falhava ("expected absolute path"), porque o `linker64` exige caminho absoluto. Isso quebrava `make`, `cargo run` e scripts de build. O hook agora prefixa o diretório atual.
+
+Interface: seção **Ferramentas de desenvolvimento** em Agentes (conjuntos com tamanho, instalar/remover em segundo plano). Os agentes recebem uma dica quando falta um comando ("instale com: pkg install python").
+
+**Compilar o próprio KeepOnGo dentro do KeepOnGo:** `tools/build-apk.sh`, `tools/kog` e `runtime/kogexec/build.sh` detectam o prefixo do app e reaproveitam as bibliotecas musl do APK instalado. Pré-requisitos: `pkg install rust c android python`; `android.jar` e `debug.keystore` em `~/.kogsdk/` (copie a keystore atual para manter a mesma assinatura). O build no VSCodroid continua funcionando (o APK entregue saiu dele). **Não executado dentro do app** (exige o APK instalado).
+
+## Interface (compila; ❌ não vista rodando)
+- Popovers compactos para modelo, esforço e permissões: abrem com escala/fade a partir do chip e fecham ao escolher.
+- Modelo: nome + ID + descrição, "Versões anteriores", "Atualizar lista", "Outro identificador…". Um modelo que sumiu da lista do agente fica marcado ⚠ e **mantido** até você trocar.
+- Troca de modelo cujo esforço atual não existe → o popover pede o novo nível; fechar sem escolher não muda nada.
+- Conversa: chips **"Próxima mensagem: ◆ modelo ⚡ esforço"** acima da resposta (destacados quando diferentes do turno anterior); menu ⋯ em popover (copiar conversa, última resposta, pasta; detalhes técnicos).
+- Menu ⋯ dos agentes em popover (sair da conta em vermelho, separado).
+
+## Verificações do APK
+- ART: **225/225** classes carregam e verificam; parser do OpenCode com saída real; lista de agentes `claude codex antigravity opencode`; nome legado "Gemini CLI" para conversas antigas.
+- 10/10 símbolos JNI; `libkogtool.so` no APK; `cargo test` ok (incluindo o teste com saída real do OpenCode).
+
+Erros meus encontrados e corrigidos durante a fase: ordem de declaração (instalador do Antigravity), `set -e` no script de build, testes iniciais que não passavam as variáveis pelo `env -i` do `tools/kog` (refeitos).
