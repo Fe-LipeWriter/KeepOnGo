@@ -32,11 +32,12 @@ impl Adapter for Claude {
                 }
             }
             Some("assistant") | Some("user") => {
+                let is_assistant = s(v, "type") == Some("assistant");
                 let content = v.pointer("/message/content").and_then(Value::as_array);
                 for c in content.into_iter().flatten() {
                     match s(c, "type") {
-                        Some("text") => out.push(E::Message { text: s(c, "text").unwrap_or("").into(), delta: false }),
-                        Some("thinking") => out.push(E::Thinking { text: s(c, "thinking").unwrap_or("").into() }),
+                        Some("text") if is_assistant => out.push(E::Message { text: s(c, "text").unwrap_or("").into(), delta: false }),
+                        Some("thinking") if is_assistant => out.push(E::Thinking { text: s(c, "thinking").unwrap_or("").into() }),
                         Some("tool_use") => {
                             let input = c.get("input").cloned().unwrap_or(Value::Null);
                             let tool = s(c, "name").unwrap_or("?").to_string();
@@ -69,10 +70,34 @@ impl Adapter for Claude {
                     });
                 }
                 let ok = !v.get("is_error").and_then(Value::as_bool).unwrap_or(false);
-                out.push(E::Finished { ok, summary: s(v, "result").map(|r| clip(r, 500)) });
+                // `result` repete a resposta final: vai INTEIRO (sem corte), para a UI reconhecer a repetição.
+                // Cortá-lo em 500 caracteres (até a 0.7.1) criava uma cópia truncada da resposta na conversa
+                // e na cópia ("Copiar última resposta"). Erros continuam com limite, só para resumo.
+                out.push(E::Finished { ok, summary: s(v, "result").map(|r| if ok { r.to_string() } else { clip(r, 2000) }) });
             }
             _ => {}
         }
         out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    /// Regressão JBR-002/003: resposta longa (com acentos e emoji) não pode ser cortada.
+    #[test]
+    fn long_result_is_not_clipped() {
+        let text: String = (0..4000).map(|i| ["á", "b", "ç", "🙂", " "][i % 5]).collect();
+        let ev = Claude.parse_line(&json!({ "type": "result", "is_error": false, "result": text }));
+        match ev.last() {
+            Some(E::Finished { ok: true, summary: Some(s) }) => assert_eq!(s, &text),
+            other => panic!("inesperado: {other:?}"),
+        }
+        let msg = Claude.parse_line(&json!({ "type": "assistant", "message": { "content": [{ "type": "text", "text": text }] } }));
+        assert_eq!(msg, vec![E::Message { text: text.clone(), delta: false }]);
+        let user_echo = Claude.parse_line(&json!({ "type": "user", "message": { "content": [{ "type": "text", "text": "prompt" }] } }));
+        assert!(user_echo.is_empty());
     }
 }

@@ -104,7 +104,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         val last = chain.lastOrNull()
         val items = arrayListOf(
             MenuItem("Copiar conversa inteira", "Pedidos, respostas e ações em Markdown") { copy("Conversa copiada", transcript()) },
-            MenuItem("Copiar última resposta") { items.lastOrNull { x -> x is Item.Msg }?.let { m -> copy("Resposta copiada", (m as Item.Msg).text) } },
+            MenuItem("Copiar última resposta") { this@SessionScreen.items.lastOrNull { x -> x is Item.Msg }?.let { m -> copy("Resposta copiada", (m as Item.Msg).text) } },
             MenuItem(if (showDetails) "Ocultar detalhes técnicos" else "Mostrar detalhes técnicos", "Saída bruta e erros do agente") { showDetails = !showDetails; update() },
         )
         if (last != null) items.add(0, MenuItem("Permissões: ${Pickers.modeLabel(Pickers.convMode(a, key, last))}",
@@ -219,7 +219,8 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             var lastMsg: String? = null
             for (c in s.cards) when (c.kind) {
                 "message" -> if (c.body.isNotBlank()) { out += Item.Msg(c.body.trim()); lastMsg = c.body.trim() }
-                "summary" -> if (c.body.trim() != lastMsg && c.body.isNotBlank()) out += Item.Msg(c.body.trim())
+                // Eco da resposta final (inteiro, ou cortado em logs da 0.7.1): não duplica nem trunca
+                "summary" -> if (c.body.isNotBlank() && !Replies.isEcho(c.body, lastMsg)) out += Item.Msg(c.body.trim())
                 "thinking" -> if (c.body.isNotBlank()) out += Item.Thought(c.body.trim())
                 "tool" -> out += Item.Tool(toolTitle(c.title), c.body, c.ok, toolIcon(c.title))
                 "file" -> out += Item.Tool("Arquivo ${verb(c.title)}", c.body.substringAfterLast('/'), true, "✎")

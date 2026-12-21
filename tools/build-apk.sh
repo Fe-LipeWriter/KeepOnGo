@@ -11,7 +11,7 @@ INAPP=0; [ "$KOG_PREFIX" = /data/data/dev.keepongo.app/usr ] && INAPP=1
 K=${KOG_PREFIX:-/data/data/com.vscodroid/kogusr}
 SDK=${KOG_SDK:-$( [ $INAPP = 1 ] && echo "$HOME/.kogsdk" || echo /data/data/com.vscodroid/kogsdk)}
 NATIVE=$(dirname "${KOG_MUSL_LDSO:-/nenhum/libldmusl.so}")
-PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.1
+PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.2
 mkdir -p "$OUT"; rm -rf "$OUT/classes" "$OUT/dex" "$OUT/lib"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/lib/arm64-v8a"
 
 echo "== 1/6 runtime nativo (hooks, loaders, bash)"
@@ -38,9 +38,10 @@ open(sys.argv[1], "wb").write(d)
 PY
 
 echo "== 2/6 núcleo Rust"
-(cd "$ROOT/core" && sh "$KOG" cargo build --release --lib --bin kogtool)
-cp "$ROOT/core/target/release/libkeepongo_core.so" "$OUT/lib/arm64-v8a/"
-cp "$ROOT/core/target/release/kogtool" "$OUT/lib/arm64-v8a/libkogtool.so"
+TARGET_DIR="${CARGO_TARGET_DIR:-$( [ $INAPP = 1 ] && echo "$HOME/tmp/kog-target" || echo "$ROOT/core/target" )}"
+(cd "$ROOT/core" && CARGO_TARGET_DIR="$TARGET_DIR" sh "$KOG" cargo build --release --lib --bin kogtool)
+cp "$TARGET_DIR/release/libkeepongo_core.so" "$OUT/lib/arm64-v8a/"
+cp "$TARGET_DIR/release/kogtool" "$OUT/lib/arm64-v8a/libkogtool.so"
 sh "$KOG" llvm-strip "$OUT/lib/arm64-v8a/libkeepongo_core.so" 2>/dev/null || true
 
 echo "== 3/6 Kotlin"
