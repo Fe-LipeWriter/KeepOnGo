@@ -385,3 +385,39 @@ Reprodução: com `SHELL` apontando para um link quebrado para `libbash.so`, o C
 | APK: 244/244 classes no ART | ✅ |
 | Codex e Antigravity executando comandos | ❌ não testável sem login. O Codex depende do mesmo link do bash, agora religado |
 | Religação dentro do app após uma atualização real | ❌ não testável aqui (exige instalar por cima no aparelho). Verifique ao instalar a 0.7.1: o primeiro comando do Claude deve funcionar |
+
+---
+
+# Fase 8 — v0.7.2: regularização do repositório, assinatura original e integridade das respostas
+
+Data: 2026-12-21 · APK: `/sdcard/Download/KeepOnGo.apk` (`dev.keepongo.app`, versionName **0.7.2**, versionCode `179785355`)
+
+## Transferência e histórico
+- `SHA256SUMS.txt` conferido: `KeepOnGo-historico.bundle`, `debug.keystore`, `alteracoes-antigravity.patch` e `novos-arquivos.tar` — **4/4 OK**.
+- Histórico restaurado do bundle em `master`: `07fada0` (v0.6.0), `193334e` (v0.7.0), `3adadae` (v0.7.1); tags `v0.6.0`, `v0.7.0` e `v0.7.1`. `git fsck --full` sem erros; `origin` removido.
+- Ramificação `_dev` criada a partir de `v0.7.1`; `master` permaneceu em `3adadae` (sem integração).
+- Alterações pendentes da KOG-009 preservadas e commitadas em `a2bbd23`:
+  - `core/src/adapters/claude.rs`: resposta final inteira + teste de regressão;
+  - `android/.../ui/SessionScreen.kt`: ajuste da conversa;
+  - `android/.../core/Replies.kt` e `tools/tests/RepliesTest.kt`: novos;
+  - `tools/build-apk.sh`: versão 0.7.2 e alvo em `$HOME/tmp/kog-target`.
+  - `.gitignore` e `README.md` da raiz já existiam e foram mantidos; `libkogexec-musl.so` teve só o bit de permissão alterado (conteúdo idêntico).
+- Pasta `_transferencia/` removida antes do commit; nenhum keystore, bundle ou patch entrou no repositório.
+
+## Chave de assinatura original
+- Chave original transferida para `~/.kogsdk/debug.keystore` (permissão `600`), alias `kog`. Nenhuma chave nova foi gerada.
+- SHA-256 do certificado: `B6:5F:42:52:8D:DA:AC:0E:3D:FE:F7:29:33:2F:55:5A:43:B7:D0:B1:FA:60:7E:CB:D9:57:13:1A:C4:66:99:71`
+  (`b65f42528ddaac0e3dfef729332f555a43b7d0b1fa607ecbd957131ac4669971`) — idêntico ao das versões anteriores (0.6.0, 0.7.0 e 0.7.1).
+
+## Testes e build
+| Verificação | Resultado |
+|---|---|
+| `cargo test --release` (núcleo) | ✅ 9/9 (lib 4 + adapters 4 + models 1), incluindo `long_result_is_not_clipped` |
+| `RepliesTest.kt` na JVM (7 verificações) | ✅ 7/7, `TUDO OK` |
+| `tools/build-apk.sh` dentro do KeepOnGo | ✅ build 6/6 concluído |
+| Assinatura do APK (`apksigner verify`) | ✅ v3 válida, certificado `b65f4252…669971` (compatível com versões anteriores) |
+| Conteúdo do APK | ✅ `dev.keepongo.app`, `versionName 0.7.2`, `targetSdkVersion 35` |
+| SHA-256 do `build/KeepOnGo.apk` | `654c095ff5e96fc381cd638637cdd70357bad1117bf0fa5bbd0b0273004222c2` |
+| Cópia em `/sdcard/Download/KeepOnGo.apk` | ✅ SHA-256, versão e certificado idênticos ao build |
+
+O APK em Downloads que estava assinado com a chave provisória incorreta foi substituído somente após a confirmação do certificado original. Nada foi publicado e a ramificação `_dev` não foi integrada a `master`.
