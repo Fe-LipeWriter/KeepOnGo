@@ -43,13 +43,13 @@ class QuotaRingView(private val a: MainActivity) : View(a) {
             anim?.cancel()
             targetPercent = null
             shownPercent = 0f
-            contentDescription = if (isLoading) "Consultando cota" else "Cota indisponível"
+            contentDescription = if (isLoading) tr("Consultando cota") else tr("Cota indisponível")
             invalidate()
             return
         }
         val prev = if (targetPercent != null) shownPercent else 0f
         targetPercent = next
-        contentDescription = "Cota consumida: ${next.roundToInt()}%"
+        contentDescription = tr("Cota consumida: {0}%", I18n.num(next.roundToInt()))
         if (kotlin.math.abs(next - prev) < 0.5f) {
             shownPercent = next
             invalidate()
@@ -121,12 +121,12 @@ class QuotaDetailPanel(private val a: MainActivity) {
         // Cabeçalho: plano (só quando confiável) + estado da leitura + botão atualizar
         root.addView(a.hbox().apply {
             gravity = Gravity.CENTER_VERTICAL
-            val title = if (snap?.plan != null) "${snap.plan} · Cota" else "Cota · ${spec.name}"
+            val title = if (snap?.plan != null) tr("{0} · Cota", snap.plan) else tr("Cota · {0}", spec.name)
             val ageText = when {
-                loading -> "atualizando…"
-                snap == null || !snap.available -> "indisponível"
-                snap.isStale(now, QuotaStore.TTL_MS) -> "desatualizado · ${QuotaLogic.formatAge(snap.fetchedMs, now)}"
-                else -> "atualizado ${QuotaLogic.formatAge(snap.fetchedMs, now)}"
+                loading -> tr("atualizando…")
+                snap == null || !snap.available -> tr("indisponível")
+                snap.isStale(now, QuotaStore.TTL_MS) -> tr("desatualizado · {0}", QuotaLogic.formatAge(snap.fetchedMs, now))
+                else -> tr("atualizado {0}", QuotaLogic.formatAge(snap.fetchedMs, now))
             }
             addView(a.vbox().apply {
                 addView(a.text(title, T.Label))
@@ -135,10 +135,10 @@ class QuotaDetailPanel(private val a: MainActivity) {
             }, lp(0, WRAP, 1f))
             addView(IconView(a, Icon.REFRESH, Ui.p.accent, 18).apply {
                 background = a.touchable(null, 999f)
-                contentDescription = "Atualizar cota"
+                contentDescription = tr("Atualizar cota")
                 onTap {
                     if (spec.id == "claude") {
-                        Toast.makeText(a, "A cota do Claude atualiza automaticamente durante as tarefas", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(a, tr("A cota do Claude atualiza automaticamente durante as tarefas"), Toast.LENGTH_SHORT).show()
                     } else {
                         QuotaStore.refresh(a, spec.id, force = true)
                     }
@@ -147,7 +147,7 @@ class QuotaDetailPanel(private val a: MainActivity) {
         })
 
         if (snap == null || !snap.available || snap.groups.isEmpty()) {
-            val msg = snap?.error ?: if (spec.id == "claude") "Será exibida após executar uma tarefa" else "Sem dados de cota disponíveis"
+            val msg = snap?.error?.let { QuotaLogic.displayError(it) } ?: if (spec.id == "claude") tr("Será exibida após executar uma tarefa") else tr("Sem dados de cota disponíveis")
             root.addView(a.text(msg, T.Caption, Ui.p.muted), lp().margins(t = a.dp(8)))
             return
         }
@@ -166,9 +166,9 @@ class QuotaDetailPanel(private val a: MainActivity) {
                 val reset = QuotaLogic.formatReset(w.resetsAtMs, now)
                 root.addView(a.vbox().apply {
                     addView(a.hbox().apply {
-                        addView(a.text(w.label, T.Caption, Ui.p.text), lp(0, WRAP, 1f))
+                        addView(a.text(QuotaLogic.displayLabel(w), T.Caption, Ui.p.text), lp(0, WRAP, 1f))
                         val right = buildString {
-                            append("$pct% usado")
+                            append(tr("{0}% usado", I18n.num(pct)))
                             if (reset != null) append(" · ").append(reset)
                         }
                         addView(a.text(right, T.Caption, Ui.p.muted))

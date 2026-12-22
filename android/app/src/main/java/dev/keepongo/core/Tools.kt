@@ -39,14 +39,14 @@ object Tools {
     /** Instala/remove em segundo plano (o serviço em primeiro plano mantém o processo vivo). */
     fun run(ctx: Context, verb: String, pack: String) {
         if (busy != null) return
-        busy = pack; lastError = null; lastLine = if (verb == "install") "Preparando…" else "Removendo…"; changed()
+        busy = pack; lastError = null; lastLine = if (verb == "install") tr("Preparando…") else tr("Removendo…"); changed()
         dev.keepongo.service.AgentService.keepAlive(ctx)
         Thread {
             val tail = ArrayList<String>()
             val code = runCatching {
                 Runtime.shell(ctx, "pkg $verb $pack 2>&1") { l -> lastLine = l; tail.add(l); if (tail.size > 6) tail.removeAt(0); changed() }
             }.getOrDefault(-1)
-            if (code != 0) lastError = tail.lastOrNull { it.isNotBlank() } ?: "falhou (código $code)"
+            if (code != 0) lastError = tail.lastOrNull { it.isNotBlank() } ?: tr("falhou (código {0})", code)
             busy = null
             runCatching { load(ctx) }
             changed()

@@ -1,5 +1,8 @@
 package dev.keepongo.ui
 
+import dev.keepongo.core.tr
+import dev.keepongo.core.trn
+import dev.keepongo.core.I18n
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -29,7 +32,7 @@ class AttachBar(private val a: MainActivity, private val target: String) {
 
     /** Botão de anexo (abre o seletor de documentos do Android, várias seleções). */
     fun button(sizeDp: Int = 40): View = IconView(a, Icon.ATTACH, Ui.p.muted, 22).apply {
-        contentDescription = "Anexar arquivos"
+        contentDescription = tr("Anexar arquivos")
         background = a.touchable(null, 999f)
         onTap { a.pickFiles(target) }
     }
@@ -58,7 +61,7 @@ class AttachBar(private val a: MainActivity, private val target: String) {
                 addView(a.text(Attachments.kind(x.mime, x.name) + " · " + Attachments.human(x.size), T.Caption, Ui.p.muted, lines = 1))
             })
             addView(IconView(a, Icon.CLOSE, Ui.p.muted, 14).apply {
-                contentDescription = "Remover ${x.name}"
+                contentDescription = tr("Remover {0}", x.name)
                 background = a.touchable(null, 999f)
                 onTap { FileStage.release(a, listOf(x)); items.remove(x); render(); onChange() }
             }, LinearLayout.LayoutParams(a.dp(32), a.dp(32)).margins(l = a.dp(4)))
@@ -102,26 +105,26 @@ object FileStage {
         if (list.isEmpty()) return Result.success("")
         Attachments.prune(root())
         val dir = File(root(), "${System.currentTimeMillis()}-${(1000..9999).random()}")
-        if (!dir.mkdirs()) return Result.failure(IllegalStateException("não foi possível criar a pasta de anexos"))
+        if (!dir.mkdirs()) return Result.failure(IllegalStateException(tr("não foi possível criar a pasta de anexos")))
         val names = Attachments.uniqueNames(list.map { it.name })
         val staged = ArrayList<Pair<File, Attachment>>()
         for ((i, x) in list.withIndex()) {
             val f = File(dir, names[i])
             val err = runCatching {
-                val input = ctx.contentResolver.openInputStream(Uri.parse(x.uri)) ?: error("indisponível")
+                val input = ctx.contentResolver.openInputStream(Uri.parse(x.uri)) ?: error(tr("indisponível"))
                 input.use { inp -> f.outputStream().use { out ->
                     val buf = ByteArray(64 * 1024); var total = 0L
                     while (true) {
                         val n = inp.read(buf); if (n < 0) break
                         total += n
-                        if (total > Attachments.MAX_BYTES) error("maior que ${Attachments.human(Attachments.MAX_BYTES)}")
+                        if (total > Attachments.MAX_BYTES) error(tr("maior que {0}", Attachments.human(Attachments.MAX_BYTES)))
                         out.write(buf, 0, n)
                     }
                 } }
             }.exceptionOrNull()
             if (err != null) {
                 dir.deleteRecursively()
-                val why = when (err) { is SecurityException -> "sem permissão de leitura (escolha de novo)"; is java.io.FileNotFoundException -> "arquivo indisponível ou removido"; else -> err.message ?: "erro de leitura" }
+                val why = when (err) { is SecurityException -> tr("sem permissão de leitura (escolha de novo)"); is java.io.FileNotFoundException -> tr("arquivo indisponível ou removido"); else -> err.message ?: tr("erro de leitura") }
                 return Result.failure(IllegalStateException("\"${x.name}\": $why"))
             }
             staged += f to x.copy(name = names[i])
@@ -133,12 +136,12 @@ object FileStage {
     fun sendWith(a: MainActivity, bar: AttachBar, go: (String) -> Unit) {
         val list = bar.items.toList()
         if (list.isEmpty()) { go(""); return }
-        Toast.makeText(a, "Preparando ${list.size} ${if (list.size == 1) "anexo" else "anexos"}…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(a, trn(list.size, "Preparando {0} anexo…", "Preparando {0} anexos…"), Toast.LENGTH_SHORT).show()
         Thread {
             val r = stage(a, list)
             a.runOnUiThread {
                 r.fold(onSuccess = { lines -> go(lines); bar.clear() },
-                    onFailure = { e -> Toast.makeText(a, "Anexo não enviado: ${e.message}. A mensagem não foi enviada.", Toast.LENGTH_LONG).show() })
+                    onFailure = { e -> Toast.makeText(a, tr("Anexo não enviado: {0}. A mensagem não foi enviada.", e.message), Toast.LENGTH_LONG).show() })
             }
         }.start()
     }

@@ -1,0 +1,454 @@
+# KeepOnGo · catálogo es · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	"{0}" no está disponible en este modelo. Elige un nivel:
+5 horas	5 horas
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	OpenAI rechazó el código (caducado o ya usado). Inténtalo de nuevo.
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	La clave se guarda solo en este dispositivo, en el archivo de credenciales del propio OpenCode.
+A conversa será movida para a nova pasta.	La conversación se moverá a la nueva carpeta.
+A cota do Claude atualiza automaticamente durante as tarefas	La cuota de Claude se actualiza automáticamente durante las tareas
+A execução, o contexto e o histórico não mudam	La ejecución, el contexto y el historial no cambian
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	La carpeta está vacía y se eliminará. No se borrará ninguna conversación.
+A tarefa falhou.	La tarea falló.
+Abrir	Abrir
+Abrir ajuste	Abrir ajuste
+Abrir ajustes do app	Abrir ajustes de la app
+Abrir o assistente do OpenCode	Abrir el asistente de OpenCode
+Abrir pasta	Abrir carpeta
+Abrir página de login	Abrir página de inicio de sesión
+Abrir página de novo	Abrir la página de nuevo
+Acesso às suas pastas	Acceso a tus carpetas
+Adicionar provedor	Añadir proveedor
+Agente	Agente
+Agentes	Agentes
+Agentes concluíram	Los agentes terminaron
+Agentes em execução	Agentes en ejecución
+Aguardando seu login	Esperando tu inicio de sesión
+Aguarde a instalação atual	Espera a que termine la instalación actual
+Ajustes:	Ajustes:
+Alterar	Cambiar
+Alto	Alto
+Ambiente: {0}	Entorno: {0}
+Analise os arquivos anexados.	Analiza los archivos adjuntos.
+Anexar arquivos	Adjuntar archivos
+Anexo não enviado: {0}. A mensagem não foi enviada.	Adjunto no enviado: {0}. El mensaje no se envió.
+Anexos: {0}	Adjuntos: {0}
+Aplica na hora, inclusive a pedidos pendentes	Se aplica al momento, incluso a solicitudes pendientes
+Aprovado pelo modo de permissões	Aprobado por el modo de permisos
+Armazenamento	Almacenamiento
+Armazenamento interno	Almacenamiento interno
+Armazenamento interno (permitir acesso)	Almacenamiento interno (permitir acceso)
+Arquivo	Archivo
+Arquivo criado	Archivo creado
+Arquivo editado	Archivo editado
+Arquivo removido	Archivo eliminado
+Arquivos	Archivos
+As conversas voltam para a lista principal	Las conversaciones vuelven a la lista principal
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	Las suscripciones (ChatGPT, Copilot) inician sesión en el navegador; las demás piden una clave de API.
+Ativar	Activar
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	Activa el inicio de sesión con código de dispositivo en los ajustes de seguridad de ChatGPT, o usa el inicio de sesión en el navegador.
+Atualizar agente	Actualizar agente
+Atualizar cota	Actualizar cuota
+Atualizar lista	Actualizar lista
+Atualizar níveis de esforço	Actualizar niveles de esfuerzo
+Atualmente: {0}	Actualmente: {0}
+Autonomia	Autonomía
+Autonomia total	Autonomía total
+Autorize o acesso na página oficial.	Autoriza el acceso en la página oficial.
+Avançado	Avanzado
+Baixa a versão mais recente	Descarga la versión más reciente
+Baixa para {0}	Descarga en {0}
+Baixando {0}…	Descargando {0}…
+Baixo	Bajo
+Bateria sem restrições	Batería sin restricciones
+Busca no código	Búsqueda en el código
+Buscar (ex.: {0})	Buscar (p. ej.: {0})
+Buscar sessões	Buscar sesiones
+Caminho copiado	Ruta copiada
+Cancelar	Cancelar
+Chaves de API (opcional)	Claves de API (opcional)
+Clonando {0}…	Clonando {0}…
+Clonar	Clonar
+Clonar repositório Git	Clonar repositorio Git
+Colar	Pegar
+Cole a chave aqui	Pega la clave aquí
+Cole o código aqui	Pega el código aquí
+Cole o código de autorização.	Pega el código de autorización.
+Cole o endereço que começa com {0}	Pega la dirección que empieza por {0}
+Cole sua chave de API	Pega tu clave de API
+Comando	Comando
+Como entrar?	¿Cómo quieres iniciar sesión?
+Compactado	Comprimido
+Conclua o login no navegador e volte ao app	Termina de iniciar sesión en el navegador y vuelve a la app
+Concluir com o endereço colado	Terminar con la dirección pegada
+Conclusões e alertas	Finalizaciones y alertas
+Conectado	Conectado
+Conectado · pronto para trabalhar	Conectado · listo para trabajar
+Conectar provedor ao {0}	Conectar un proveedor a {0}
+Conecte um agente para começar	Conecta un agente para empezar
+Configurar	Configurar
+Configurações	Configuración
+Confirmar	Confirmar
+Consultando cota	Consultando la cuota
+Consultando {0}…	Consultando {0}…
+Conta do Console	Cuenta de Console
+Continuar	Continuar
+Conversa copiada	Conversación copiada
+Conversa movida para "{0}"	Conversación movida a "{0}"
+Conversa movida para a lista principal	Conversación movida a la lista principal
+Conversa na lista principal	Conversación en la lista principal
+Copiar	Copiar
+Copiar conversa inteira	Copiar toda la conversación
+Copiar código e abrir página	Copiar código y abrir página
+Copiar pasta do projeto	Copiar carpeta del proyecto
+Copiar última resposta	Copiar última respuesta
+Cota consumida: {0}%	Cuota consumida: {0}%
+Cota indisponível	Cuota no disponible
+Cota indisponível para esta chave	Cuota no disponible para esta clave
+Cota · {0}	Cuota · {0}
+Criar	Crear
+Criar e mover	Crear y mover
+Crie um README claro	Crea un README claro
+Código	Código
+Delegue uma tarefa e acompanhe daqui	Delega una tarea y síguela desde aquí
+Depois de autorizar, copie o código mostrado e volte para cá.	Después de autorizar, copia el código que aparece y vuelve aquí.
+Depois de autorizar, volte para cá. A conexão termina sozinha.	Después de autorizar, vuelve aquí. La conexión termina sola.
+Depois de autorizar, volte para cá: a conexão termina sozinha.	Después de autorizar, vuelve aquí: la conexión termina sola.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	Describe la tarea como se la explicarías a alguien del equipo. El agente trabaja solo, incluso con la pantalla bloqueada, y avisa cuando termina.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	Describe la tarea como se la explicarías a alguien del equipo. El agente trabaja solo, incluso con el móvil en el bolsillo, y avisa cuando termina.
+Descreva a tarefa…	Describe la tarea…
+Detalhes	Detalles
+Digitar chave de API	Escribir clave de API
+Digite e confirme	Escribe y confirma
+Digite este código na página da OpenAI:	Escribe este código en la página de OpenAI:
+Disponível apenas para assinatura OpenCode Go	Disponible solo con la suscripción OpenCode Go
+Disponível depois de instalar o primeiro agente.	Disponible después de instalar el primer agente.
+Documento	Documento
+Edita arquivos sozinho; pergunta antes de rodar comandos	Edita archivos por su cuenta; pregunta antes de ejecutar comandos
+Edição	Edición
+Edições livres	Ediciones libres
+Ele aparece na página depois que você autoriza o acesso.	Aparece en la página después de que autorizas el acceso.
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	Es válido durante 15 minutos. Si la página dice que el inicio de sesión con código está desactivado, activa "Autorización con código de dispositivo" en los ajustes de seguridad de ChatGPT.
+Encerra a execução; os arquivos do projeto ficam	Detiene la ejecución; los archivos del proyecto se conservan
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	Detiene el agente sin reanudarlo. Los archivos del proyecto se conservan
+Encontre e corrija bugs óbvios	Encuentra y corrige errores evidentes
+Entrar	Iniciar sesión
+Entrar com código de dispositivo	Iniciar sesión con código de dispositivo
+Entrar com outra conta	Iniciar sesión con otra cuenta
+Entrar no {0}	Iniciar sesión en {0}
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	Inicia sesión con las cuentas y suscripciones que ya usas. Los agentes se ejecutan aquí, en tu móvil.
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	Inicia sesión con tu cuenta de Claude, ChatGPT o Google. Lleva un minuto.
+Entregando ao Codex…	Entregando a Codex…
+Enviar	Enviar
+Escolha o esforço para este modelo (ou use o padrão):	Elige el esfuerzo para este modelo (o usa el predeterminado):
+Escolha o provedor	Elige el proveedor
+Escolha uma pasta ou crie uma nova	Elige una carpeta o crea una nueva
+Escolher pasta…	Elegir carpeta…
+Escreva testes para as funções principais	Escribe pruebas para las funciones principales
+Esforço definido pelo modelo	Esfuerzo definido por el modelo
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	Esfuerzo del modelo: {0}. Se eliminará el ajuste separado "{1}".
+Esforço padrão	Esfuerzo predeterminado
+Esforço · {0}	Esfuerzo · {0}
+Esforço: {0}	Esfuerzo: {0}
+Esforço: {0} (no modelo)	Esfuerzo: {0} (en el modelo)
+Espaço	Espacio
+Este modelo	Este modelo
+Este modelo não oferece níveis de esforço	Este modelo no ofrece niveles de esfuerzo
+Este modelo traz o esforço no próprio identificador	Este modelo lleva el esfuerzo en su propio identificador
+Excluir	Eliminar
+Excluir a pasta "{0}"?	¿Eliminar la carpeta "{0}"?
+Excluir conversa	Eliminar conversación
+Excluir esta conversa?	¿Eliminar esta conversación?
+Excluir pasta	Eliminar carpeta
+Execução contínua	Ejecución continua
+Expirou (o agente foi encerrado antes da resposta)	Caducó (el agente se detuvo antes de la respuesta)
+Explique a estrutura deste projeto	Explica la estructura de este proyecto
+Falha ao clonar: {0}	Error al clonar: {0}
+Falha ao iniciar agente	No se pudo iniciar el agente
+Falha ao preparar o ambiente: {0}	No se pudo preparar el entorno: {0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	Error de red al comunicarse con OpenAI. Comprueba la conexión e inténtalo de nuevo.
+Falha: {0}	Error: {0}
+Fechar	Cerrar
+Ferramentas de desenvolvimento	Herramientas de desarrollo
+ID do modelo	ID del modelo
+Idioma	Idioma
+Idioma do sistema	Idioma del sistema
+Imagem	Imagen
+Iniciando…	Iniciando…
+Instalado · falta entrar na sua conta	Instalado · falta iniciar sesión en tu cuenta
+Instalado · {0}	Instalado · {0}
+Instalando…	Instalando…
+Instalar	Instalar
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	Instala solo lo que usan tus proyectos. Los agentes también pueden instalar por su cuenta con el comando {0} (p. ej.: {1}).
+Interrompida	Interrumpida
+Leitura	Lectura
+Lista de conversas	Lista de conversaciones
+Lista informada pelo próprio agente	Lista proporcionada por el propio agente
+Login cancelado.	Inicio de sesión cancelado.
+Mais opções	Más opciones
+Mantenha os agentes trabalhando	Mantén a los agentes trabajando
+Manter o modelo atual	Mantener el modelo actual
+Mensal	Mensual
+Modelo	Modelo
+Modelo padrão	Modelo predeterminado
+Modelo padrão do agente	Modelo predeterminado del agente
+Modelo · {0}	Modelo · {0}
+Modelo: {0}	Modelo: {0}
+Mostrar detalhes técnicos	Mostrar detalles técnicos
+Mover conversa	Mover conversación
+Mover esta conversa para uma pasta ou retirar	Mover esta conversación a una carpeta o sacarla
+Mover, retirar ou criar pasta · também: segure e arraste	Mover, sacar o crear carpeta · también: mantén pulsado y arrastra
+Muda agora, sem interromper	Cambia ahora, sin interrumpir
+Muda agora, sem interromper a tarefa	Cambia ahora, sin interrumpir la tarea
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	Solo cambia la etiqueta en la lista; la ejecución, el contexto y el historial continúan.
+Muda só o rótulo; histórico e execução continuam.	Solo cambia la etiqueta; el historial y la ejecución continúan.
+Muito alto	Muy alto
+Máximo	Máximo
+Médio	Medio
+Mínimo	Mínimo
+Na fila…	En cola…
+Nada encontrado	No se encontró nada
+Nada é perguntado — use em pastas que você confia	No se pregunta nada: úsalo en carpetas de confianza
+Negado	Denegado
+Negar	Denegar
+Nenhum agente trabalhando agora	Ningún agente trabajando ahora
+Nenhum navegador encontrado	No se encontró ningún navegador
+Nenhum provedor encontrado.	No se encontró ningún proveedor.
+Nenhum seletor de arquivos disponível neste aparelho	No hay un selector de archivos disponible en este dispositivo
+Nenhuma	Ninguna
+Nenhuma conversa corresponde à busca.	Ninguna conversación coincide con la búsqueda.
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	En este dispositivo (ColorOS/OxygenOS): en Uso de batería de la app, permite la actividad en segundo plano y el inicio automático.
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	En este dispositivo (Huawei/Honor): en Inicio de apps, gestiona {0} manualmente y permite la ejecución en segundo plano.
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	En este dispositivo (Samsung): en Batería de la app, elige "Sin restricciones" y quita {0} de "Apps en suspensión".
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	En este dispositivo (Xiaomi/HyperOS): en Información de la app, activa "Inicio automático" y elige "Sin restricciones" en Ahorro de batería.
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	En este dispositivo (vivo): en Batería, permite el consumo alto en segundo plano para {0}.
+Nome	Nombre
+Nome da conversa	Nombre de la conversación
+Nome da nova pasta	Nombre de la nueva carpeta
+Nome da pasta	Nombre de la carpeta
+Notificações	Notificaciones
+Nova	Nueva
+Nova pasta	Nueva carpeta
+Nova pasta aqui	Nueva carpeta aquí
+Nova pasta…	Nueva carpeta…
+Nova tarefa	Nueva tarea
+Novo arquivo	Archivo nuevo
+Não aparece mais na lista do agente · mantido até você trocar	Ya no aparece en la lista del agente · se mantiene hasta que lo cambies
+Não foi possível concluir: {0}	No se pudo completar: {0}
+Não foi possível consultar: {0}	No se pudo consultar: {0}
+Não foi possível entrar.	No se pudo iniciar sesión.
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	No se pudo instalar {0}. Comprueba la conexión e inténtalo de nuevo.
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	No se pudieron leer los proveedores de OpenCode. Comprueba la conexión.
+Níveis de esforço do modelo escolhido	Niveles de esfuerzo del modelo elegido
+O Android exige "Acesso a todos os arquivos"	Android exige "Acceso a todos los archivos"
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	En modo no interactivo, Codex no pide aprobaciones: siempre actúa dentro de la carpeta elegida.
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	Codex no pide aprobaciones durante la ejecución: el modo se aplica desde el próximo mensaje
+O KeepOnGo encontrou um erro	KeepOnGo encontró un error
+O agente está esperando você permitir ou negar uma ação	El agente espera que permitas o deniegues una acción
+O agente está trabalhando…	El agente está trabajando…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	El agente se detendrá y no se reanudará. El historial de esta conversación se borrará de la app; los archivos del proyecto no se borran.
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	El agente se detendrá y no se reanudará. Los archivos del proyecto no se borran.
+O esforço "{0}" deixaria de valer.	El esfuerzo "{0}" dejaría de aplicarse.
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	El historial de esta conversación se borrará de la app; los archivos del proyecto no se borran.
+O nome muda só na lista do app.	El nombre solo cambia en la lista de la app.
+O organizador de pastas de sessões é separado.	El organizador de carpetas de sesiones es independiente.
+O processo do app foi encerrado durante a execução.	El proceso de la app se cerró durante la ejecución.
+O que vamos construir?	¿Qué vamos a construir?
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	La respuesta vino de un inicio de sesión anterior. Toca "Intentar de nuevo" y usa solo la página abierta ahora.
+O valor exato aceito pelo agente.	El valor exacto que acepta el agente.
+Ocultar detalhes técnicos	Ocultar detalles técnicos
+Ok	Aceptar
+Onde o agente vai trabalhar?	¿Dónde trabajará el agente?
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI, Copilot, Anthropic, clave de API…
+Organiza conversas dentro do app; não move arquivos do projeto.	Organiza las conversaciones dentro de la app; no mueve archivos del proyecto.
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	Los agentes responden en el idioma en que escribas; esta opción solo cambia la interfaz.
+Os agentes seguem com a tela bloqueada	Los agentes siguen con la pantalla bloqueada
+Os arquivos do projeto ficam	Los archivos del proyecto se conservan
+Os arquivos do projeto não são apagados.	Los archivos del proyecto no se borran.
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	Los detalles se guardaron en {0}. Tus datos y sesiones se conservan.
+Outro identificador de modelo	Otro identificador de modelo
+Outro identificador…	Otro identificador…
+Padrão do agente	Predeterminado del agente
+Padrão do modelo	Predeterminado del modelo
+Padrão · {0}	Predeterminado · {0}
+Para as próximas mensagens	Para los próximos mensajes
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	Para que los agentes trabajen en carpetas fuera de la app (p. ej.: Documentos, Proyectos), Android exige el permiso "Acceso a todos los archivos". Los agentes solo tocan la carpeta que elijas.
+Parar	Detener
+Parar tudo	Detener todo
+Pasta	Carpeta
+Pasta "{0}" criada	Carpeta "{0}" creada
+Pasta do projeto	Carpeta del proyecto
+Pasta excluída · conversas preservadas	Carpeta eliminada · conversaciones conservadas
+Pasta: {0}	Carpeta: {0}
+Pedidos de permissão	Solicitudes de permiso
+Pedidos, respostas e ações em Markdown	Solicitudes, respuestas y acciones en Markdown
+Pensando	Pensando
+Perguntar	Preguntar
+Perguntar antes de agir	Preguntar antes de actuar
+Permissão ({0}): {1}	Permiso ({0}): {1}
+Permissão pedida · {0}	Permiso solicitado · {0}
+Permissões	Permisos
+Permissões desta conversa	Permisos de esta conversación
+Permissões dos agentes	Permisos de los agentes
+Permissões para novas tarefas	Permisos para tareas nuevas
+Permissões: {0}	Permisos: {0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	Permite la ejecución continua para que las tareas no se detengan con la pantalla bloqueada.
+Permitido	Permitido
+Permitido nesta sessão	Permitido en esta sesión
+Permitir	Permitir
+Persistente	Persistente
+Pesquisa web	Búsqueda web
+Plano	Plan
+Preparando o ambiente	Preparando el entorno
+Preparando o ambiente…	Preparando el entorno…
+Preparando o login oficial…	Preparando el inicio de sesión oficial…
+Preparando {0}	Preparando {0}
+Preparando…	Preparando…
+Processo encerrado	Proceso finalizado
+Progresso, conclusões e retomadas	Progreso, finalizaciones y reanudaciones
+Projetos do app ou armazenamento interno	Proyectos de la app o almacenamiento interno
+Projetos do {0}	Proyectos de {0}
+Pronto	Listo
+Próxima mensagem:	Próximo mensaje:
+Página web	Página web
+Registro do ambiente	Registro del entorno
+Registro técnico do ambiente	Registro técnico del entorno
+Removendo…	Eliminando…
+Remover	Eliminar
+Remover "{0}" e usar o padrão	Quitar "{0}" y usar el predeterminado
+Remover ajuste separado e usar o padrão	Quitar el ajuste separado y usar el predeterminado
+Remover {0}	Quitar {0}
+Renomear	Renombrar
+Renomear conversa	Renombrar conversación
+Renomear pasta	Renombrar carpeta
+Responder ou pedir mais…	Responde o pide más…
+Resposta copiada	Respuesta copiada
+Resposta inesperada do OpenCode Go	Respuesta inesperada de OpenCode Go
+Resultado	Resultado
+Retomada automaticamente após interrupção	Reanudada automáticamente tras una interrupción
+Retomar tarefas interrompidas	Reanudar tareas interrumpidas
+Sair da conta	Cerrar sesión
+Sair de todos os provedores	Cerrar sesión en todos los proveedores
+Salvando…	Guardando…
+Salvar	Guardar
+Saída bruta e erros do agente	Salida sin procesar y errores del agente
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	Si el navegador muestra "no se puede acceder a localhost", copia la dirección de la barra (empieza por {0}) y pégala abajo.
+Se o sistema encerrar um agente, ele continua sozinho	Si el sistema detiene un agente, continúa por su cuenta
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	Si los agentes se detienen con la pantalla bloqueada, abre los ajustes de la app y permite la ejecución en segundo plano sin restricciones de batería. Algunos fabricantes tienen su propio ahorro de energía, con nombres diferentes.
+Sem dados de cota disponíveis	No hay datos de cuota disponibles
+Sem pasta (lista principal)	Sin carpeta (lista principal)
+Sem raciocínio	Sin razonamiento
+Semanal	Semanal
+Sempre	Siempre
+Será exibida após executar uma tarefa	Se mostrará después de ejecutar una tarea
+Sessão retomada automaticamente	Sesión reanudada automáticamente
+Sobre	Acerca de
+Sua assinatura Claude Pro ou Max	Tu suscripción Claude Pro o Max
+Sua conta ChatGPT Plus, Pro ou Team	Tu cuenta ChatGPT Plus, Pro o Team
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	Tu cuenta de Google (Google AI Pro, Ultra o gratuita)
+Subagente	Subagente
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	Solo si no quieres iniciar sesión con tu cuenta. Tienen prioridad sobre el inicio de sesión.
+Tarefas	Tareas
+Tentar de novo	Intentar de nuevo
+Tente novamente.	Inténtalo de nuevo.
+Texto	Texto
+Tipo de conta do GitHub	Tipo de cuenta de GitHub
+Toque para ver os resultados	Toca para ver los resultados
+Troca para a próxima mensagem; histórico e contexto continuam	Cambia para el próximo mensaje; el historial y el contexto continúan
+Trocar e usar o modelo como está	Cambiar y usar el modelo tal cual
+Trocar e usar o padrão do modelo	Cambiar y usar el predeterminado del modelo
+URL do repositório	URL del repositorio
+Ultra	Ultra
+Usar	Usar
+Usar código	Usar código
+Usar esta pasta	Usar esta carpeta
+Use ChatGPT, Copilot, Claude e outros provedores	Usa ChatGPT, Copilot, Claude y otros proveedores
+Vale para as próximas mensagens	Se aplica a los próximos mensajes
+Vazio	Vacío
+Ver as conversas guardadas aqui	Ver las conversaciones guardadas aquí
+Verificando…	Verificando…
+Versão {0}	Versión {0}
+Versões anteriores	Versiones anteriores
+Você	Tú
+Você aprova comandos e edições (também pela notificação)	Apruebas comandos y ediciones (también desde la notificación)
+Volta para a lista principal	Vuelve a la lista principal
+Voltar	Atrás
+Vídeo	Vídeo
+agora	ahora
+aguardando você	esperándote
+arquivo indisponível ou removido	archivo no disponible o eliminado
+atualizado {0}	actualizado {0}
+atualizando…	actualizando…
+concluída	completada
+conectado	conectado
+configurar	configurar
+confirmado pelo agente	confirmado por el agente
+desatualizado · {0}	desactualizado · {0}
+erro de leitura	error de lectura
+esforço gerenciado pelo {0}	esfuerzo gestionado por {0}
+esforço no modelo	esfuerzo en el modelo
+esforço padrão do modelo	esfuerzo predeterminado del modelo
+esforço {0} (definido pelo modelo)	esfuerzo {0} (definido por el modelo)
+esforço {0} ({1})	esfuerzo {0} ({1})
+falhou	falló
+falhou (código {0})	falló (código {0})
+há {0} d	hace {0} d
+há {0} h	hace {0} h
+há {0} min	hace {0} min
+indisponível	no disponible
+interrompida	interrumpida
+maior que {0}	mayor que {0}
+modelo confirmado	modelo confirmado
+modelo confirmado; esforço solicitado	modelo confirmado; esfuerzo solicitado
+não foi possível criar a pasta de anexos	no se pudo crear la carpeta de adjuntos
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	Codex ya no está esperando ({0}). Toca Intentar de nuevo.
+o Codex respondeu {0}: {1}	Codex respondió {0}: {1}
+pendente	pendiente
+renova agora	se renueva ahora
+renova em {0} d {1} h	se renueva en {0} d {1} h
+renova em {0} h {1} min	se renueva en {0} h {1} min
+renova em {0} min	se renueva en {0} min
+retomando	reanudando
+selecionado	seleccionado
+sem ajuste de esforço	sin ajuste de esfuerzo
+sem leitura	sin lectura
+sem permissão de leitura (escolha de novo)	sin permiso de lectura (elige de nuevo)
+solicitado	solicitado
+tamanho desconhecido	tamaño desconocido
+trabalhando	trabajando
+{0} aguardando você	{0} esperándote
+{0} começou a trabalhar	{0} empezó a trabajar
+{0} já pode trabalhar com a sua conta.	{0} ya puede trabajar con tu cuenta.
+{0} não oferece ajuste de esforço	{0} no ofrece ajuste de esfuerzo
+{0} níveis	{0} niveles
+{0} pede permissão: {1}	{0} pide permiso: {1}
+{0} pronto	{0} listo
+{0} tokens	{0} tokens
+{0} trabalhando	{0} trabajando
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	{0} usa {1} en su propio identificador; no hay un nivel separado que enviar.
+{0} · Cota	{0} · Cuota
+{0} · alterar modo	{0} · cambiar modo
+{0} · aplicado agora	{0} · aplicado ahora
+{0} · vale a partir da próxima mensagem	{0} · se aplica desde el próximo mensaje
+{0}%	{0}%
+{0}% usado	{0}% usado
+Áudio	Audio
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#one	La conversación vuelve a la lista principal. No se borrará ninguna sesión, historial ni archivo del proyecto.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#many	Las {0} conversaciones vuelven a la lista principal. No se borrará ninguna sesión, historial ni archivo del proyecto.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	Las {0} conversaciones vuelven a la lista principal. No se borrará ninguna sesión, historial ni archivo del proyecto.
+Preparando {0} anexos…#one	Preparando {0} adjunto…
+Preparando {0} anexos…#many	Preparando {0} adjuntos…
+Preparando {0} anexos…#other	Preparando {0} adjuntos…
+{0} agentes trabalhando#one	{0} agente trabajando
+{0} agentes trabalhando#many	{0} agentes trabajando
+{0} agentes trabalhando#other	{0} agentes trabajando
+{0} agentes trabalhando · continuam com a tela bloqueada#one	{0} agente trabajando · sigue con la pantalla bloqueada
+{0} agentes trabalhando · continuam com a tela bloqueada#many	{0} agentes trabajando · siguen con la pantalla bloqueada
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0} agentes trabajando · siguen con la pantalla bloqueada
+{0} arquivos#one	{0} archivo
+{0} arquivos#many	{0} archivos
+{0} arquivos#other	{0} archivos
+{0} ações#one	{0} acción
+{0} ações#many	{0} acciones
+{0} ações#other	{0} acciones
+{0} conversas#one	{0} conversación
+{0} conversas#many	{0} conversaciones
+{0} conversas#other	{0} conversaciones

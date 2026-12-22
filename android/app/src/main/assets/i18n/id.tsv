@@ -1,0 +1,440 @@
+# KeepOnGo · catálogo id · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	"{0}" tidak tersedia di model ini. Pilih level:
+5 horas	5 jam
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	OpenAI menolak kode (kedaluwarsa atau sudah dipakai). Coba lagi.
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	Kunci hanya disimpan di perangkat ini, dalam file kredensial milik OpenCode sendiri.
+A conversa será movida para a nova pasta.	Percakapan akan dipindahkan ke folder baru.
+A cota do Claude atualiza automaticamente durante as tarefas	Kuota Claude diperbarui otomatis selama tugas berjalan
+A execução, o contexto e o histórico não mudam	Eksekusi, konteks, dan riwayat tidak berubah
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	Folder kosong dan akan dihapus. Tidak ada percakapan yang dihapus.
+A tarefa falhou.	Tugas gagal.
+Abrir	Buka
+Abrir ajuste	Buka pengaturan
+Abrir ajustes do app	Buka pengaturan aplikasi
+Abrir o assistente do OpenCode	Buka asisten OpenCode
+Abrir pasta	Buka folder
+Abrir página de login	Buka halaman masuk
+Abrir página de novo	Buka halaman lagi
+Acesso às suas pastas	Akses ke folder Anda
+Adicionar provedor	Tambahkan penyedia
+Agente	Agen
+Agentes	Agen
+Agentes concluíram	Agen selesai
+Agentes em execução	Agen yang berjalan
+Aguardando seu login	Menunggu Anda masuk
+Aguarde a instalação atual	Tunggu hingga instalasi saat ini selesai
+Ajustes:	Pengaturan:
+Alterar	Ubah
+Alto	Tinggi
+Ambiente: {0}	Lingkungan: {0}
+Analise os arquivos anexados.	Analisis file yang dilampirkan.
+Anexar arquivos	Lampirkan file
+Anexo não enviado: {0}. A mensagem não foi enviada.	Lampiran tidak terkirim: {0}. Pesan tidak dikirim.
+Anexos: {0}	Lampiran: {0}
+Aplica na hora, inclusive a pedidos pendentes	Langsung berlaku, termasuk untuk permintaan yang tertunda
+Aprovado pelo modo de permissões	Disetujui oleh mode izin
+Armazenamento	Penyimpanan
+Armazenamento interno	Penyimpanan internal
+Armazenamento interno (permitir acesso)	Penyimpanan internal (izinkan akses)
+Arquivo	File
+Arquivo criado	File dibuat
+Arquivo editado	File diedit
+Arquivo removido	File dihapus
+Arquivos	File
+As conversas voltam para a lista principal	Percakapan kembali ke daftar utama
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	Langganan (ChatGPT, Copilot) masuk lewat browser; penyedia lain memerlukan kunci API.
+Ativar	Aktifkan
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	Aktifkan masuk dengan kode perangkat di pengaturan keamanan ChatGPT, atau gunakan masuk lewat browser.
+Atualizar agente	Perbarui agen
+Atualizar cota	Muat ulang kuota
+Atualizar lista	Muat ulang daftar
+Atualizar níveis de esforço	Muat ulang level upaya
+Atualmente: {0}	Saat ini: {0}
+Autonomia	Otonomi
+Autonomia total	Otonomi penuh
+Autorize o acesso na página oficial.	Izinkan akses di halaman resmi.
+Avançado	Lanjutan
+Baixa a versão mais recente	Mengunduh versi terbaru
+Baixa para {0}	Mengunduh ke {0}
+Baixando {0}…	Mengunduh {0}…
+Baixo	Rendah
+Bateria sem restrições	Baterai tanpa batasan
+Busca no código	Pencarian kode
+Buscar (ex.: {0})	Cari (mis.: {0})
+Buscar sessões	Cari sesi
+Caminho copiado	Jalur disalin
+Cancelar	Batal
+Chaves de API (opcional)	Kunci API (opsional)
+Clonando {0}…	Meng-clone {0}…
+Clonar	Clone
+Clonar repositório Git	Clone repositori Git
+Colar	Tempel
+Cole a chave aqui	Tempel kunci di sini
+Cole o código aqui	Tempel kode di sini
+Cole o código de autorização.	Tempel kode otorisasi.
+Cole o endereço que começa com {0}	Tempel alamat yang diawali {0}
+Cole sua chave de API	Tempel kunci API Anda
+Comando	Perintah
+Como entrar?	Bagaimana Anda ingin masuk?
+Compactado	Arsip
+Conclua o login no navegador e volte ao app	Selesaikan proses masuk di browser lalu kembali ke aplikasi
+Concluir com o endereço colado	Selesaikan dengan alamat yang ditempel
+Conclusões e alertas	Penyelesaian dan peringatan
+Conectado	Terhubung
+Conectado · pronto para trabalhar	Terhubung · siap bekerja
+Conectar provedor ao {0}	Hubungkan penyedia ke {0}
+Conecte um agente para começar	Hubungkan agen untuk memulai
+Configurar	Siapkan
+Configurações	Pengaturan
+Confirmar	Konfirmasi
+Consultando cota	Memeriksa kuota
+Consultando {0}…	Memeriksa {0}…
+Conta do Console	Akun Console
+Continuar	Lanjutkan
+Conversa copiada	Percakapan disalin
+Conversa movida para "{0}"	Percakapan dipindahkan ke "{0}"
+Conversa movida para a lista principal	Percakapan dipindahkan ke daftar utama
+Conversa na lista principal	Percakapan di daftar utama
+Copiar	Salin
+Copiar conversa inteira	Salin seluruh percakapan
+Copiar código e abrir página	Salin kode dan buka halaman
+Copiar pasta do projeto	Salin folder proyek
+Copiar última resposta	Salin balasan terakhir
+Cota consumida: {0}%	Kuota terpakai: {0}%
+Cota indisponível	Kuota tidak tersedia
+Cota indisponível para esta chave	Kuota tidak tersedia untuk kunci ini
+Cota · {0}	Kuota · {0}
+Criar	Buat
+Criar e mover	Buat dan pindahkan
+Crie um README claro	Tulis README yang jelas
+Código	Kode
+Delegue uma tarefa e acompanhe daqui	Delegasikan tugas dan pantau dari sini
+Depois de autorizar, copie o código mostrado e volte para cá.	Setelah mengizinkan, salin kode yang ditampilkan lalu kembali ke sini.
+Depois de autorizar, volte para cá. A conexão termina sozinha.	Setelah mengizinkan, kembali ke sini. Koneksi akan selesai dengan sendirinya.
+Depois de autorizar, volte para cá: a conexão termina sozinha.	Setelah mengizinkan, kembali ke sini: koneksi akan selesai dengan sendirinya.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	Jelaskan tugas seperti kepada rekan tim. Agen bekerja sendiri, bahkan saat layar terkunci, dan memberi tahu saat selesai.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	Jelaskan tugas seperti kepada rekan tim. Agen bekerja sendiri, bahkan saat ponsel di saku, dan memberi tahu saat selesai.
+Descreva a tarefa…	Jelaskan tugasnya…
+Detalhes	Detail
+Digitar chave de API	Ketik kunci API
+Digite e confirme	Ketik lalu konfirmasi
+Digite este código na página da OpenAI:	Masukkan kode ini di halaman OpenAI:
+Disponível apenas para assinatura OpenCode Go	Hanya tersedia untuk langganan OpenCode Go
+Disponível depois de instalar o primeiro agente.	Tersedia setelah memasang agen pertama.
+Documento	Dokumen
+Edita arquivos sozinho; pergunta antes de rodar comandos	Mengedit file sendiri; bertanya sebelum menjalankan perintah
+Edição	Edit
+Edições livres	Edit bebas
+Ele aparece na página depois que você autoriza o acesso.	Kode muncul di halaman setelah Anda mengizinkan akses.
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	Berlaku selama 15 menit. Jika halaman menyatakan masuk dengan kode dinonaktifkan, aktifkan "Otorisasi kode perangkat" di pengaturan keamanan ChatGPT.
+Encerra a execução; os arquivos do projeto ficam	Menghentikan eksekusi; file proyek tetap ada
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	Menghentikan agen tanpa melanjutkan. File proyek tetap ada
+Encontre e corrija bugs óbvios	Temukan dan perbaiki bug yang jelas
+Entrar	Masuk
+Entrar com código de dispositivo	Masuk dengan kode perangkat
+Entrar com outra conta	Masuk dengan akun lain
+Entrar no {0}	Masuk ke {0}
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	Masuk dengan akun dan langganan yang sudah Anda gunakan. Agen berjalan di sini, di ponsel Anda.
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	Masuk dengan akun Claude, ChatGPT, atau Google Anda. Hanya butuh satu menit.
+Entregando ao Codex…	Menyerahkan ke Codex…
+Enviar	Kirim
+Escolha o esforço para este modelo (ou use o padrão):	Pilih upaya untuk model ini (atau gunakan default):
+Escolha o provedor	Pilih penyedia
+Escolha uma pasta ou crie uma nova	Pilih folder atau buat yang baru
+Escolher pasta…	Pilih folder…
+Escreva testes para as funções principais	Tulis pengujian untuk fungsi utama
+Esforço definido pelo modelo	Upaya ditentukan oleh model
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	Upaya model: {0}. Pengaturan terpisah "{1}" akan dihapus.
+Esforço padrão	Upaya default
+Esforço · {0}	Upaya · {0}
+Esforço: {0}	Upaya: {0}
+Esforço: {0} (no modelo)	Upaya: {0} (dalam model)
+Espaço	Spasi
+Este modelo	Model ini
+Este modelo não oferece níveis de esforço	Model ini tidak menyediakan level upaya
+Este modelo traz o esforço no próprio identificador	Model ini menyertakan upaya dalam pengenalnya sendiri
+Excluir	Hapus
+Excluir a pasta "{0}"?	Hapus folder "{0}"?
+Excluir conversa	Hapus percakapan
+Excluir esta conversa?	Hapus percakapan ini?
+Excluir pasta	Hapus folder
+Execução contínua	Eksekusi berkelanjutan
+Expirou (o agente foi encerrado antes da resposta)	Kedaluwarsa (agen dihentikan sebelum membalas)
+Explique a estrutura deste projeto	Jelaskan struktur proyek ini
+Falha ao clonar: {0}	Clone gagal: {0}
+Falha ao iniciar agente	Gagal memulai agen
+Falha ao preparar o ambiente: {0}	Gagal menyiapkan lingkungan: {0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	Kesalahan jaringan saat menghubungi OpenAI. Periksa koneksi lalu coba lagi.
+Falha: {0}	Gagal: {0}
+Fechar	Tutup
+Ferramentas de desenvolvimento	Alat pengembangan
+ID do modelo	ID model
+Idioma	Bahasa
+Idioma do sistema	Bahasa sistem
+Imagem	Gambar
+Iniciando…	Memulai…
+Instalado · falta entrar na sua conta	Terpasang · belum masuk ke akun Anda
+Instalado · {0}	Terpasang · {0}
+Instalando…	Memasang…
+Instalar	Pasang
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	Pasang hanya yang digunakan proyek Anda. Agen juga bisa memasang sendiri dengan perintah {0} (mis.: {1}).
+Interrompida	Terhenti
+Leitura	Baca
+Lista de conversas	Daftar percakapan
+Lista informada pelo próprio agente	Daftar yang diberikan oleh agen sendiri
+Login cancelado.	Proses masuk dibatalkan.
+Mais opções	Opsi lainnya
+Mantenha os agentes trabalhando	Biarkan agen tetap bekerja
+Manter o modelo atual	Pertahankan model saat ini
+Mensal	Bulanan
+Modelo	Model
+Modelo padrão	Model default
+Modelo padrão do agente	Model default agen
+Modelo · {0}	Model · {0}
+Modelo: {0}	Model: {0}
+Mostrar detalhes técnicos	Tampilkan detail teknis
+Mover conversa	Pindahkan percakapan
+Mover esta conversa para uma pasta ou retirar	Pindahkan percakapan ini ke folder atau keluarkan
+Mover, retirar ou criar pasta · também: segure e arraste	Pindahkan, keluarkan, atau buat folder · juga: tekan lama dan seret
+Muda agora, sem interromper	Berubah sekarang, tanpa menghentikan
+Muda agora, sem interromper a tarefa	Berubah sekarang, tanpa menghentikan tugas
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	Hanya mengubah label di daftar; eksekusi, konteks, dan riwayat tetap berjalan.
+Muda só o rótulo; histórico e execução continuam.	Hanya mengubah label; riwayat dan eksekusi tetap berjalan.
+Muito alto	Sangat tinggi
+Máximo	Maksimum
+Médio	Sedang
+Mínimo	Minimal
+Na fila…	Dalam antrean…
+Nada encontrado	Tidak ada hasil
+Nada é perguntado — use em pastas que você confia	Tidak ada yang ditanyakan — gunakan di folder yang Anda percayai
+Negado	Ditolak
+Negar	Tolak
+Nenhum agente trabalhando agora	Tidak ada agen yang bekerja saat ini
+Nenhum navegador encontrado	Browser tidak ditemukan
+Nenhum provedor encontrado.	Penyedia tidak ditemukan.
+Nenhum seletor de arquivos disponível neste aparelho	Tidak ada pemilih file di perangkat ini
+Nenhuma	Tidak ada
+Nenhuma conversa corresponde à busca.	Tidak ada percakapan yang cocok dengan pencarian.
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	Di perangkat ini (ColorOS/OxygenOS): di Penggunaan baterai aplikasi, izinkan aktivitas latar belakang dan mulai otomatis.
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	Di perangkat ini (Huawei/Honor): di Peluncuran aplikasi, kelola {0} secara manual dan izinkan berjalan di latar belakang.
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	Di perangkat ini (Samsung): di Baterai aplikasi, pilih "Tidak dibatasi" dan keluarkan {0} dari "Aplikasi tidur".
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	Di perangkat ini (Xiaomi/HyperOS): di Info aplikasi, aktifkan "Mulai otomatis" dan pilih "Tanpa batasan" di Penghemat baterai.
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	Di perangkat ini (vivo): di Baterai, izinkan penggunaan daya tinggi di latar belakang untuk {0}.
+Nome	Nama
+Nome da conversa	Nama percakapan
+Nome da nova pasta	Nama folder baru
+Nome da pasta	Nama folder
+Notificações	Notifikasi
+Nova	Baru
+Nova pasta	Folder baru
+Nova pasta aqui	Folder baru di sini
+Nova pasta…	Folder baru…
+Nova tarefa	Tugas baru
+Novo arquivo	File baru
+Não aparece mais na lista do agente · mantido até você trocar	Tidak ada lagi di daftar agen · dipertahankan sampai Anda menggantinya
+Não foi possível concluir: {0}	Tidak dapat menyelesaikan: {0}
+Não foi possível consultar: {0}	Tidak dapat memeriksa: {0}
+Não foi possível entrar.	Tidak dapat masuk.
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	Tidak dapat memasang {0}. Periksa koneksi lalu coba lagi.
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	Tidak dapat membaca penyedia OpenCode. Periksa koneksi.
+Níveis de esforço do modelo escolhido	Level upaya untuk model yang dipilih
+O Android exige "Acesso a todos os arquivos"	Android memerlukan "Akses semua file"
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	Dalam mode non-interaktif, Codex tidak meminta persetujuan: ia selalu bekerja di dalam folder yang dipilih.
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	Codex tidak meminta persetujuan saat berjalan: mode berlaku mulai pesan berikutnya
+O KeepOnGo encontrou um erro	KeepOnGo mengalami kesalahan
+O agente está esperando você permitir ou negar uma ação	Agen menunggu Anda mengizinkan atau menolak suatu tindakan
+O agente está trabalhando…	Agen sedang bekerja…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	Agen akan dihentikan dan tidak dilanjutkan. Riwayat percakapan ini akan dihapus dari aplikasi; file proyek tidak dihapus.
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	Agen akan dihentikan dan tidak dilanjutkan. File proyek tidak dihapus.
+O esforço "{0}" deixaria de valer.	Upaya "{0}" tidak akan berlaku lagi.
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	Riwayat percakapan ini akan dihapus dari aplikasi; file proyek tidak dihapus.
+O nome muda só na lista do app.	Nama hanya berubah di daftar aplikasi.
+O organizador de pastas de sessões é separado.	Pengatur folder sesi terpisah.
+O processo do app foi encerrado durante a execução.	Proses aplikasi dihentikan selama eksekusi.
+O que vamos construir?	Apa yang akan kita bangun?
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	Respons berasal dari proses masuk sebelumnya. Ketuk "Coba lagi" dan gunakan hanya halaman yang dibuka sekarang.
+O valor exato aceito pelo agente.	Nilai persis yang diterima agen.
+Ocultar detalhes técnicos	Sembunyikan detail teknis
+Ok	Oke
+Onde o agente vai trabalhar?	Di mana agen akan bekerja?
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI, Copilot, Anthropic, kunci API…
+Organiza conversas dentro do app; não move arquivos do projeto.	Mengatur percakapan di dalam aplikasi; tidak memindahkan file proyek.
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	Agen membalas dalam bahasa yang Anda gunakan untuk menulis; opsi ini hanya mengubah antarmuka.
+Os agentes seguem com a tela bloqueada	Agen tetap berjalan saat layar terkunci
+Os arquivos do projeto ficam	File proyek tetap ada
+Os arquivos do projeto não são apagados.	File proyek tidak dihapus.
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	Detail disimpan di {0}. Data dan sesi Anda tetap aman.
+Outro identificador de modelo	Pengenal model lain
+Outro identificador…	Pengenal lain…
+Padrão do agente	Default agen
+Padrão do modelo	Default model
+Padrão · {0}	Default · {0}
+Para as próximas mensagens	Untuk pesan berikutnya
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	Agar agen dapat bekerja di folder di luar aplikasi (mis.: Dokumen, Proyek), Android memerlukan izin "Akses semua file". Agen hanya mengubah folder yang Anda pilih.
+Parar	Hentikan
+Parar tudo	Hentikan semua
+Pasta	Folder
+Pasta "{0}" criada	Folder "{0}" dibuat
+Pasta do projeto	Folder proyek
+Pasta excluída · conversas preservadas	Folder dihapus · percakapan tetap aman
+Pasta: {0}	Folder: {0}
+Pedidos de permissão	Permintaan izin
+Pedidos, respostas e ações em Markdown	Permintaan, balasan, dan tindakan dalam Markdown
+Pensando	Berpikir
+Perguntar	Tanya
+Perguntar antes de agir	Tanya sebelum bertindak
+Permissão ({0}): {1}	Izin ({0}): {1}
+Permissão pedida · {0}	Izin diminta · {0}
+Permissões	Izin
+Permissões desta conversa	Izin percakapan ini
+Permissões dos agentes	Izin agen
+Permissões para novas tarefas	Izin untuk tugas baru
+Permissões: {0}	Izin: {0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	Izinkan eksekusi berkelanjutan agar tugas tidak berhenti saat layar terkunci.
+Permitido	Diizinkan
+Permitido nesta sessão	Diizinkan untuk sesi ini
+Permitir	Izinkan
+Persistente	Persisten
+Pesquisa web	Penelusuran web
+Plano	Rencana
+Preparando o ambiente	Menyiapkan lingkungan
+Preparando o ambiente…	Menyiapkan lingkungan…
+Preparando o login oficial…	Menyiapkan proses masuk resmi…
+Preparando {0}	Menyiapkan {0}
+Preparando…	Menyiapkan…
+Processo encerrado	Proses berakhir
+Progresso, conclusões e retomadas	Progres, penyelesaian, dan pelanjutan
+Projetos do app ou armazenamento interno	Proyek aplikasi atau penyimpanan internal
+Projetos do {0}	Proyek {0}
+Pronto	Siap
+Próxima mensagem:	Pesan berikutnya:
+Página web	Halaman web
+Registro do ambiente	Log lingkungan
+Registro técnico do ambiente	Log teknis lingkungan
+Removendo…	Menghapus…
+Remover	Hapus
+Remover "{0}" e usar o padrão	Hapus "{0}" dan gunakan default
+Remover ajuste separado e usar o padrão	Hapus pengaturan terpisah dan gunakan default
+Remover {0}	Hapus {0}
+Renomear	Ganti nama
+Renomear conversa	Ganti nama percakapan
+Renomear pasta	Ganti nama folder
+Responder ou pedir mais…	Balas atau minta lagi…
+Resposta copiada	Balasan disalin
+Resposta inesperada do OpenCode Go	Respons tak terduga dari OpenCode Go
+Resultado	Hasil
+Retomada automaticamente após interrupção	Dilanjutkan otomatis setelah terhenti
+Retomar tarefas interrompidas	Lanjutkan tugas yang terhenti
+Sair da conta	Keluar
+Sair de todos os provedores	Keluar dari semua penyedia
+Salvando…	Menyimpan…
+Salvar	Simpan
+Saída bruta e erros do agente	Output mentah dan kesalahan agen
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	Jika browser menampilkan "tidak dapat menjangkau localhost", salin alamat dari bilah alamat (diawali {0}) lalu tempel di bawah.
+Se o sistema encerrar um agente, ele continua sozinho	Jika sistem menghentikan agen, agen akan melanjutkan sendiri
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	Jika agen berhenti saat layar terkunci, buka pengaturan aplikasi dan izinkan eksekusi di latar belakang tanpa batasan baterai. Beberapa produsen memiliki penghemat daya sendiri dengan nama yang berbeda.
+Sem dados de cota disponíveis	Tidak ada data kuota
+Sem pasta (lista principal)	Tanpa folder (daftar utama)
+Sem raciocínio	Tanpa penalaran
+Semanal	Mingguan
+Sempre	Selalu
+Será exibida após executar uma tarefa	Akan ditampilkan setelah menjalankan tugas
+Sessão retomada automaticamente	Sesi dilanjutkan otomatis
+Sobre	Tentang
+Sua assinatura Claude Pro ou Max	Langganan Claude Pro atau Max Anda
+Sua conta ChatGPT Plus, Pro ou Team	Akun ChatGPT Plus, Pro, atau Team Anda
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	Akun Google Anda (Google AI Pro, Ultra, atau gratis)
+Subagente	Subagen
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	Hanya jika Anda tidak ingin masuk dengan akun. Kunci ini diutamakan daripada proses masuk.
+Tarefas	Tugas
+Tentar de novo	Coba lagi
+Tente novamente.	Silakan coba lagi.
+Texto	Teks
+Tipo de conta do GitHub	Jenis akun GitHub
+Toque para ver os resultados	Ketuk untuk melihat hasilnya
+Troca para a próxima mensagem; histórico e contexto continuam	Berganti untuk pesan berikutnya; riwayat dan konteks tetap berjalan
+Trocar e usar o modelo como está	Ganti dan gunakan model apa adanya
+Trocar e usar o padrão do modelo	Ganti dan gunakan default model
+URL do repositório	URL repositori
+Ultra	Ultra
+Usar	Gunakan
+Usar código	Gunakan kode
+Usar esta pasta	Gunakan folder ini
+Use ChatGPT, Copilot, Claude e outros provedores	Gunakan ChatGPT, Copilot, Claude, dan penyedia lain
+Vale para as próximas mensagens	Berlaku untuk pesan berikutnya
+Vazio	Kosong
+Ver as conversas guardadas aqui	Lihat percakapan yang disimpan di sini
+Verificando…	Memverifikasi…
+Versão {0}	Versi {0}
+Versões anteriores	Versi sebelumnya
+Você	Anda
+Você aprova comandos e edições (também pela notificação)	Anda menyetujui perintah dan edit (juga dari notifikasi)
+Volta para a lista principal	Kembali ke daftar utama
+Voltar	Kembali
+Vídeo	Video
+agora	baru saja
+aguardando você	menunggu Anda
+arquivo indisponível ou removido	file tidak tersedia atau dihapus
+atualizado {0}	diperbarui {0}
+atualizando…	memperbarui…
+concluída	selesai
+conectado	terhubung
+configurar	siapkan
+confirmado pelo agente	dikonfirmasi oleh agen
+desatualizado · {0}	usang · {0}
+erro de leitura	kesalahan baca
+esforço gerenciado pelo {0}	upaya dikelola oleh {0}
+esforço no modelo	upaya dalam model
+esforço padrão do modelo	upaya default model
+esforço {0} (definido pelo modelo)	upaya {0} (ditentukan oleh model)
+esforço {0} ({1})	upaya {0} ({1})
+falhou	gagal
+falhou (código {0})	gagal (kode {0})
+há {0} d	{0} hr lalu
+há {0} h	{0} j lalu
+há {0} min	{0} mnt lalu
+indisponível	tidak tersedia
+interrompida	terhenti
+maior que {0}	lebih besar dari {0}
+modelo confirmado	model dikonfirmasi
+modelo confirmado; esforço solicitado	model dikonfirmasi; upaya diminta
+não foi possível criar a pasta de anexos	tidak dapat membuat folder lampiran
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	Codex tidak lagi menunggu ({0}). Ketuk Coba lagi.
+o Codex respondeu {0}: {1}	Codex merespons {0}: {1}
+pendente	tertunda
+renova agora	diperbarui sekarang
+renova em {0} d {1} h	diperbarui dalam {0} hr {1} j
+renova em {0} h {1} min	diperbarui dalam {0} j {1} mnt
+renova em {0} min	diperbarui dalam {0} mnt
+retomando	melanjutkan
+selecionado	dipilih
+sem ajuste de esforço	tanpa pengaturan upaya
+sem leitura	belum dibaca
+sem permissão de leitura (escolha de novo)	tidak ada izin baca (pilih lagi)
+solicitado	diminta
+tamanho desconhecido	ukuran tidak diketahui
+trabalhando	bekerja
+{0} aguardando você	{0} menunggu Anda
+{0} começou a trabalhar	{0} mulai bekerja
+{0} já pode trabalhar com a sua conta.	{0} siap bekerja dengan akun Anda.
+{0} não oferece ajuste de esforço	{0} tidak menyediakan pengaturan upaya
+{0} níveis	{0} level
+{0} pede permissão: {1}	{0} meminta izin: {1}
+{0} pronto	{0} siap
+{0} tokens	{0} token
+{0} trabalhando	{0} bekerja
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	{0} menggunakan {1} dalam pengenalnya sendiri; tidak ada level terpisah untuk dikirim.
+{0} · Cota	{0} · Kuota
+{0} · alterar modo	{0} · ubah mode
+{0} · aplicado agora	{0} · diterapkan sekarang
+{0} · vale a partir da próxima mensagem	{0} · berlaku mulai pesan berikutnya
+{0}%	{0}%
+{0}% usado	{0}% terpakai
+Áudio	Audio
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	{0} percakapan kembali ke daftar utama. Tidak ada sesi, riwayat, atau file proyek yang dihapus.
+Preparando {0} anexos…#other	Menyiapkan {0} lampiran…
+{0} agentes trabalhando#other	{0} agen bekerja
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0} agen bekerja · tetap berjalan saat layar terkunci
+{0} arquivos#other	{0} file
+{0} ações#other	{0} tindakan
+{0} conversas#other	{0} percakapan

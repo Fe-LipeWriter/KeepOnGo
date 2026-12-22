@@ -158,7 +158,7 @@ class OrgList(private val a: MainActivity, private val onConvMenu: (View, String
     /** Botão ⋯ no canto direito (o pressionar e segurar agora é reservado ao arraste). */
     private fun dots(f: (View) -> Unit) = IconView(a, Icon.MORE, Ui.p.muted, 18).apply {
         background = a.touchable(null, 999f)
-        contentDescription = "Mais opções"
+        contentDescription = tr("Mais opções")
         setOnClickListener { v -> f(v) }
     }
 
@@ -185,13 +185,13 @@ class OrgList(private val a: MainActivity, private val onConvMenu: (View, String
         fun bind(r: Row.Fold) {
             row = r
             name.text = r.f.name
-            val parts = mutableListOf(if (r.count == 1) "1 conversa" else "${r.count} conversas")
-            if (r.running > 0) parts += "${r.running} trabalhando"
-            if (r.waiting > 0) parts += "${r.waiting} aguardando você"
+            val parts = mutableListOf(trn(r.count, "{0} conversa", "{0} conversas"))
+            if (r.running > 0) parts += tr("{0} trabalhando", I18n.num(r.running))
+            if (r.waiting > 0) parts += tr("{0} aguardando você", I18n.num(r.waiting))
             meta.text = parts.joinToString(" · ")
             meta.setTextColor(if (r.waiting > 0) Ui.p.warn else if (r.running > 0) Ui.p.accent else Ui.p.muted)
             icon.open = r.expanded
-            val target = if (r.expanded) 90f else 0f
+            val target = if (r.expanded) (if (I18n.rtl) -90f else 90f) else 0f // RTL: o chevron espelhado gira ao contrário
             if (lastOpen != null && lastOpen != r.expanded) chevron.animate().rotation(target).setDuration(180).start()
             else chevron.rotation = target
             lastOpen = r.expanded
@@ -240,17 +240,17 @@ class OrgList(private val a: MainActivity, private val onConvMenu: (View, String
             title.maxLines = if (dense) 1 else 2
             val (label, color) = statusOf(last)
             val parts = mutableListOf<String>()
-            if (r.flat) FoldersUI.name(r.folderId)?.let { parts += "▰ $it" }
+            if (r.flat) FoldersUI.name(r.folderId)?.let { parts += it }
             if (dense) parts += label
             parts += Agents.name(last.agent) + ((last.modelUsed ?: last.model)?.let { " · " + Catalog.displayName(a, last.agent, it) } ?: "")
             parts += ago(last.lastEventMs)
             if (!dense) {
                 val tools = r.chain.sumOf { s -> s.cards.count { it.kind == "tool" } }
                 val files = r.chain.flatMap { s -> s.cards.filter { it.kind == "file" }.map { it.body } }.toSet().size
-                if (tools > 0) parts += "$tools ações"
-                if (files > 0) parts += "$files arquivos"
+                if (tools > 0) parts += trn(tools, "{0} ação", "{0} ações")
+                if (files > 0) parts += trn(files, "{0} arquivo", "{0} arquivos")
                 val cost = r.chain.sumOf { it.costUsd }
-                if (cost > 0.0005) parts += "US$ %.2f".format(cost)
+                if (cost > 0.0005) parts += java.text.NumberFormat.getCurrencyInstance(I18n.locale()).apply { currency = java.util.Currency.getInstance("USD") }.format(cost)
             }
             meta.text = parts.joinToString(" · ")
             meta.setTextColor(if (dense && last.status != Status.DONE) color else Ui.p.muted)
@@ -481,7 +481,7 @@ class OrgList(private val a: MainActivity, private val onConvMenu: (View, String
                     performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
                     if (d is Row.Conv && d.folderId != parentId) {
                         if (parentId != null) { SessionStore.setExpanded(parentId, true); animateIn.add(d.key) }
-                        Toast.makeText(a, if (parentId == null) "Conversa na lista principal" else "Conversa movida para \"${FoldersUI.name(parentId)}\"", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(a, if (parentId == null) tr("Conversa na lista principal") else tr("Conversa movida para \"{0}\"", FoldersUI.name(parentId)), Toast.LENGTH_SHORT).show()
                     }
                 }
             }

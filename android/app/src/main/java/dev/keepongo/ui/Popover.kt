@@ -80,6 +80,7 @@ class Popover(private val a: MainActivity, private val anchor: View) {
         val maxH = (if (below) spaceBelow else spaceAbove) - a.dp(8)
         val h = minOf(root.measuredHeight, maxH)
         popup.apply {
+            root.layoutDirection = if (dev.keepongo.core.I18n.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
             contentView = root; width = w; height = h
             isFocusable = true; isOutsideTouchable = true
             setBackgroundDrawable(ColorDrawable(0))

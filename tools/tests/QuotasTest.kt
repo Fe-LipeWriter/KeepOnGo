@@ -1,5 +1,5 @@
 // Testes unitários da camada de cotas (0.7.5), na JVM, sem Android.
-// uso: kotlinc tools/tests/QuotasTest.kt android/app/src/main/java/dev/keepongo/core/QuotaModel.kt -cp ~/.kogsdk/json.jar -include-runtime -d /tmp/q.jar
+// uso: kotlinc tools/tests/QuotasTest.kt android/app/src/main/java/dev/keepongo/core/{QuotaModel,I18n}.kt -cp ~/.kogsdk/json.jar -include-runtime -d /tmp/q.jar
 //      java -cp /tmp/q.jar:~/.kogsdk/json.jar QuotasTestKt
 import dev.keepongo.core.*
 
@@ -52,7 +52,7 @@ fun main() {
     // 5. Cache e formatação de idade/renovação
     check("cache recente vs desatualizado (TTL 5 min)", !go!!.isStale(5000L + 60_000L) && go.isStale(5000L + 6 * 60_000L))
     check("parseIsoUtcMs exato", QuotaLogic.parseIsoUtcMs("1970-01-01T00:00:00Z") == 0L)
-    check("formatAge e formatReset", QuotaLogic.formatAge(1000L, 10_000L) == "agora" && QuotaLogic.formatReset(65_000L, 0L) == "renova em 1min")
+    check("formatAge e formatReset", QuotaLogic.formatAge(1000L, 10_000L) == "agora" && QuotaLogic.formatReset(65_000L, 0L) == "renova em 1 min")
 
     println(if (fails == 0) "TUDO OK" else "$fails FALHA(S)")
     if (fails > 0) kotlin.system.exitProcess(1)

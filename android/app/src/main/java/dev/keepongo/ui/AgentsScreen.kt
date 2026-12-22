@@ -19,9 +19,9 @@ import dev.keepongo.service.AgentService
  * (Instalar → Entrar → Conectado). O técnico fica recolhido em "Avançado".
  */
 class AgentsScreen(private val a: MainActivity) : Screen {
-    private val prefs = a.getSharedPreferences("prefs", Context.MODE_PRIVATE)
     private val agentsBox = a.vbox()
-    private val bgBox = a.vbox()
+    /** Título com a engrenagem à direita (celular; em telas largas ela fica na barra lateral). */
+    private val gear = a.gearButton()
     private val advanced = a.vbox()
     private var advancedOpen = false
     private var advancedShown = false
@@ -36,15 +36,16 @@ class AgentsScreen(private val a: MainActivity) : Screen {
         isFillViewport = true
         addView(a.vbox(16, 0).apply {
             setPadding(a.dp(16), a.dp(18), a.dp(16), a.dp(24))
-            addView(a.text("Agentes", T.Display), lp().margins(l = a.dp(4)))
-            addView(a.text("Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.",
+            addView(a.hbox().apply {
+                addView(a.text(tr("Agentes"), T.Display, lines = 1), lp(0, WRAP, 1f).margins(l = a.dp(4)))
+                addView(gear, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
+            })
+            addView(a.text(tr("Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular."),
                 T.Body, Ui.p.muted), lp().margins(a.dp(4), a.dp(6), a.dp(4), a.dp(16)))
             addView(agentsBox)
-            addView(a.text("Execução contínua", T.Headline), lp().margins(a.dp(4), a.dp(18), 0, a.dp(8)))
-            addView(bgBox)
-            addView(a.text("Ferramentas de desenvolvimento", T.Headline), lp().margins(a.dp(4), a.dp(18), 0, a.dp(8)))
+            addView(a.text(tr("Ferramentas de desenvolvimento"), T.Headline), lp().margins(a.dp(4), a.dp(18), 0, a.dp(8)))
             addView(tools.root)
-            addView(a.text("Avançado", T.Label, Ui.p.accent).apply {
+            addView(a.text(tr("Avançado"), T.Label, Ui.p.accent).apply {
                 setPadding(a.dp(4), a.dp(20), a.dp(4), a.dp(10))
                 onTap { advancedOpen = !advancedOpen; update() }
             })
@@ -58,7 +59,7 @@ class AgentsScreen(private val a: MainActivity) : Screen {
             r.bind()
             if (Agents.ready(a, spec.id)) QuotaStore.refresh(a, spec.id, force = false)
         }
-        updateBackground()
+        gear.visibility = if (a.isWide) View.GONE else View.VISIBLE
         tools.bind()
         updateAdvanced()
     }
@@ -110,30 +111,30 @@ class AgentsScreen(private val a: MainActivity) : Screen {
             when {
                 installingThis -> {
                     val now = Bootstrap.currentAgent == spec.id
-                    state.text = if (now) Bootstrap.phase.ifEmpty { "Instalando…" } +
-                        (if (Bootstrap.progress >= 0) " ${(Bootstrap.progress * 100).toInt()}%" else "") else "Na fila…"
+                    state.text = if (now) Bootstrap.phase.ifEmpty { tr("Instalando…") } +
+                        (if (Bootstrap.progress >= 0) " " + tr("{0}%", I18n.num((Bootstrap.progress * 100).toInt())) else "") else tr("Na fila…")
                     state.setTextColor(Ui.p.accent)
                     bar.visibility = View.VISIBLE
                     bar.progress = if (now) Bootstrap.progress else 0f
                 }
                 !installed -> {
-                    state.text = spec.tagline; state.setTextColor(Ui.p.muted)
-                    actions.addView(a.button("Instalar", Btn.Tonal) {
-                        if (Bootstrap.running) Toast.makeText(a, "Aguarde a instalação atual", Toast.LENGTH_SHORT).show()
+                    state.text = tr(spec.tagline); state.setTextColor(Ui.p.muted)
+                    actions.addView(a.button(tr("Instalar"), Btn.Tonal) {
+                        if (Bootstrap.running) Toast.makeText(a, tr("Aguarde a instalação atual"), Toast.LENGTH_SHORT).show()
                         else AgentService.bootstrap(a, listOf(spec.id))
                     })
                 }
                 !connected -> {
-                    state.text = "Instalado · falta entrar na sua conta"; state.setTextColor(Ui.p.warn)
-                    actions.addView(a.button("Entrar", Btn.Primary) { a.openLogin(spec.id) })
+                    state.text = tr("Instalado · falta entrar na sua conta"); state.setTextColor(Ui.p.warn)
+                    actions.addView(a.button(tr("Entrar"), Btn.Primary) { a.openLogin(spec.id) })
                 }
                 else -> {
-                    state.text = "Conectado · pronto para trabalhar"; state.setTextColor(Ui.p.success)
+                    state.text = tr("Conectado · pronto para trabalhar"); state.setTextColor(Ui.p.success)
                     actions.addView(quotaRing, LinearLayout.LayoutParams(a.dp(34), a.dp(34)).apply {
                         gravity = Gravity.CENTER_VERTICAL; marginEnd = a.dp(4)
                     })
                     actions.addView(IconView(a, Icon.MORE, Ui.p.muted, 20).apply {
-                        background = a.touchable(null, 999f); contentDescription = "Mais opções"
+                        background = a.touchable(null, 999f); contentDescription = tr("Mais opções")
                         onTap { menu(this, spec) }
                     }, LinearLayout.LayoutParams(a.dp(44), a.dp(36)))
                 }
@@ -148,55 +149,14 @@ class AgentsScreen(private val a: MainActivity) : Screen {
 
     private fun menu(anchor: View, spec: AgentSpec) {
         val items = ArrayList<MenuItem>()
-        if (spec.id == "opencode") items += MenuItem("Adicionar provedor", "OpenAI, Copilot, Anthropic, chave de API…") { a.openLogin(spec.id) }
-        else items += MenuItem("Entrar com outra conta") { a.openLogin(spec.id) }
-        items += MenuItem("Atualizar agente", "Baixa a versão mais recente") { if (!Bootstrap.running) AgentService.bootstrap(a, listOf(spec.id)) }
-        items += MenuItem(if (spec.id == "opencode") "Sair de todos os provedores" else "Sair da conta", danger = true) {
+        if (spec.id == "opencode") items += MenuItem(tr("Adicionar provedor"), tr("OpenAI, Copilot, Anthropic, chave de API…")) { a.openLogin(spec.id) }
+        else items += MenuItem(tr("Entrar com outra conta")) { a.openLogin(spec.id) }
+        items += MenuItem(tr("Atualizar agente"), tr("Baixa a versão mais recente")) { if (!Bootstrap.running) AgentService.bootstrap(a, listOf(spec.id)) }
+        items += MenuItem(if (spec.id == "opencode") tr("Sair de todos os provedores") else tr("Sair da conta"), danger = true) {
             Thread { Agents.logout(a, spec.id); a.runOnUiThread { update() } }.start()
         }
         a.menu(anchor, spec.name, items)
     }
-
-    // ───────────── execução contínua ─────────────
-
-    private fun updateBackground() {
-        bgBox.removeAllViews()
-        val c = a.card(16, 14)
-        val pm = a.getSystemService(PowerManager::class.java)
-        val battery = pm.isIgnoringBatteryOptimizations(a.packageName)
-        val notif = Build.VERSION.SDK_INT < 33 ||
-            a.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-        c.addView(check("Bateria sem restrições", "Os agentes seguem com a tela bloqueada", battery, "Permitir") {
-            a.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${a.packageName}")))
-        })
-        c.addView(check("Notificações", "Progresso, conclusões e retomadas", notif, "Ativar") {
-            a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName))
-        }, lp().margins(t = a.dp(12)))
-        c.addView(check("Retomar tarefas interrompidas", "Se o sistema encerrar um agente, ele continua sozinho",
-            prefs.getBoolean("auto_resume", true), null, toggle = { v -> prefs.edit().putBoolean("auto_resume", v).apply() }),
-            lp().margins(t = a.dp(12)))
-        // Instrução específica só para o fabricante identificado; nos demais, orientação genérica (sem coleta de dados)
-        val tip = VendorTips.forDevice(Build.MANUFACTURER, Build.BRAND)
-        c.addView(a.text(tip.text, T.Caption, Ui.p.muted), lp().margins(t = a.dp(14)))
-        c.addView(a.button("Abrir ajustes do app", Btn.Tonal) {
-            runCatching { a.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}"))) }
-        }, lp(WRAP).margins(t = a.dp(10)))
-        bgBox.addView(c)
-    }
-
-    private fun check(title: String, sub: String, ok: Boolean, action: String?, toggle: ((Boolean) -> Unit)? = null, f: () -> Unit = {}) =
-        a.hbox().apply {
-            addView(IconView(a, if (ok) Icon.CHECK else Icon.ALERT, if (ok) Ui.p.success else Ui.p.warn, 18).apply {
-                background = a.shape(Ui.p.tint(if (ok) Ui.p.success else Ui.p.warn, 0x22), 999f)
-            }, LinearLayout.LayoutParams(a.dp(32), a.dp(32)))
-            addView(a.vbox().apply {
-                addView(a.text(title, T.Label)); addView(a.text(sub, T.Caption, Ui.p.muted), lp().margins(t = a.dp(2)))
-            }, lp(0, WRAP, 1f).margins(l = a.dp(12), r = a.dp(8)))
-            when {
-                toggle != null -> addView(Switch(a).apply { isChecked = ok; setOnCheckedChangeListener { _, v -> toggle(v); update() } })
-                !ok && action != null -> addView(a.button(action, Btn.Tonal, f))
-            }
-        }
 
     // ───────────── avançado ─────────────
 
@@ -210,15 +170,15 @@ class AgentsScreen(private val a: MainActivity) : Screen {
         c.addView(a.hbox().apply {
             val label = a.text(Pickers.modeLabel(Pickers.mode(a)), T.Caption, Ui.p.muted)
             addView(a.vbox().apply {
-                addView(a.text("Permissões dos agentes", T.Label))
+                addView(a.text(tr("Permissões dos agentes"), T.Label))
                 addView(label, lp().margins(t = a.dp(2)))
             }, lp(0, WRAP, 1f))
-            addView(a.button("Alterar", Btn.Tonal) {}.also { b -> b.onTap { Pickers.pickMode(a, b) { label.text = Pickers.modeLabel(Pickers.mode(a)) } } })
+            addView(a.button(tr("Alterar"), Btn.Tonal) {}.also { b -> b.onTap { Pickers.pickMode(a, b) { label.text = Pickers.modeLabel(Pickers.mode(a)) } } })
         })
-        c.addView(a.text("O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.",
+        c.addView(a.text(tr("O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida."),
             T.Caption, Ui.p.muted), lp().margins(t = a.dp(6)))
-        c.addView(a.text("Chaves de API (opcional)", T.Label), lp().margins(t = a.dp(18)))
-        c.addView(a.text("Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.", T.Caption, Ui.p.muted), lp().margins(t = a.dp(2), b = a.dp(6)))
+        c.addView(a.text(tr("Chaves de API (opcional)"), T.Label), lp().margins(t = a.dp(18)))
+        c.addView(a.text(tr("Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login."), T.Caption, Ui.p.muted), lp().margins(t = a.dp(2), b = a.dp(6)))
         val keys = a.getSharedPreferences("keys", Context.MODE_PRIVATE)
         for (k in Runtime.KEYS) c.addView(EditText(a).apply {
             hint = k; setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text); textSize = 13f; typeface = Ui.mono
@@ -226,10 +186,10 @@ class AgentsScreen(private val a: MainActivity) : Screen {
             setText(keys.getString(k, ""))
             setOnFocusChangeListener { _, has -> if (!has) keys.edit().putString(k, text.toString().trim()).apply() }
         })
-        c.addView(a.button("Registro técnico do ambiente", Btn.Ghost) {
-            Modal.message(a, "Registro do ambiente", Bootstrap.log.takeLast(80).joinToString("\n"), mono = true)
+        c.addView(a.button(tr("Registro técnico do ambiente"), Btn.Ghost) {
+            Modal.message(a, tr("Registro do ambiente"), Bootstrap.log.takeLast(80).joinToString("\n"), mono = true)
         }, lp(WRAP).margins(t = a.dp(12)))
-        c.addView(a.text("Ambiente: ${Runtime.PREFIX}", T.Caption, Ui.p.muted), lp().margins(t = a.dp(6)))
+        c.addView(a.text(tr("Ambiente: {0}", Runtime.PREFIX), T.Caption, Ui.p.muted), lp().margins(t = a.dp(6)))
         advanced.addView(c)
     }
 }

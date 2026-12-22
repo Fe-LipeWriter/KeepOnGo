@@ -11,7 +11,7 @@ INAPP=0; [ "$KOG_PREFIX" = /data/data/dev.keepongo.app/usr ] && INAPP=1
 K=${KOG_PREFIX:-/data/data/com.vscodroid/kogusr}
 SDK=${KOG_SDK:-$( [ $INAPP = 1 ] && echo "$HOME/.kogsdk" || echo /data/data/com.vscodroid/kogsdk)}
 NATIVE=$(dirname "${KOG_MUSL_LDSO:-/nenhum/libldmusl.so}")
-PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.5r
+PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.6
 mkdir -p "$OUT"; rm -rf "$OUT/classes" "$OUT/dex" "$OUT/lib"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/lib/arm64-v8a"
 
 echo "== 1/6 runtime nativo (hooks, loaders, bash)"
@@ -69,7 +69,7 @@ fi
 echo "== 5/6 aapt2"
 sed "s#<manifest #<manifest package=\"$PKG\" #" "$APP/AndroidManifest.xml" > "$OUT/AndroidManifest.xml"
 rm -rf "$OUT/res.zip"; sh "$KOG" aapt2 compile --dir "$APP/res" -o "$OUT/res.zip"
-sh "$KOG" aapt2 link -o "$OUT/base.apk" -I "$SDK/android.jar" --manifest "$OUT/AndroidManifest.xml" -R "$OUT/res.zip" --auto-add-overlay \
+sh "$KOG" aapt2 link -o "$OUT/base.apk" -I "$SDK/android.jar" --manifest "$OUT/AndroidManifest.xml" -R "$OUT/res.zip" --auto-add-overlay -A "$APP/assets" \
   --min-sdk-version 29 --target-sdk-version 35 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"
 python3 "$ROOT/tools/apkzip.py" "$OUT/base.apk" "$OUT/unsigned.apk" "$OUT/dex/classes.dex=classes.dex" \
   $(for f in "$OUT"/lib/arm64-v8a/*.so; do printf '%s=lib/arm64-v8a/%s ' "$f" "$(basename "$f")"; done)

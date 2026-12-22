@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import dev.keepongo.core.RowGeometry
+import dev.keepongo.core.tr
 
 /**
  * Linha do compositor: [anexo][campo][enviar], com geometria explícita (0.7.4r2).
@@ -33,16 +34,20 @@ class ComposerRow(ctx: Context, private val leading: View, private val field: Vi
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         val g = geo(r - l)
-        val bottom = b - t - paddingBottom
-        val x0 = paddingLeft
-        fun place(v: View, left: Int) = v.layout(x0 + left, bottom - v.measuredHeight, x0 + left + v.measuredWidth, bottom)
-        place(leading, g.leadingLeft); place(field, g.fieldLeft); place(trailing, g.trailingLeft)
+        val inner = b - t - paddingTop - paddingBottom
+        val (btnTop, fieldTop) = RowGeometry.vertical(inner, leading.measuredHeight, field.measuredHeight)
+        val rtl = layoutDirection == LAYOUT_DIRECTION_RTL
+        fun place(v: View, left: Int, top: Int) {
+            val x = paddingLeft + if (rtl) RowGeometry.mirror(left, v.measuredWidth, g.total) else left
+            v.layout(x, paddingTop + top, x + v.measuredWidth, paddingTop + top + v.measuredHeight)
+        }
+        place(leading, g.leadingLeft, btnTop); place(field, g.fieldLeft, fieldTop); place(trailing, g.trailingLeft, btnTop)
     }
 }
 
 /** Botão de envio: círculo com o gradiente da marca e seta vetorial (proporção 1:1 preservada). */
 fun Context.sendButton(f: () -> Unit): View = IconView(this, Icon.SEND, Ui.p.onAccent, 20).apply {
-    contentDescription = "Enviar"
+    contentDescription = tr("Enviar")
     background = touchable(gradient(), 999f)
     onTap(haptic = true) { f() }
 }

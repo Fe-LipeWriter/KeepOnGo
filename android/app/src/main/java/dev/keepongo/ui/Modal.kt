@@ -1,5 +1,8 @@
 package dev.keepongo.ui
 
+import dev.keepongo.core.tr
+import dev.keepongo.core.trn
+import dev.keepongo.core.I18n
 import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
@@ -30,6 +33,7 @@ object Modal {
     private fun base(a: MainActivity, card: View): Dialog {
         val d = Dialog(a)
         d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        card.layoutDirection = if (dev.keepongo.core.I18n.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
         d.setContentView(card)
         d.window?.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
@@ -79,7 +83,7 @@ object Modal {
 
     /** Campo de texto compacto com teclado, seleção e ação "concluir". */
     fun input(a: MainActivity, title: String, subtitle: String? = null, initial: String = "",
-              hint: String = "", confirmLabel: String = "Salvar", onConfirm: (String) -> Unit) {
+              hint: String = "", confirmLabel: String = tr("Salvar"), onConfirm: (String) -> Unit) {
         val field = EditText(a).apply {
             setText(initial); setSelection(initial.length)
             this.hint = hint; setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text)
@@ -104,7 +108,7 @@ object Modal {
             if (v.isEmpty()) { field.requestFocus(); return }
             close(a, d, card) { onConfirm(v) }
         }
-        val row = buttonRow(a, "Cancelar", confirmLabel, false, { close(a, d, card) }, { submit() })
+        val row = buttonRow(a, tr("Cancelar"), confirmLabel, false, { close(a, d, card) }, { submit() })
         card.addView(row, lp().margins(t = a.dp(18)))
         field.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) { submit(); true } else false
@@ -126,7 +130,7 @@ object Modal {
     }
 
     /** Confirmação compacta (ações destrutivas ou que alteram apenas organização). */
-    fun confirm(a: MainActivity, title: String, body: String, confirmLabel: String = "Confirmar",
+    fun confirm(a: MainActivity, title: String, body: String, confirmLabel: String = tr("Confirmar"),
                 danger: Boolean = false, onConfirm: () -> Unit) {
         val card = a.vbox(20, 20).apply {
             background = a.shape(Ui.p.surface, 24f, Ui.p.outline)
@@ -135,7 +139,7 @@ object Modal {
             addView(a.text(body, T.Body, Ui.p.muted), lp().margins(t = a.dp(8)))
         }
         val d = base(a, card)
-        card.addView(buttonRow(a, "Cancelar", confirmLabel, danger, { close(a, d, card) }, {
+        card.addView(buttonRow(a, tr("Cancelar"), confirmLabel, danger, { close(a, d, card) }, {
             close(a, d, card) { onConfirm() }
         }), lp().margins(t = a.dp(18)))
         present(a, d, card)
@@ -166,7 +170,7 @@ object Modal {
         card.addView(sv, lp().margins(t = a.dp(12)))
         card.addView(a.hbox().apply {
             gravity = Gravity.CENTER_VERTICAL or Gravity.END
-            addView(a.text("Cancelar", T.Label, Ui.p.muted).apply {
+            addView(a.text(tr("Cancelar"), T.Label, Ui.p.muted).apply {
                 setPadding(a.dp(14), a.dp(11), a.dp(14), a.dp(11)); minHeight = a.dp(42)
                 background = a.touchable(null, 999f); onTap { close(a, d, card) }
             }, lp(WRAP))
@@ -181,7 +185,7 @@ object Modal {
 
     /** Texto somente leitura (ex.: registro técnico), com rolagem e fonte monoespaçada. */
     fun message(a: MainActivity, title: String, body: String, mono: Boolean = false) {
-        val text = a.text(body.ifEmpty { "Vazio" }, if (mono) T.Code else T.Body, Ui.p.text).apply {
+        val text = a.text(body.ifEmpty { tr("Vazio") }, if (mono) T.Code else T.Body, Ui.p.text).apply {
             if (mono) setTypeface(Ui.mono)
             else typeface = Ui.regular
             setTextIsSelectable(true)
@@ -196,7 +200,7 @@ object Modal {
         val d = base(a, card)
         card.addView(a.hbox().apply {
             gravity = Gravity.CENTER_VERTICAL or Gravity.END
-            addView(a.button("Fechar", Btn.Tonal) { close(a, d, card) }, lp(WRAP))
+            addView(a.button(tr("Fechar"), Btn.Tonal) { close(a, d, card) }, lp(WRAP))
         }, lp().margins(t = a.dp(16)))
         present(a, d, card)
         val maxH = (a.resources.displayMetrics.heightPixels * 0.55f).toInt()

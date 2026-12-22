@@ -19,16 +19,19 @@ import android.widget.TextView
  * respostas e arquivos nunca é alterado.
  */
 enum class Icon { ATTACH, SEND, BACK, MENU, MORE, CLOSE, PLUS, CHEVRON, FOLDER, SEARCH, MODEL, EFFORT, SHIELD,
-    BRANCH, CHECK, ALERT, TERMINAL, EDIT, FILE, READ, GLOBE, AGENT, DOT, RESUME, LOGO, PLAN, REFRESH }
+    BRANCH, CHECK, ALERT, TERMINAL, EDIT, FILE, READ, GLOBE, AGENT, DOT, RESUME, LOGO, PLAN, REFRESH, GEAR, BATTERY, BELL, INFO }
 
 /** Desenha um ícone num quadrado (x, y, size) com a cor e o traço padrão. */
 object IconPainter {
     private val path = Path()
+    private val DIRECTIONAL = setOf(Icon.BACK, Icon.CHEVRON, Icon.LOGO)
     private val oval = RectF()
 
     fun draw(c: Canvas, icon: Icon, x: Float, y: Float, size: Float, paint: Paint) {
         val u = size / 24f
         c.save(); c.translate(x, y); c.scale(u, u)
+        // Ícones direcionais acompanham a direção da escrita (árabe/urdu: voltar aponta para a direita)
+        if (dev.keepongo.core.I18n.rtl && icon in DIRECTIONAL) c.scale(-1f, 1f, 12f, 12f)
         val stroke = paint.strokeWidth
         paint.strokeWidth = 2f; paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND; paint.strokeJoin = Paint.Join.ROUND
@@ -51,6 +54,26 @@ object IconPainter {
                 p.moveTo(15.5f, 4.5f); p.lineTo(19.5f, 4.5f); p.lineTo(19.5f, 8.5f)
                 c.drawPath(p, paint)
             }
+            Icon.GEAR -> { // engrenagem: 8 dentes, traço contínuo
+                val teeth = 8
+                for (i in 0 until teeth * 4) {
+                    val a = Math.toRadians(i * 360.0 / (teeth * 4) - 90 + 360.0 / teeth / 8)
+                    val r = if ((i / 2) % 2 == 0) 9.5f else 7f
+                    val px = 12f + r * Math.cos(a).toFloat(); val py = 12f + r * Math.sin(a).toFloat()
+                    if (i == 0) p.moveTo(px, py) else p.lineTo(px, py)
+                }
+                p.close(); c.drawPath(p, paint); c.drawCircle(12f, 12f, 3f, paint)
+            }
+            Icon.BATTERY -> {
+                oval.set(4f, 7f, 18.5f, 17f); c.drawRoundRect(oval, 2f, 2f, paint); c.drawLine(21f, 10.5f, 21f, 13.5f, paint)
+                p.moveTo(11.8f, 8.8f); p.lineTo(9.5f, 12.4f); p.lineTo(12.6f, 12.4f); p.lineTo(10.6f, 15.4f); c.drawPath(p, paint)
+            }
+            Icon.BELL -> {
+                p.moveTo(6f, 16.5f); p.lineTo(6f, 11f); p.cubicTo(6f, 7.2f, 8.6f, 5f, 12f, 5f); p.cubicTo(15.4f, 5f, 18f, 7.2f, 18f, 11f)
+                p.lineTo(18f, 16.5f); p.lineTo(19.5f, 18f); p.lineTo(4.5f, 18f); p.close(); c.drawPath(p, paint)
+                c.drawLine(10f, 20.5f, 14f, 20.5f, paint)
+            }
+            Icon.INFO -> { c.drawCircle(12f, 12f, 8.5f, paint); c.drawLine(12f, 11f, 12f, 16.5f, paint); paint.style = Paint.Style.FILL; c.drawCircle(12f, 7.8f, 1.2f, paint) }
             Icon.MENU -> { c.drawLine(4f, 7f, 20f, 7f, paint); c.drawLine(4f, 12f, 20f, 12f, paint); c.drawLine(4f, 17f, 20f, 17f, paint) }
             Icon.MORE -> { paint.style = Paint.Style.FILL; for (cx in floatArrayOf(5.5f, 12f, 18.5f)) c.drawCircle(cx, 12f, 1.7f, paint) }
             Icon.CLOSE -> { c.drawLine(6.5f, 6.5f, 17.5f, 17.5f, paint); c.drawLine(17.5f, 6.5f, 6.5f, 17.5f, paint) }

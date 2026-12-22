@@ -57,6 +57,10 @@ class MainActivity : Activity() {
     private val listener: () -> Unit = { scheduleUpdate() }
 
     private var safeMode = false
+    /** Configurações do KeepOnGo (engrenagem): sobrepõe a lista no celular e ocupa o painel central em telas largas. */
+    private var settings: SettingsScreen? = null
+
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(dev.keepongo.Lang.wrap(base))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,6 +69,7 @@ class MainActivity : Activity() {
         try {
             savedInstanceState?.getString("pickTarget")?.let { pickTarget = it }
             start(UiState.decode(savedInstanceState?.getString("ui")))
+            if (savedInstanceState?.getBoolean("settings") == true) openSettings()
         } catch (t: Throwable) {
             CrashLog.record(this, t, "MainActivity.onCreate")
             showDiagnostic(CrashLog.pending(this) ?: t.toString(), retry = true)
@@ -84,10 +89,10 @@ class MainActivity : Activity() {
             setBackgroundColor(0xFF111317.toInt())
         }
         col.addView(TextView(this).apply {
-            text = "O KeepOnGo encontrou um erro"; textSize = 20f; setTextColor(0xFFFFFFFF.toInt())
+            text = tr("O KeepOnGo encontrou um erro"); textSize = 20f; setTextColor(0xFFFFFFFF.toInt())
         })
         col.addView(TextView(this).apply {
-            text = "Os detalhes foram salvos em Download/KeepOnGo-erro.txt. Seus dados e sessões estão preservados."
+            text = tr("Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.", "Download/KeepOnGo-erro.txt")
             textSize = 14f; setTextColor(0xFFB0B6C3.toInt()); setPadding(0, pad / 2, 0, pad)
         })
         col.addView(android.widget.ScrollView(this).apply {
@@ -97,7 +102,7 @@ class MainActivity : Activity() {
             })
         }, android.widget.LinearLayout.LayoutParams(MATCH, 0, 1f))
         if (retry) col.addView(android.widget.Button(this).apply {
-            text = "Continuar"
+            text = tr("Continuar")
             setOnClickListener { CrashLog.clear(this@MainActivity); recreate() }
         })
         setContentView(col)
@@ -160,9 +165,9 @@ class MainActivity : Activity() {
     private fun buildNav() = hbox(12, 8).apply {
         setBackgroundColor(Ui.p.surface)
         gravity = Gravity.CENTER
-        listOf("Tarefas", "Agentes").forEachIndexed { i, label ->
-            val t = text(label, T.Label).apply {
-                gravity = Gravity.CENTER; setPadding(dp(22), dp(10), dp(22), dp(10))
+        listOf(tr("Tarefas"), tr("Agentes")).forEachIndexed { i, label ->
+            val t = text(label, T.Label, lines = 1).apply {
+                gravity = Gravity.CENTER; setPadding(dp(12), dp(10), dp(12), dp(10))
                 onTap { if (tab != i) { tab = i; show() } }
             }
             tabs.add(t)
@@ -211,21 +216,21 @@ class MainActivity : Activity() {
         sideTabs.clear()
         val segmented = hbox(3, 3).apply {
             background = shape(Ui.p.surface, 999f, if (Ui.p.dark) null else Ui.p.outline)
-            listOf("Tarefas", "Agentes").forEachIndexed { i, label ->
-                val t = text(label, T.Label).apply {
+            listOf(tr("Tarefas"), tr("Agentes")).forEachIndexed { i, label ->
+                val t = text(label, T.Label, lines = 1).apply {
                     gravity = Gravity.CENTER; minHeight = dp(36); setPadding(dp(8), 0, dp(8), 0)
-                    onTap { session = null; tab = i; show() }
+                    onTap { session = null; settings = null; tab = i; show() }
                 }
                 sideTabs.add(t)
                 addView(t, lp(0, WRAP, 1f))
             }
         }
-        val newTask = text(if (low) "" else "Nova", T.Label, Ui.p.onAccent).apply {
+        val newTask = text(if (low) "" else tr("Nova"), T.Label, Ui.p.onAccent, lines = 1).apply {
             leadingIcon(Icon.PLUS, Ui.p.onAccent, 16, if (low) 0 else 6)
             gravity = Gravity.CENTER; minHeight = dp(40); minWidth = dp(40)
             setPadding(dp(if (low) 12 else 14), 0, dp(if (low) 12 else 14), 0)
-            background = touchable(gradient(999f), 999f); contentDescription = "Nova tarefa"
-            onTap(haptic = true) { session = null; tab = 0; show(); tasks.input.requestFocus() }
+            background = touchable(gradient(999f), 999f); contentDescription = tr("Nova tarefa")
+            onTap(haptic = true) { session = null; settings = null; tab = 0; show(); tasks.input.requestFocus() }
         }
         if (low) {
             sidebar.addView(hbox(10, 6).apply {
@@ -233,6 +238,7 @@ class MainActivity : Activity() {
                 addView(IconView(this@MainActivity, Icon.LOGO, Ui.p.accent, 22).apply { contentDescription = "KeepOnGo" }, LinearLayout.LayoutParams(dp(28), dp(28)).margins(r = dp(8)))
                 addView(segmented, lp(0, WRAP, 1f))
                 addView(newTask, lp(WRAP).margins(l = dp(8)))
+                addView(gearButton(), LinearLayout.LayoutParams(dp(40), dp(40)).margins(l = dp(4)))
             })
         } else {
             sidebar.addView(hbox(14, 8).apply {
@@ -240,14 +246,69 @@ class MainActivity : Activity() {
                 addView(IconView(this@MainActivity, Icon.LOGO, Ui.p.accent, 22), LinearLayout.LayoutParams(dp(28), dp(28)))
                 addView(text("KeepOnGo", T.Headline), lp(0, WRAP, 1f).margins(l = dp(6)))
                 addView(newTask, lp(WRAP))
+                addView(gearButton(), LinearLayout.LayoutParams(dp(40), dp(40)).margins(l = dp(4)))
             })
             sidebar.addView(segmented, lp().margins(dp(12), dp(2), dp(12), dp(6)))
         }
     }
 
+    /** Telas largas: a engrenagem fica na barra lateral (alinhada ao título); no celular, no título de cada aba. */
+    val isWide get() = spec?.pane?.let { it != Pane.COMPACT } == true
+
+    /** Engrenagem das configurações (ícone vetorial próprio), alinhada ao título. */
+    fun gearButton(): View = IconView(this, Icon.GEAR, Ui.p.muted, 22).apply {
+        contentDescription = tr("Configurações"); background = touchable(null, 999f)
+        onTap { openSettings() }
+    }
+
+    fun openSettings() { stash(); session = null; settings = settings ?: SettingsScreen(this); show() }
+    fun closeSettings() { settings = null; show() }
+
+    /**
+     * Troca o idioma sem reinstalar e sem recriar a Activity: o estado da interface (rascunhos, anexos,
+     * conversa aberta, busca, painel) é capturado, as telas são reconstruídas com os novos textos e o estado
+     * é devolvido. Agentes rodam no serviço e não são tocados; nada é reenviado.
+     */
+    fun applyLanguage(tag: String) {
+        val st = snapshot()
+        dev.keepongo.Lang.choose(this, tag)
+        @Suppress("DEPRECATION") run {
+            val conf = Configuration(resources.configuration)
+            conf.setLocale(I18n.locale()); conf.setLayoutDirection(I18n.locale())
+            resources.updateConfiguration(conf, resources.displayMetrics)
+        }
+        AgentService.channels(this) // nomes dos canais de notificação no novo idioma
+        login?.dismiss(); login = null
+        session = null; settings = null
+        tabs.clear(); sideTabs.clear()
+        start(st)
+        openSettings()
+    }
+
+    private fun snapshot() = UiState(tab, session?.conversationKey, tasks.input.text.toString(), session?.draft.orEmpty(),
+        sidebarOpen, tasks.searchText, tasks.attach.items.toList(), session?.attach?.items?.toList().orEmpty())
+
     private fun show() {
         val s = session
         val sp = spec ?: return
+        root.layoutDirection = if (I18n.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+        val st = settings
+        if (st != null && s == null) {
+            if (sp.pane == Pane.COMPACT) {
+                content.removeAllViews(); nav.visibility = View.GONE
+                (st.view.parent as? ViewGroup)?.removeView(st.view)
+                content.addView(st.view, FrameLayout.LayoutParams(MATCH, MATCH))
+            } else {
+                center.removeAllViews()
+                (st.view.parent as? ViewGroup)?.removeView(st.view)
+                center.addView(st.view, FrameLayout.LayoutParams(MATCH, MATCH))
+                sidebar.visibility = View.VISIBLE; (sidebar.parent as? LinearLayout)?.getChildAt(1)?.visibility = View.VISIBLE
+                sideTabs.forEach { t -> t.background = touchable(null, 999f); t.setTextColor(Ui.p.muted) }
+                tasks.org.selectedKey = null
+            }
+            st.setChrome(sp); st.update()
+            return
+        }
         if (sp.pane == Pane.COMPACT) {
             content.removeAllViews()
             nav.visibility = if (s != null) View.GONE else View.VISIBLE
@@ -294,8 +355,8 @@ class MainActivity : Activity() {
     override fun onSaveInstanceState(out: Bundle) {
         super.onSaveInstanceState(out)
         if (safeMode || !::tasks.isInitialized) return
-        out.putString("ui", UiState(tab, session?.conversationKey, tasks.input.text.toString(), session?.draft.orEmpty(),
-            sidebarOpen, tasks.searchText, tasks.attach.items.toList(), session?.attach?.items?.toList().orEmpty()).encode())
+        out.putString("ui", snapshot().encode())
+        out.putBoolean("settings", settings != null)
         out.putString("pickTarget", pickTarget)
     }
 
@@ -307,7 +368,7 @@ class MainActivity : Activity() {
         val i = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
             .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         runCatching { startActivityForResult(i, REQ_FILES) }
-            .onFailure { android.widget.Toast.makeText(this, "Nenhum seletor de arquivos disponível neste aparelho", android.widget.Toast.LENGTH_LONG).show() }
+            .onFailure { android.widget.Toast.makeText(this, tr("Nenhum seletor de arquivos disponível neste aparelho"), android.widget.Toast.LENGTH_LONG).show() }
     }
 
     @Deprecated("API antiga, suficiente aqui")
@@ -325,7 +386,7 @@ class MainActivity : Activity() {
     companion object { private const val REQ_FILES = 41 }
 
     fun openConversation(key: String) {
-        stash()
+        stash(); settings = null
         session = SessionScreen(this, key).also { s -> drafts.remove(key)?.let { s.draft = it }; draftFiles.remove(key)?.let { s.attach.set(it) } }
         show()
     }
@@ -333,8 +394,8 @@ class MainActivity : Activity() {
     private fun stash() { session?.let { drafts[it.conversationKey] = it.draft; draftFiles[it.conversationKey] = it.attach.items.toList() } }
     fun closeConversation() { stash(); session = null; show() }
     fun onConversationDeleted(key: String) { drafts.remove(key); draftFiles.remove(key)?.let { FileStage.release(this, it) }; if (session?.conversationKey == key) closeConversation() }
-    fun goToAgents() { closeConversation(); tab = 1; show() }
-    fun goToTasks() { closeConversation(); tab = 0; show() }
+    fun goToAgents() { settings = null; closeConversation(); tab = 1; show() }
+    fun goToTasks() { settings = null; closeConversation(); tab = 0; show() }
 
     fun openLogin(agent: String, extraArgs: List<String> = emptyList()) {
         AgentService.keepAlive(this) // o login continua com o app em segundo plano (navegador aberto)
@@ -354,7 +415,7 @@ class MainActivity : Activity() {
         if (isFinishing || isDestroyed || safeMode || !::tasks.isInitialized) return
         try {
             val s = session
-            (s ?: if (tab == 0) tasks else agents).update()
+            settings?.takeIf { s == null }?.update() ?: (s ?: if (tab == 0) tasks else agents).update()
             // Telas largas: a lista lateral e a Atividade acompanham os eventos ao vivo
             if (spec?.pane != Pane.COMPACT && s != null) tasks.update()
             login?.update()
@@ -382,6 +443,7 @@ class MainActivity : Activity() {
         when {
             safeMode -> @Suppress("DEPRECATION") super.onBackPressed()
             session != null -> closeConversation()
+            settings != null -> closeSettings()
             tab != 0 && Agents.ALL.any { Agents.ready(this, it.id) } -> goToTasks()
             else -> @Suppress("DEPRECATION") super.onBackPressed()
         }

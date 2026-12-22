@@ -40,23 +40,23 @@ object Attachments {
     fun kind(mime: String, name: String): String {
         val e = ext(name)
         return when {
-            mime.startsWith("image/") -> "Imagem"
+            mime.startsWith("image/") -> tr("Imagem")
             mime == "application/pdf" -> "PDF"
-            e in CODE_EXT -> "Código"
-            mime.startsWith("text/") -> "Texto"
-            mime.contains("zip") || mime.contains("tar") || mime.contains("compressed") || e in setOf("zip", "gz", "tgz", "7z", "rar") -> "Compactado"
-            mime.startsWith("audio/") -> "Áudio"
-            mime.startsWith("video/") -> "Vídeo"
-            mime.contains("word") || mime.contains("document") || mime.contains("sheet") || mime.contains("presentation") -> "Documento"
-            else -> "Arquivo"
+            e in CODE_EXT -> tr("Código")
+            mime.startsWith("text/") -> tr("Texto")
+            mime.contains("zip") || mime.contains("tar") || mime.contains("compressed") || e in setOf("zip", "gz", "tgz", "7z", "rar") -> tr("Compactado")
+            mime.startsWith("audio/") -> tr("Áudio")
+            mime.startsWith("video/") -> tr("Vídeo")
+            mime.contains("word") || mime.contains("document") || mime.contains("sheet") || mime.contains("presentation") -> tr("Documento")
+            else -> tr("Arquivo")
         }
     }
 
     fun human(n: Long): String = when {
-        n < 0 -> "tamanho desconhecido"
-        n >= 1 shl 20 -> "%.1f MB".format(n / 1048576.0)
-        n >= 1024 -> "${n / 1024} KB"
-        else -> "$n B"
+        n < 0 -> tr("tamanho desconhecido")
+        n >= 1 shl 20 -> I18n.dec(n / 1048576.0, 1) + " MB"
+        n >= 1024 -> I18n.num(n / 1024) + " KB"
+        else -> I18n.num(n) + " B"
     }
 
     /**

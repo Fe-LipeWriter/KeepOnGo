@@ -81,17 +81,17 @@ object Bootstrap {
             for (a in agents) {
                 val cmd = AGENTS[a] ?: continue
                 currentAgent = a
-                phase = "Baixando ${Agents.name(a)}…"; progress = -1f
+                phase = tr("Baixando {0}…", Agents.name(a)); progress = -1f
                 say("→ instalando $a")
                 val code = Runtime.shell(ctx, "export NPM_CONFIG_PREFIX=\$PREFIX NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false; ($cmd) 2>&1") { say("  $it") }
                 if (code == 0 && Runtime.agentInstalled(a)) say("✓ $a instalado")
-                else { lastError = "Não foi possível instalar ${Agents.name(a)}. Verifique a conexão e tente de novo."; say("✗ $a falhou (código $code)") }
+                else { lastError = tr("Não foi possível instalar {0}. Verifique a conexão e tente de novo.", Agents.name(a)); say("✗ $a falhou (código $code)") }
                 queued = queued - a
             }
-            phase = "Pronto"; say("Pronto.")
+            phase = tr("Pronto"); say("Pronto.")
             return lastError == null
         } catch (e: Exception) {
-            lastError = "Falha ao preparar o ambiente: ${e.message}"
+            lastError = tr("Falha ao preparar o ambiente: {0}", e.message)
             say("✗ erro: ${e.message}")
             return false
         } finally {
@@ -128,7 +128,7 @@ object Bootstrap {
 
     private fun installPackages(ctx: Context, names: List<String>) {
         val cache = File(ctx.cacheDir, "debs").apply { mkdirs() }
-        phase = "Preparando o ambiente…"; progress = 0f
+        phase = tr("Preparando o ambiente…"); progress = 0f
         say("Baixando índice de pacotes…")
         val index = parseIndex(String(get("$REPO/dists/stable/main/binary-aarch64/Packages")))
         val order = resolve(index, names)
@@ -137,7 +137,7 @@ object Bootstrap {
         val installed = if (stateFile.exists()) stateFile.readLines().toMutableSet() else mutableSetOf()
         for ((i, p) in order.withIndex()) {
             progress = i.toFloat() / order.size
-            phase = "Preparando o ambiente"
+            phase = tr("Preparando o ambiente")
             listeners.forEach { it() }
             val f = index.getValue(p)
             val key = "$p=${f["Version"]}"

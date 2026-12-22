@@ -11,6 +11,8 @@ import java.util.concurrent.CopyOnWriteArrayList
  * Os mesmos eventos ficam em `sessions/<id>.jsonl`, então o estado sobrevive à morte do processo.
  */
 object SessionStore {
+    /** Tipos de cartão cujo título é texto do próprio app (traduzido na exibição); nos demais é nome técnico. */
+    val APP_TITLED = setOf("error", "summary", "thinking", "mode")
     private val main = Handler(Looper.getMainLooper())
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
     @Volatile private var pending = false
@@ -173,7 +175,7 @@ object SessionStore {
         map = map.mapValues { (id, s) ->
             if ((s.status == Status.RUNNING || s.status == Status.WAITING_YOU) && id !in runningIds)
                 s.copy(status = Status.KILLED, cards = s.cards.map { if (it.kind == "permission" && it.resolved == null) it.copy(resolved = "expired") else it } +
-                    Card("error", "Interrompida", "O processo do app foi encerrado durante a execução.", false))
+                    Card("error", mark("Interrompida"), mark("O processo do app foi encerrado durante a execução."), false))
             else s
         }
         synchronized(this) { sessions = map + sessions.filterKeys { it in runningIds } }
@@ -233,7 +235,7 @@ object SessionStore {
             effortUsed = o.optString("effort").takeIf { it.isNotEmpty() && it != "null" },
             configConfirmed = o.optBoolean("confirmed"))
         "mode" -> s.copy(mode = o.optString("mode").ifEmpty { s.mode },
-            cards = s.cards + Card("mode", "Permissões", o.optString("mode")))
+            cards = s.cards + Card("mode", mark("Permissões"), o.optString("mode")))
         "message" -> {
             val text = o.optString("text")
             val last = s.cards.lastOrNull()
@@ -241,7 +243,7 @@ object SessionStore {
                 s.copy(cards = s.cards.dropLast(1) + last.copy(body = last.body + text))
             else s.copy(cards = s.cards + Card("message", "", text))
         }
-        "thinking" -> s.copy(cards = s.cards + Card("thinking", "Pensando", o.optString("text")))
+        "thinking" -> s.copy(cards = s.cards + Card("thinking", mark("Pensando"), o.optString("text")))
         "tool_call" -> s.copy(cards = s.cards + Card("tool", o.optString("tool"), o.optString("summary")))
         "tool_result" -> {
             val idx = s.cards.indexOfLast { it.kind == "tool" }
@@ -262,9 +264,9 @@ object SessionStore {
             costUsd = s.costUsd + o.optDouble("cost_usd", 0.0).let { if (it.isNaN()) 0.0 else it })
         "finished" -> s.copy(status = if (o.optBoolean("ok")) Status.DONE else Status.FAILED,
             cards = o.optString("summary").takeIf { it.isNotEmpty() && it != "null" }
-                ?.let { s.cards + Card("summary", "Resultado", it, o.optBoolean("ok")) } ?: s.cards)
+                ?.let { s.cards + Card("summary", mark("Resultado"), it, o.optBoolean("ok")) } ?: s.cards)
         "killed" -> s.copy(status = Status.KILLED, cards = s.cards.map { if (it.kind == "permission" && it.resolved == null) it.copy(resolved = "expired") else it }) .let { k -> k.copy(
-            cards = k.cards + Card("error", "Processo encerrado", "sinal=${o.opt("signal")} código=${o.opt("exit_code")}", false)) }
+            cards = k.cards + Card("error", mark("Processo encerrado"), "sinal=${o.opt("signal")} código=${o.opt("exit_code")}", false)) }
         "stderr" -> s.copy(cards = s.cards + Card("stderr", "stderr", o.optString("line"), false))
         "raw" -> s.copy(cards = s.cards + Card("raw", "", o.optString("line")))
         "_ended" -> if (s.status == Status.RUNNING) s.copy(status = Status.DONE) else s

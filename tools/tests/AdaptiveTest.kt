@@ -1,5 +1,5 @@
 // Testes da interface adaptativa (0.7.4), na JVM, sem Android.
-// uso: kotlinc tools/tests/AdaptiveTest.kt android/app/src/main/java/dev/keepongo/core/{Adaptive,Model,Attachments}.kt -include-runtime -d /tmp/ad.jar
+// uso: kotlinc tools/tests/AdaptiveTest.kt android/app/src/main/java/dev/keepongo/core/{Adaptive,Model,Attachments,I18n}.kt -include-runtime -d /tmp/ad.jar
 import dev.keepongo.core.*
 
 var fails = 0

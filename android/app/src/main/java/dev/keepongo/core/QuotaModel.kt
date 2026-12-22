@@ -88,9 +88,9 @@ object QuotaLogic {
         val root = JSONObject(raw)
         val u = root.optJSONObject("usage") ?: return null
         val defs = listOf(
-            Triple("rolling", "5h", "5 horas"),
-            Triple("weekly", "weekly", "Semanal"),
-            Triple("monthly", "monthly", "Mensal"),
+            Triple("rolling", "5h", windowLabel("5h")),
+            Triple("weekly", "weekly", windowLabel("weekly")),
+            Triple("monthly", "monthly", windowLabel("monthly")),
         )
         val windows = ArrayList<QuotaWindow>()
         for ((key, id, label) in defs) {
@@ -114,12 +114,24 @@ object QuotaLogic {
         )
     }.getOrNull()
 
+    /** Rótulo-fonte (pt-BR) de uma janela conhecida; guardado nos dados e traduzido só na exibição. */
     fun windowLabel(id: String): String = when (id) {
-        "5h", "five_hour", "rolling" -> "5 horas"
-        "weekly", "seven_day" -> "Semanal"
-        "monthly" -> "Mensal"
+        "5h", "five_hour", "rolling" -> mark("5 horas")
+        "weekly", "seven_day" -> mark("Semanal")
+        "monthly" -> mark("Mensal")
         else -> id
     }
+
+    /** Mensagem de erro exibida: textos do próprio app traduzidos; o restante (detalhe técnico, HTTP) intacto. */
+    fun displayError(e: String): String {
+        val keys = listOf("Disponível apenas para assinatura OpenCode Go", "Resposta inesperada do OpenCode Go",
+            "Cota indisponível para esta chave", "Cota indisponível")
+        val k = keys.firstOrNull { e.startsWith(it) } ?: return e
+        return tr(k) + e.removePrefix(k)
+    }
+
+    /** Rótulo exibido: janelas conhecidas no idioma da interface; nomes vindos do provedor ficam como estão. */
+    fun displayLabel(w: QuotaWindow): String = windowLabel(w.id).let { if (it != w.id) tr(it) else w.label }
 
     /** Converte timestamp ISO-8601 UTC (`YYYY-MM-DDTHH:MM:SSZ` ou com fração) em ms desde epoch. */
     fun parseIsoUtcMs(iso: String): Long? {
@@ -147,27 +159,27 @@ object QuotaLogic {
     }
 
     fun formatAge(fetchedMs: Long, nowMs: Long): String {
-        if (fetchedMs <= 0L) return "sem leitura"
+        if (fetchedMs <= 0L) return tr("sem leitura")
         val s = ((nowMs - fetchedMs).coerceAtLeast(0L)) / 1000L
         return when {
-            s < 45 -> "agora"
-            s < 3600 -> "há ${s / 60} min"
-            s < 86400 -> "há ${s / 3600} h"
-            else -> "há ${s / 86400} d"
+            s < 45 -> tr("agora")
+            s < 3600 -> tr("há {0} min", I18n.num(s / 60))
+            s < 86400 -> tr("há {0} h", I18n.num(s / 3600))
+            else -> tr("há {0} d", I18n.num(s / 86400))
         }
     }
 
     fun formatReset(resetsAtMs: Long?, nowMs: Long): String? {
         if (resetsAtMs == null || resetsAtMs <= 0L) return null
         val diff = resetsAtMs - nowMs
-        if (diff <= 0L) return "renova agora"
+        if (diff <= 0L) return tr("renova agora")
         val mins = diff / 60_000L
         val hours = mins / 60L
         val days = hours / 24L
         return when {
-            days > 0 -> "renova em ${days}d ${hours % 24}h"
-            hours > 0 -> "renova em ${hours}h ${mins % 60}min"
-            else -> "renova em ${mins.coerceAtLeast(1)}min"
+            days > 0 -> tr("renova em {0} d {1} h", I18n.num(days), I18n.num(hours % 24))
+            hours > 0 -> tr("renova em {0} h {1} min", I18n.num(hours), I18n.num(mins % 60))
+            else -> tr("renova em {0} min", I18n.num(mins.coerceAtLeast(1)))
         }
     }
 }

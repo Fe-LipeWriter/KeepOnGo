@@ -1,0 +1,475 @@
+# KeepOnGo · catálogo ar · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	"{0}" غير متاح في هذا النموذج. اختر مستوى:
+5 horas	5 ساعات
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	رفضت OpenAI الرمز (منتهي الصلاحية أو مستخدم من قبل). حاول مرة أخرى.
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	يُحفظ المفتاح على هذا الجهاز فقط، في ملف بيانات الاعتماد الخاص بـ OpenCode.
+A conversa será movida para a nova pasta.	سيتم نقل المحادثة إلى المجلد الجديد.
+A cota do Claude atualiza automaticamente durante as tarefas	تتحدّث حصة Claude تلقائيًا أثناء تنفيذ المهام
+A execução, o contexto e o histórico não mudam	لا يتغيّر التنفيذ ولا السياق ولا السجل
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	المجلد فارغ وستتم إزالته. لن تُحذف أي محادثة.
+A tarefa falhou.	فشلت المهمة.
+Abrir	فتح
+Abrir ajuste	فتح الإعداد
+Abrir ajustes do app	فتح إعدادات التطبيق
+Abrir o assistente do OpenCode	فتح مساعد OpenCode
+Abrir pasta	فتح المجلد
+Abrir página de login	فتح صفحة تسجيل الدخول
+Abrir página de novo	فتح الصفحة مرة أخرى
+Acesso às suas pastas	الوصول إلى مجلداتك
+Adicionar provedor	إضافة مزوّد
+Agente	الوكيل
+Agentes	الوكلاء
+Agentes concluíram	أنهى الوكلاء عملهم
+Agentes em execução	وكلاء قيد التشغيل
+Aguardando seu login	في انتظار تسجيل دخولك
+Aguarde a instalação atual	انتظر انتهاء التثبيت الحالي
+Ajustes:	الإعدادات:
+Alterar	تغيير
+Alto	مرتفع
+Ambiente: {0}	البيئة: {0}
+Analise os arquivos anexados.	حلّل الملفات المرفقة.
+Anexar arquivos	إرفاق ملفات
+Anexo não enviado: {0}. A mensagem não foi enviada.	لم يُرسل المرفق: {0}. لم تُرسل الرسالة.
+Anexos: {0}	المرفقات: {0}
+Aplica na hora, inclusive a pedidos pendentes	يُطبَّق فورًا، بما في ذلك الطلبات المعلّقة
+Aprovado pelo modo de permissões	تمت الموافقة بواسطة وضع الأذونات
+Armazenamento	التخزين
+Armazenamento interno	التخزين الداخلي
+Armazenamento interno (permitir acesso)	التخزين الداخلي (السماح بالوصول)
+Arquivo	ملف
+Arquivo criado	تم إنشاء الملف
+Arquivo editado	تم تعديل الملف
+Arquivo removido	تمت إزالة الملف
+Arquivos	الملفات
+As conversas voltam para a lista principal	تعود المحادثات إلى القائمة الرئيسية
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	الاشتراكات (ChatGPT وCopilot) تسجّل الدخول عبر المتصفح؛ والبقية تتطلب مفتاح API.
+Ativar	تفعيل
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	فعّل تسجيل الدخول برمز الجهاز في إعدادات الأمان في ChatGPT، أو استخدم تسجيل الدخول عبر المتصفح.
+Atualizar agente	تحديث الوكيل
+Atualizar cota	تحديث الحصة
+Atualizar lista	تحديث القائمة
+Atualizar níveis de esforço	تحديث مستويات الجهد
+Atualmente: {0}	حاليًا: {0}
+Autonomia	استقلالية
+Autonomia total	استقلالية كاملة
+Autorize o acesso na página oficial.	اسمح بالوصول في الصفحة الرسمية.
+Avançado	متقدّم
+Baixa a versão mais recente	ينزّل أحدث إصدار
+Baixa para {0}	ينزّل إلى {0}
+Baixando {0}…	جارٍ تنزيل {0}…
+Baixo	منخفض
+Bateria sem restrições	البطارية دون قيود
+Busca no código	بحث في الشيفرة
+Buscar (ex.: {0})	بحث (مثل: {0})
+Buscar sessões	البحث في الجلسات
+Caminho copiado	تم نسخ المسار
+Cancelar	إلغاء
+Chaves de API (opcional)	مفاتيح API (اختياري)
+Clonando {0}…	جارٍ استنساخ {0}…
+Clonar	استنساخ
+Clonar repositório Git	استنساخ مستودع Git
+Colar	لصق
+Cole a chave aqui	الصق المفتاح هنا
+Cole o código aqui	الصق الرمز هنا
+Cole o código de autorização.	الصق رمز التفويض.
+Cole o endereço que começa com {0}	الصق العنوان الذي يبدأ بـ {0}
+Cole sua chave de API	الصق مفتاح API الخاص بك
+Comando	أمر
+Como entrar?	كيف تريد تسجيل الدخول؟
+Compactado	ملف مضغوط
+Conclua o login no navegador e volte ao app	أكمل تسجيل الدخول في المتصفح ثم عُد إلى التطبيق
+Concluir com o endereço colado	الإكمال بالعنوان الملصق
+Conclusões e alertas	الإنجازات والتنبيهات
+Conectado	متصل
+Conectado · pronto para trabalhar	متصل · جاهز للعمل
+Conectar provedor ao {0}	ربط مزوّد بـ {0}
+Conecte um agente para começar	اربط وكيلًا للبدء
+Configurar	إعداد
+Configurações	الإعدادات
+Confirmar	تأكيد
+Consultando cota	جارٍ الاستعلام عن الحصة
+Consultando {0}…	جارٍ الاستعلام من {0}…
+Conta do Console	حساب Console
+Continuar	متابعة
+Conversa copiada	تم نسخ المحادثة
+Conversa movida para "{0}"	نُقلت المحادثة إلى "{0}"
+Conversa movida para a lista principal	نُقلت المحادثة إلى القائمة الرئيسية
+Conversa na lista principal	المحادثة في القائمة الرئيسية
+Copiar	نسخ
+Copiar conversa inteira	نسخ المحادثة كاملة
+Copiar código e abrir página	نسخ الرمز وفتح الصفحة
+Copiar pasta do projeto	نسخ مجلد المشروع
+Copiar última resposta	نسخ آخر رد
+Cota consumida: {0}%	الحصة المستهلكة: {0}%
+Cota indisponível	الحصة غير متاحة
+Cota indisponível para esta chave	الحصة غير متاحة لهذا المفتاح
+Cota · {0}	الحصة · {0}
+Criar	إنشاء
+Criar e mover	إنشاء ونقل
+Crie um README claro	اكتب ملف README واضحًا
+Código	شيفرة
+Delegue uma tarefa e acompanhe daqui	فوّض مهمة وتابعها من هنا
+Depois de autorizar, copie o código mostrado e volte para cá.	بعد التفويض، انسخ الرمز المعروض وعُد إلى هنا.
+Depois de autorizar, volte para cá. A conexão termina sozinha.	بعد التفويض، عُد إلى هنا. سيكتمل الاتصال تلقائيًا.
+Depois de autorizar, volte para cá: a conexão termina sozinha.	بعد التفويض، عُد إلى هنا: سيكتمل الاتصال تلقائيًا.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	صِف المهمة كما تشرحها لزميل في الفريق. يعمل الوكيل وحده، حتى مع قفل الشاشة، ويُعلمك عند الانتهاء.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	صِف المهمة كما تشرحها لزميل في الفريق. يعمل الوكيل وحده، حتى والهاتف في جيبك، ويُعلمك عند الانتهاء.
+Descreva a tarefa…	صِف المهمة…
+Detalhes	التفاصيل
+Digitar chave de API	إدخال مفتاح API
+Digite e confirme	اكتب ثم أكّد
+Digite este código na página da OpenAI:	أدخل هذا الرمز في صفحة OpenAI:
+Disponível apenas para assinatura OpenCode Go	متاح فقط مع اشتراك OpenCode Go
+Disponível depois de instalar o primeiro agente.	متاح بعد تثبيت أول وكيل.
+Documento	مستند
+Edita arquivos sozinho; pergunta antes de rodar comandos	يعدّل الملفات وحده؛ ويسأل قبل تشغيل الأوامر
+Edição	تعديل
+Edições livres	تعديلات حرة
+Ele aparece na página depois que você autoriza o acesso.	يظهر في الصفحة بعد أن تسمح بالوصول.
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	صالح لمدة 15 دقيقة. إذا ذكرت الصفحة أن تسجيل الدخول بالرمز معطّل، ففعّل "التفويض برمز الجهاز" في إعدادات الأمان في ChatGPT.
+Encerra a execução; os arquivos do projeto ficam	يوقف التنفيذ؛ وتبقى ملفات المشروع
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	يوقف الوكيل دون استئناف. وتبقى ملفات المشروع
+Encontre e corrija bugs óbvios	اعثر على الأخطاء الواضحة وأصلحها
+Entrar	تسجيل الدخول
+Entrar com código de dispositivo	تسجيل الدخول برمز الجهاز
+Entrar com outra conta	تسجيل الدخول بحساب آخر
+Entrar no {0}	تسجيل الدخول إلى {0}
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	سجّل الدخول بالحسابات والاشتراكات التي تستخدمها بالفعل. يعمل الوكلاء هنا على هاتفك.
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	سجّل الدخول بحسابك في Claude أو ChatGPT أو Google. يستغرق ذلك دقيقة.
+Entregando ao Codex…	جارٍ التسليم إلى Codex…
+Enviar	إرسال
+Escolha o esforço para este modelo (ou use o padrão):	اختر الجهد لهذا النموذج (أو استخدم الافتراضي):
+Escolha o provedor	اختر المزوّد
+Escolha uma pasta ou crie uma nova	اختر مجلدًا أو أنشئ مجلدًا جديدًا
+Escolher pasta…	اختيار مجلد…
+Escreva testes para as funções principais	اكتب اختبارات للدوال الرئيسية
+Esforço definido pelo modelo	الجهد يحدّده النموذج
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	جهد النموذج: {0}. ستتم إزالة الإعداد المنفصل "{1}".
+Esforço padrão	الجهد الافتراضي
+Esforço · {0}	الجهد · {0}
+Esforço: {0}	الجهد: {0}
+Esforço: {0} (no modelo)	الجهد: {0} (ضمن النموذج)
+Espaço	مسافة
+Este modelo	هذا النموذج
+Este modelo não oferece níveis de esforço	لا يوفّر هذا النموذج مستويات للجهد
+Este modelo traz o esforço no próprio identificador	يتضمّن هذا النموذج الجهد في معرّفه
+Excluir	حذف
+Excluir a pasta "{0}"?	حذف المجلد "{0}"؟
+Excluir conversa	حذف المحادثة
+Excluir esta conversa?	حذف هذه المحادثة؟
+Excluir pasta	حذف المجلد
+Execução contínua	التشغيل المستمر
+Expirou (o agente foi encerrado antes da resposta)	انتهت الصلاحية (توقّف الوكيل قبل الرد)
+Explique a estrutura deste projeto	اشرح بنية هذا المشروع
+Falha ao clonar: {0}	فشل الاستنساخ: {0}
+Falha ao iniciar agente	تعذّر بدء الوكيل
+Falha ao preparar o ambiente: {0}	تعذّر تجهيز البيئة: {0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	خطأ في الشبكة أثناء الاتصال بـ OpenAI. تحقّق من الاتصال وحاول مرة أخرى.
+Falha: {0}	فشل: {0}
+Fechar	إغلاق
+Ferramentas de desenvolvimento	أدوات التطوير
+ID do modelo	معرّف النموذج
+Idioma	اللغة
+Idioma do sistema	لغة النظام
+Imagem	صورة
+Iniciando…	جارٍ البدء…
+Instalado · falta entrar na sua conta	مثبّت · لم يتم تسجيل الدخول إلى حسابك بعد
+Instalado · {0}	مثبّت · {0}
+Instalando…	جارٍ التثبيت…
+Instalar	تثبيت
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	ثبّت فقط ما تستخدمه مشاريعك. يمكن للوكلاء أيضًا التثبيت بأنفسهم باستخدام الأمر {0} (مثل: {1}).
+Interrompida	متوقفة
+Leitura	قراءة
+Lista de conversas	قائمة المحادثات
+Lista informada pelo próprio agente	قائمة يقدّمها الوكيل نفسه
+Login cancelado.	تم إلغاء تسجيل الدخول.
+Mais opções	خيارات أخرى
+Mantenha os agentes trabalhando	أبقِ الوكلاء يعملون
+Manter o modelo atual	الإبقاء على النموذج الحالي
+Mensal	شهري
+Modelo	النموذج
+Modelo padrão	النموذج الافتراضي
+Modelo padrão do agente	النموذج الافتراضي للوكيل
+Modelo · {0}	النموذج · {0}
+Modelo: {0}	النموذج: {0}
+Mostrar detalhes técnicos	إظهار التفاصيل التقنية
+Mover conversa	نقل المحادثة
+Mover esta conversa para uma pasta ou retirar	انقل هذه المحادثة إلى مجلد أو أخرِجها منه
+Mover, retirar ou criar pasta · também: segure e arraste	نقل أو إخراج أو إنشاء مجلد · أو: اضغط مطولًا واسحب
+Muda agora, sem interromper	يتغيّر الآن دون مقاطعة
+Muda agora, sem interromper a tarefa	يتغيّر الآن دون مقاطعة المهمة
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	يتغيّر الاسم في القائمة فقط؛ ويستمر التنفيذ والسياق والسجل.
+Muda só o rótulo; histórico e execução continuam.	يتغيّر الاسم فقط؛ ويستمر السجل والتنفيذ.
+Muito alto	مرتفع جدًا
+Máximo	الأقصى
+Médio	متوسط
+Mínimo	أدنى
+Na fila…	في قائمة الانتظار…
+Nada encontrado	لم يُعثر على شيء
+Nada é perguntado — use em pastas que você confia	لا يُطرح أي سؤال — استخدمه في المجلدات التي تثق بها
+Negado	مرفوض
+Negar	رفض
+Nenhum agente trabalhando agora	لا يعمل أي وكيل الآن
+Nenhum navegador encontrado	لم يُعثر على متصفح
+Nenhum provedor encontrado.	لم يُعثر على مزوّد.
+Nenhum seletor de arquivos disponível neste aparelho	لا يتوفر منتقي ملفات على هذا الجهاز
+Nenhuma	لا شيء
+Nenhuma conversa corresponde à busca.	لا توجد محادثة تطابق البحث.
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	على هذا الجهاز (ColorOS/OxygenOS): في استخدام البطارية للتطبيق، اسمح بالنشاط في الخلفية والتشغيل التلقائي.
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	على هذا الجهاز (Huawei/Honor): في تشغيل التطبيقات، أدِر {0} يدويًا واسمح بالتشغيل في الخلفية.
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	على هذا الجهاز (Samsung): في بطارية التطبيق، اختر "غير مقيّد" وأزِل {0} من "التطبيقات في وضع السكون".
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	على هذا الجهاز (Xiaomi/HyperOS): في معلومات التطبيق، فعّل "التشغيل التلقائي" واختر "بلا قيود" في توفير البطارية.
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	على هذا الجهاز (vivo): في البطارية، اسمح لـ {0} باستهلاك مرتفع في الخلفية.
+Nome	الاسم
+Nome da conversa	اسم المحادثة
+Nome da nova pasta	اسم المجلد الجديد
+Nome da pasta	اسم المجلد
+Notificações	الإشعارات
+Nova	جديدة
+Nova pasta	مجلد جديد
+Nova pasta aqui	مجلد جديد هنا
+Nova pasta…	مجلد جديد…
+Nova tarefa	مهمة جديدة
+Novo arquivo	ملف جديد
+Não aparece mais na lista do agente · mantido até você trocar	لم يعد في قائمة الوكيل · يبقى حتى تغيّره
+Não foi possível concluir: {0}	تعذّر الإكمال: {0}
+Não foi possível consultar: {0}	تعذّر الاستعلام: {0}
+Não foi possível entrar.	تعذّر تسجيل الدخول.
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	تعذّر تثبيت {0}. تحقّق من الاتصال وحاول مرة أخرى.
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	تعذّرت قراءة مزوّدي OpenCode. تحقّق من الاتصال.
+Níveis de esforço do modelo escolhido	مستويات الجهد للنموذج المختار
+O Android exige "Acesso a todos os arquivos"	يتطلب Android إذن "الوصول إلى جميع الملفات"
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	في الوضع غير التفاعلي لا يطلب Codex موافقات: فهو يعمل دائمًا داخل المجلد المختار.
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	لا يطلب Codex موافقات أثناء التنفيذ: يُطبَّق الوضع بدءًا من الرسالة التالية
+O KeepOnGo encontrou um erro	واجه KeepOnGo خطأً
+O agente está esperando você permitir ou negar uma ação	ينتظر الوكيل أن تسمح بإجراء أو ترفضه
+O agente está trabalhando…	الوكيل يعمل…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	سيتم إيقاف الوكيل ولن يُستأنف. سيُحذف سجل هذه المحادثة من التطبيق؛ ولن تُحذف ملفات المشروع.
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	سيتم إيقاف الوكيل ولن يُستأنف. لن تُحذف ملفات المشروع.
+O esforço "{0}" deixaria de valer.	لن يعود الجهد "{0}" ساريًا.
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	سيُحذف سجل هذه المحادثة من التطبيق؛ ولن تُحذف ملفات المشروع.
+O nome muda só na lista do app.	يتغيّر الاسم في قائمة التطبيق فقط.
+O organizador de pastas de sessões é separado.	منظّم مجلدات الجلسات منفصل.
+O processo do app foi encerrado durante a execução.	أُنهيت عملية التطبيق أثناء التنفيذ.
+O que vamos construir?	ماذا سنبني؟
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	جاء الرد من تسجيل دخول سابق. اضغط "حاول مرة أخرى" واستخدم الصفحة المفتوحة الآن فقط.
+O valor exato aceito pelo agente.	القيمة الدقيقة التي يقبلها الوكيل.
+Ocultar detalhes técnicos	إخفاء التفاصيل التقنية
+Ok	حسنًا
+Onde o agente vai trabalhar?	أين سيعمل الوكيل؟
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI وCopilot وAnthropic ومفتاح API…
+Organiza conversas dentro do app; não move arquivos do projeto.	ينظّم المحادثات داخل التطبيق؛ ولا ينقل ملفات المشروع.
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	يردّ الوكلاء باللغة التي تكتب بها؛ هذا الخيار يغيّر الواجهة فقط.
+Os agentes seguem com a tela bloqueada	يواصل الوكلاء العمل مع قفل الشاشة
+Os arquivos do projeto ficam	تبقى ملفات المشروع
+Os arquivos do projeto não são apagados.	لن تُحذف ملفات المشروع.
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	حُفظت التفاصيل في {0}. بياناتك وجلساتك محفوظة.
+Outro identificador de modelo	معرّف نموذج آخر
+Outro identificador…	معرّف آخر…
+Padrão do agente	افتراضي الوكيل
+Padrão do modelo	افتراضي النموذج
+Padrão · {0}	افتراضي · {0}
+Para as próximas mensagens	للرسائل التالية
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	لكي يعمل الوكلاء في مجلدات خارج التطبيق (مثل: المستندات، المشاريع)، يتطلب Android إذن "الوصول إلى جميع الملفات". لا يتعامل الوكلاء إلا مع المجلد الذي تختاره.
+Parar	إيقاف
+Parar tudo	إيقاف الكل
+Pasta	مجلد
+Pasta "{0}" criada	تم إنشاء المجلد "{0}"
+Pasta do projeto	مجلد المشروع
+Pasta excluída · conversas preservadas	تم حذف المجلد · المحادثات محفوظة
+Pasta: {0}	المجلد: {0}
+Pedidos de permissão	طلبات الأذونات
+Pedidos, respostas e ações em Markdown	الطلبات والردود والإجراءات بتنسيق Markdown
+Pensando	يفكّر
+Perguntar	السؤال
+Perguntar antes de agir	السؤال قبل التنفيذ
+Permissão ({0}): {1}	إذن ({0}): {1}
+Permissão pedida · {0}	طُلب إذن · {0}
+Permissões	الأذونات
+Permissões desta conversa	أذونات هذه المحادثة
+Permissões dos agentes	أذونات الوكلاء
+Permissões para novas tarefas	أذونات المهام الجديدة
+Permissões: {0}	الأذونات: {0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	اسمح بالتشغيل المستمر حتى لا تتوقف المهام عند قفل الشاشة.
+Permitido	مسموح
+Permitido nesta sessão	مسموح في هذه الجلسة
+Permitir	سماح
+Persistente	دائم
+Pesquisa web	بحث على الويب
+Plano	خطة
+Preparando o ambiente	جارٍ تجهيز البيئة
+Preparando o ambiente…	جارٍ تجهيز البيئة…
+Preparando o login oficial…	جارٍ تجهيز تسجيل الدخول الرسمي…
+Preparando {0}	جارٍ تجهيز {0}
+Preparando…	جارٍ التجهيز…
+Processo encerrado	انتهت العملية
+Progresso, conclusões e retomadas	التقدّم والإنجازات والاستئنافات
+Projetos do app ou armazenamento interno	مشاريع التطبيق أو التخزين الداخلي
+Projetos do {0}	مشاريع {0}
+Pronto	جاهز
+Próxima mensagem:	الرسالة التالية:
+Página web	صفحة ويب
+Registro do ambiente	سجل البيئة
+Registro técnico do ambiente	السجل التقني للبيئة
+Removendo…	جارٍ الإزالة…
+Remover	إزالة
+Remover "{0}" e usar o padrão	إزالة "{0}" واستخدام الافتراضي
+Remover ajuste separado e usar o padrão	إزالة الإعداد المنفصل واستخدام الافتراضي
+Remover {0}	إزالة {0}
+Renomear	إعادة التسمية
+Renomear conversa	إعادة تسمية المحادثة
+Renomear pasta	إعادة تسمية المجلد
+Responder ou pedir mais…	ردّ أو اطلب المزيد…
+Resposta copiada	تم نسخ الرد
+Resposta inesperada do OpenCode Go	ردّ غير متوقع من OpenCode Go
+Resultado	النتيجة
+Retomada automaticamente após interrupção	استُؤنفت تلقائيًا بعد انقطاع
+Retomar tarefas interrompidas	استئناف المهام المتوقفة
+Sair da conta	تسجيل الخروج
+Sair de todos os provedores	تسجيل الخروج من جميع المزوّدين
+Salvando…	جارٍ الحفظ…
+Salvar	حفظ
+Saída bruta e erros do agente	المخرجات الخام وأخطاء الوكيل
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	إذا عرض المتصفح "تعذّر الوصول إلى localhost"، فانسخ العنوان من الشريط (يبدأ بـ {0}) والصقه أدناه.
+Se o sistema encerrar um agente, ele continua sozinho	إذا أوقف النظام وكيلًا، فإنه يتابع وحده
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	إذا توقف الوكلاء عند قفل الشاشة، فافتح إعدادات التطبيق واسمح بالتشغيل في الخلفية دون قيود على البطارية. لدى بعض الشركات المصنّعة ميزات خاصة لتوفير الطاقة بأسماء مختلفة.
+Sem dados de cota disponíveis	لا تتوفر بيانات للحصة
+Sem pasta (lista principal)	دون مجلد (القائمة الرئيسية)
+Sem raciocínio	دون استدلال
+Semanal	أسبوعي
+Sempre	دائمًا
+Será exibida após executar uma tarefa	ستظهر بعد تنفيذ مهمة
+Sessão retomada automaticamente	استُؤنفت الجلسة تلقائيًا
+Sobre	حول
+Sua assinatura Claude Pro ou Max	اشتراكك في Claude Pro أو Max
+Sua conta ChatGPT Plus, Pro ou Team	حسابك في ChatGPT Plus أو Pro أو Team
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	حسابك في Google (Google AI Pro أو Ultra أو المجاني)
+Subagente	وكيل فرعي
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	فقط إذا كنت لا تريد تسجيل الدخول بحسابك. لها الأولوية على تسجيل الدخول.
+Tarefas	المهام
+Tentar de novo	حاول مرة أخرى
+Tente novamente.	يُرجى المحاولة مرة أخرى.
+Texto	نص
+Tipo de conta do GitHub	نوع حساب GitHub
+Toque para ver os resultados	اضغط لعرض النتائج
+Troca para a próxima mensagem; histórico e contexto continuam	يتبدّل للرسالة التالية؛ ويستمر السجل والسياق
+Trocar e usar o modelo como está	التبديل واستخدام النموذج كما هو
+Trocar e usar o padrão do modelo	التبديل واستخدام الإعداد الافتراضي للنموذج
+URL do repositório	عنوان URL للمستودع
+Ultra	فائق
+Usar	استخدام
+Usar código	استخدام رمز
+Usar esta pasta	استخدام هذا المجلد
+Use ChatGPT, Copilot, Claude e outros provedores	استخدم ChatGPT وCopilot وClaude ومزوّدين آخرين
+Vale para as próximas mensagens	يُطبَّق على الرسائل التالية
+Vazio	فارغ
+Ver as conversas guardadas aqui	عرض المحادثات المحفوظة هنا
+Verificando…	جارٍ التحقق…
+Versão {0}	الإصدار {0}
+Versões anteriores	إصدارات سابقة
+Você	أنت
+Você aprova comandos e edições (também pela notificação)	أنت توافق على الأوامر والتعديلات (من الإشعار أيضًا)
+Volta para a lista principal	يعود إلى القائمة الرئيسية
+Voltar	رجوع
+Vídeo	فيديو
+agora	الآن
+aguardando você	بانتظارك
+arquivo indisponível ou removido	الملف غير متاح أو تمت إزالته
+atualizado {0}	تم التحديث {0}
+atualizando…	جارٍ التحديث…
+concluída	مكتملة
+conectado	متصل
+configurar	إعداد
+confirmado pelo agente	أكّده الوكيل
+desatualizado · {0}	قديم · {0}
+erro de leitura	خطأ في القراءة
+esforço gerenciado pelo {0}	الجهد يديره {0}
+esforço no modelo	الجهد ضمن النموذج
+esforço padrão do modelo	الجهد الافتراضي للنموذج
+esforço {0} (definido pelo modelo)	الجهد {0} (يحدّده النموذج)
+esforço {0} ({1})	الجهد {0} ({1})
+falhou	فشلت
+falhou (código {0})	فشل (الرمز {0})
+há {0} d	منذ {0} ي
+há {0} h	منذ {0} س
+há {0} min	منذ {0} د
+indisponível	غير متاح
+interrompida	متوقفة
+maior que {0}	أكبر من {0}
+modelo confirmado	تم تأكيد النموذج
+modelo confirmado; esforço solicitado	تم تأكيد النموذج؛ وطُلب الجهد
+não foi possível criar a pasta de anexos	تعذّر إنشاء مجلد المرفقات
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	لم يعد Codex ينتظر ({0}). اضغط "حاول مرة أخرى".
+o Codex respondeu {0}: {1}	ردّ Codex بـ {0}: {1}
+pendente	معلّق
+renova agora	يتجدّد الآن
+renova em {0} d {1} h	يتجدّد خلال {0} ي {1} س
+renova em {0} h {1} min	يتجدّد خلال {0} س {1} د
+renova em {0} min	يتجدّد خلال {0} د
+retomando	جارٍ الاستئناف
+selecionado	محدّد
+sem ajuste de esforço	لا يوجد إعداد للجهد
+sem leitura	لم تتم القراءة بعد
+sem permissão de leitura (escolha de novo)	لا يوجد إذن قراءة (اختر مرة أخرى)
+solicitado	مطلوب
+tamanho desconhecido	الحجم غير معروف
+trabalhando	يعمل
+{0} aguardando você	{0} بانتظارك
+{0} começou a trabalhar	بدأ {0} العمل
+{0} já pode trabalhar com a sua conta.	أصبح {0} جاهزًا للعمل بحسابك.
+{0} não oferece ajuste de esforço	لا يوفّر {0} إعدادًا للجهد
+{0} níveis	المستويات: {0}
+{0} pede permissão: {1}	يطلب {0} إذنًا: {1}
+{0} pronto	{0} جاهز
+{0} tokens	الرموز المميزة: {0}
+{0} trabalhando	{0} قيد العمل
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	يستخدم {0} المستوى {1} في معرّفه؛ لا يوجد مستوى منفصل لإرساله.
+{0} · Cota	{0} · الحصة
+{0} · alterar modo	{0} · تغيير الوضع
+{0} · aplicado agora	{0} · طُبّق الآن
+{0} · vale a partir da próxima mensagem	{0} · يُطبَّق بدءًا من الرسالة التالية
+{0}%	{0}%
+{0}% usado	المستخدم {0}%
+Áudio	صوت
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#zero	لا توجد محادثات لإعادتها إلى القائمة الرئيسية. لن تُحذف أي جلسة أو سجل أو ملف مشروع.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#one	ستعود المحادثة إلى القائمة الرئيسية. لن تُحذف أي جلسة أو سجل أو ملف مشروع.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#two	ستعود المحادثتان إلى القائمة الرئيسية. لن تُحذف أي جلسة أو سجل أو ملف مشروع.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#few	ستعود {0} محادثات إلى القائمة الرئيسية. لن تُحذف أي جلسة أو سجل أو ملف مشروع.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#many	ستعود {0} محادثة إلى القائمة الرئيسية. لن تُحذف أي جلسة أو سجل أو ملف مشروع.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	ستعود {0} محادثة إلى القائمة الرئيسية. لن تُحذف أي جلسة أو سجل أو ملف مشروع.
+Preparando {0} anexos…#zero	لا توجد مرفقات للتجهيز…
+Preparando {0} anexos…#one	جارٍ تجهيز مرفق واحد…
+Preparando {0} anexos…#two	جارٍ تجهيز مرفقين…
+Preparando {0} anexos…#few	جارٍ تجهيز {0} مرفقات…
+Preparando {0} anexos…#many	جارٍ تجهيز {0} مرفقًا…
+Preparando {0} anexos…#other	جارٍ تجهيز {0} مرفق…
+{0} agentes trabalhando#zero	لا يعمل أي وكيل
+{0} agentes trabalhando#one	وكيل واحد يعمل
+{0} agentes trabalhando#two	وكيلان يعملان
+{0} agentes trabalhando#few	{0} وكلاء يعملون
+{0} agentes trabalhando#many	{0} وكيلًا يعملون
+{0} agentes trabalhando#other	{0} وكيل يعملون
+{0} agentes trabalhando · continuam com a tela bloqueada#zero	لا يعمل أي وكيل
+{0} agentes trabalhando · continuam com a tela bloqueada#one	وكيل واحد يعمل · يستمر مع قفل الشاشة
+{0} agentes trabalhando · continuam com a tela bloqueada#two	وكيلان يعملان · يستمران مع قفل الشاشة
+{0} agentes trabalhando · continuam com a tela bloqueada#few	{0} وكلاء يعملون · يستمرون مع قفل الشاشة
+{0} agentes trabalhando · continuam com a tela bloqueada#many	{0} وكيلًا يعملون · يستمرون مع قفل الشاشة
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0} وكيل يعملون · يستمرون مع قفل الشاشة
+{0} arquivos#zero	لا ملفات
+{0} arquivos#one	ملف واحد
+{0} arquivos#two	ملفان
+{0} arquivos#few	{0} ملفات
+{0} arquivos#many	{0} ملفًا
+{0} arquivos#other	{0} ملف
+{0} ações#zero	لا إجراءات
+{0} ações#one	إجراء واحد
+{0} ações#two	إجراءان
+{0} ações#few	{0} إجراءات
+{0} ações#many	{0} إجراءً
+{0} ações#other	{0} إجراء
+{0} conversas#zero	لا محادثات
+{0} conversas#one	محادثة واحدة
+{0} conversas#two	محادثتان
+{0} conversas#few	{0} محادثات
+{0} conversas#many	{0} محادثة
+{0} conversas#other	{0} محادثة

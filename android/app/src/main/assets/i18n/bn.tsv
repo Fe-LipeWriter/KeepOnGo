@@ -1,0 +1,447 @@
+# KeepOnGo · catálogo bn · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	এই মডেলে "{0}" নেই। একটি স্তর বেছে নিন:
+5 horas	৫ ঘণ্টা
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	OpenAI কোডটি প্রত্যাখ্যান করেছে (মেয়াদ শেষ বা আগে ব্যবহৃত)। আবার চেষ্টা করুন।
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	কী শুধু এই ডিভাইসে, OpenCode-এর নিজস্ব ক্রেডেনশিয়াল ফাইলে সংরক্ষিত থাকে।
+A conversa será movida para a nova pasta.	কথোপকথনটি নতুন ফোল্ডারে সরানো হবে।
+A cota do Claude atualiza automaticamente durante as tarefas	কাজ চলার সময় Claude-এর কোটা স্বয়ংক্রিয়ভাবে আপডেট হয়
+A execução, o contexto e o histórico não mudam	এক্সিকিউশন, প্রসঙ্গ ও ইতিহাস বদলায় না
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	ফোল্ডারটি খালি এবং সরিয়ে ফেলা হবে। কোনো কথোপকথন মুছবে না।
+A tarefa falhou.	কাজটি ব্যর্থ হয়েছে।
+Abrir	খুলুন
+Abrir ajuste	সেটিং খুলুন
+Abrir ajustes do app	অ্যাপ সেটিংস খুলুন
+Abrir o assistente do OpenCode	OpenCode সহকারী খুলুন
+Abrir pasta	ফোল্ডার খুলুন
+Abrir página de login	লগইন পেজ খুলুন
+Abrir página de novo	পেজটি আবার খুলুন
+Acesso às suas pastas	আপনার ফোল্ডারে অ্যাক্সেস
+Adicionar provedor	প্রোভাইডার যোগ করুন
+Agente	এজেন্ট
+Agentes	এজেন্ট
+Agentes concluíram	এজেন্টরা কাজ শেষ করেছে
+Agentes em execução	চলমান এজেন্ট
+Aguardando seu login	আপনার লগইনের অপেক্ষায়
+Aguarde a instalação atual	বর্তমান ইনস্টলেশন শেষ হওয়া পর্যন্ত অপেক্ষা করুন
+Ajustes:	সেটিংস:
+Alterar	পরিবর্তন করুন
+Alto	উচ্চ
+Ambiente: {0}	এনভায়রনমেন্ট: {0}
+Analise os arquivos anexados.	সংযুক্ত ফাইলগুলো বিশ্লেষণ করো।
+Anexar arquivos	ফাইল সংযুক্ত করুন
+Anexo não enviado: {0}. A mensagem não foi enviada.	সংযুক্তি পাঠানো হয়নি: {0}। মেসেজ পাঠানো হয়নি।
+Anexos: {0}	সংযুক্তি: {0}
+Aplica na hora, inclusive a pedidos pendentes	সঙ্গে সঙ্গে প্রযোজ্য, অপেক্ষমাণ অনুরোধেও
+Aprovado pelo modo de permissões	অনুমতি মোড দ্বারা অনুমোদিত
+Armazenamento	স্টোরেজ
+Armazenamento interno	অভ্যন্তরীণ স্টোরেজ
+Armazenamento interno (permitir acesso)	অভ্যন্তরীণ স্টোরেজ (অ্যাক্সেসের অনুমতি দিন)
+Arquivo	ফাইল
+Arquivo criado	ফাইল তৈরি হয়েছে
+Arquivo editado	ফাইল সম্পাদিত হয়েছে
+Arquivo removido	ফাইল সরানো হয়েছে
+Arquivos	ফাইল
+As conversas voltam para a lista principal	কথোপকথনগুলো মূল তালিকায় ফিরে যায়
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	সাবস্ক্রিপশন (ChatGPT, Copilot) ব্রাউজারে লগইন করে; অন্যগুলোর জন্য API কী লাগে।
+Ativar	চালু করুন
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	ChatGPT-এর নিরাপত্তা সেটিংসে ডিভাইস কোড লগইন চালু করুন, অথবা ব্রাউজারে লগইন করুন।
+Atualizar agente	এজেন্ট আপডেট করুন
+Atualizar cota	কোটা রিফ্রেশ করুন
+Atualizar lista	তালিকা রিফ্রেশ করুন
+Atualizar níveis de esforço	প্রচেষ্টার স্তর রিফ্রেশ করুন
+Atualmente: {0}	বর্তমানে: {0}
+Autonomia	স্বাধীনতা
+Autonomia total	পূর্ণ স্বাধীনতা
+Autorize o acesso na página oficial.	অফিশিয়াল পেজে অ্যাক্সেসের অনুমতি দিন।
+Avançado	উন্নত
+Baixa a versão mais recente	সর্বশেষ সংস্করণ ডাউনলোড করে
+Baixa para {0}	{0}-এ ডাউনলোড করে
+Baixando {0}…	{0} ডাউনলোড হচ্ছে…
+Baixo	নিম্ন
+Bateria sem restrições	ব্যাটারি সীমাবদ্ধতা ছাড়া
+Busca no código	কোডে খোঁজ
+Buscar (ex.: {0})	খুঁজুন (যেমন: {0})
+Buscar sessões	সেশন খুঁজুন
+Caminho copiado	পাথ কপি হয়েছে
+Cancelar	বাতিল
+Chaves de API (opcional)	API কী (ঐচ্ছিক)
+Clonando {0}…	{0} ক্লোন হচ্ছে…
+Clonar	ক্লোন করুন
+Clonar repositório Git	Git রিপোজিটরি ক্লোন করুন
+Colar	পেস্ট করুন
+Cole a chave aqui	কী এখানে পেস্ট করুন
+Cole o código aqui	কোড এখানে পেস্ট করুন
+Cole o código de autorização.	অনুমোদন কোড পেস্ট করুন।
+Cole o endereço que começa com {0}	{0} দিয়ে শুরু হওয়া ঠিকানাটি পেস্ট করুন
+Cole sua chave de API	আপনার API কী পেস্ট করুন
+Comando	কমান্ড
+Como entrar?	কীভাবে লগইন করতে চান?
+Compactado	সংকুচিত
+Conclua o login no navegador e volte ao app	ব্রাউজারে লগইন শেষ করে অ্যাপে ফিরে আসুন
+Concluir com o endereço colado	পেস্ট করা ঠিকানা দিয়ে শেষ করুন
+Conclusões e alertas	সমাপ্তি ও সতর্কতা
+Conectado	সংযুক্ত
+Conectado · pronto para trabalhar	সংযুক্ত · কাজের জন্য প্রস্তুত
+Conectar provedor ao {0}	{0}-এ একটি প্রোভাইডার সংযুক্ত করুন
+Conecte um agente para começar	শুরু করতে একটি এজেন্ট সংযুক্ত করুন
+Configurar	সেট আপ করুন
+Configurações	সেটিংস
+Confirmar	নিশ্চিত করুন
+Consultando cota	কোটা দেখা হচ্ছে
+Consultando {0}…	{0}-এর কাছে জানতে চাওয়া হচ্ছে…
+Conta do Console	Console অ্যাকাউন্ট
+Continuar	চালিয়ে যান
+Conversa copiada	কথোপকথন কপি হয়েছে
+Conversa movida para "{0}"	কথোপকথন "{0}"-এ সরানো হয়েছে
+Conversa movida para a lista principal	কথোপকথন মূল তালিকায় সরানো হয়েছে
+Conversa na lista principal	কথোপকথন মূল তালিকায়
+Copiar	কপি করুন
+Copiar conversa inteira	পুরো কথোপকথন কপি করুন
+Copiar código e abrir página	কোড কপি করে পেজ খুলুন
+Copiar pasta do projeto	প্রজেক্ট ফোল্ডার কপি করুন
+Copiar última resposta	শেষ উত্তর কপি করুন
+Cota consumida: {0}%	ব্যবহৃত কোটা: {0}%
+Cota indisponível	কোটা পাওয়া যাচ্ছে না
+Cota indisponível para esta chave	এই কী-এর জন্য কোটা পাওয়া যাচ্ছে না
+Cota · {0}	কোটা · {0}
+Criar	তৈরি করুন
+Criar e mover	তৈরি করে সরান
+Crie um README claro	একটি পরিষ্কার README লেখো
+Código	কোড
+Delegue uma tarefa e acompanhe daqui	একটি কাজ দিন এবং এখান থেকেই নজর রাখুন
+Depois de autorizar, copie o código mostrado e volte para cá.	অনুমতি দেওয়ার পর দেখানো কোডটি কপি করে এখানে ফিরে আসুন।
+Depois de autorizar, volte para cá. A conexão termina sozinha.	অনুমতি দেওয়ার পর এখানে ফিরে আসুন। সংযোগ নিজে থেকেই সম্পূর্ণ হবে।
+Depois de autorizar, volte para cá: a conexão termina sozinha.	অনুমতি দেওয়ার পর এখানে ফিরে আসুন: সংযোগ নিজে থেকেই সম্পূর্ণ হবে।
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	কাজটি এমনভাবে বর্ণনা করুন যেন দলের কাউকে বলছেন। এজেন্ট নিজেই কাজ করে, স্ক্রিন লক থাকলেও, এবং শেষ হলে জানায়।
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	কাজটি এমনভাবে বর্ণনা করুন যেন দলের কাউকে বলছেন। এজেন্ট নিজেই কাজ করে, ফোন পকেটে থাকলেও, এবং শেষ হলে জানায়।
+Descreva a tarefa…	কাজটি বর্ণনা করুন…
+Detalhes	বিস্তারিত
+Digitar chave de API	API কী লিখুন
+Digite e confirme	লিখে নিশ্চিত করুন
+Digite este código na página da OpenAI:	OpenAI পেজে এই কোডটি লিখুন:
+Disponível apenas para assinatura OpenCode Go	শুধু OpenCode Go সাবস্ক্রিপশনে উপলব্ধ
+Disponível depois de instalar o primeiro agente.	প্রথম এজেন্ট ইনস্টল করার পর উপলব্ধ।
+Documento	ডকুমেন্ট
+Edita arquivos sozinho; pergunta antes de rodar comandos	নিজেই ফাইল সম্পাদনা করে; কমান্ড চালানোর আগে জিজ্ঞেস করে
+Edição	সম্পাদনা
+Edições livres	মুক্ত সম্পাদনা
+Ele aparece na página depois que você autoriza o acesso.	অ্যাক্সেসের অনুমতি দেওয়ার পর এটি পেজে দেখা যায়।
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	এটি ১৫ মিনিট বৈধ। পেজে যদি বলে কোড দিয়ে লগইন বন্ধ আছে, তাহলে ChatGPT-এর নিরাপত্তা সেটিংসে "ডিভাইস কোড অনুমোদন" চালু করুন।
+Encerra a execução; os arquivos do projeto ficam	এক্সিকিউশন থামায়; প্রজেক্ট ফাইল থেকে যায়
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	এজেন্টকে আর চালু না করে থামায়। প্রজেক্ট ফাইল থেকে যায়
+Encontre e corrija bugs óbvios	স্পষ্ট বাগগুলো খুঁজে ঠিক করো
+Entrar	লগইন করুন
+Entrar com código de dispositivo	ডিভাইস কোড দিয়ে লগইন করুন
+Entrar com outra conta	অন্য অ্যাকাউন্ট দিয়ে লগইন করুন
+Entrar no {0}	{0}-এ লগইন করুন
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	যে অ্যাকাউন্ট ও সাবস্ক্রিপশন আপনি আগে থেকেই ব্যবহার করেন, সেগুলো দিয়ে লগইন করুন। এজেন্টরা এখানেই আপনার ফোনে চলে।
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	আপনার Claude, ChatGPT বা Google অ্যাকাউন্ট দিয়ে লগইন করুন। এক মিনিট লাগে।
+Entregando ao Codex…	Codex-কে হস্তান্তর করা হচ্ছে…
+Enviar	পাঠান
+Escolha o esforço para este modelo (ou use o padrão):	এই মডেলের জন্য প্রচেষ্টা বেছে নিন (অথবা ডিফল্ট ব্যবহার করুন):
+Escolha o provedor	প্রোভাইডার বেছে নিন
+Escolha uma pasta ou crie uma nova	একটি ফোল্ডার বেছে নিন বা নতুন তৈরি করুন
+Escolher pasta…	ফোল্ডার বেছে নিন…
+Escreva testes para as funções principais	প্রধান ফাংশনগুলোর জন্য টেস্ট লেখো
+Esforço definido pelo modelo	প্রচেষ্টা মডেল নির্ধারণ করে
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	মডেলের প্রচেষ্টা: {0}। আলাদা সেটিং "{1}" সরানো হবে।
+Esforço padrão	ডিফল্ট প্রচেষ্টা
+Esforço · {0}	প্রচেষ্টা · {0}
+Esforço: {0}	প্রচেষ্টা: {0}
+Esforço: {0} (no modelo)	প্রচেষ্টা: {0} (মডেলে)
+Espaço	স্পেস
+Este modelo	এই মডেল
+Este modelo não oferece níveis de esforço	এই মডেল প্রচেষ্টার স্তর দেয় না
+Este modelo traz o esforço no próprio identificador	এই মডেল নিজের আইডেন্টিফায়ারেই প্রচেষ্টা রাখে
+Excluir	মুছুন
+Excluir a pasta "{0}"?	"{0}" ফোল্ডারটি মুছবেন?
+Excluir conversa	কথোপকথন মুছুন
+Excluir esta conversa?	এই কথোপকথনটি মুছবেন?
+Excluir pasta	ফোল্ডার মুছুন
+Execução contínua	নিরবচ্ছিন্ন এক্সিকিউশন
+Expirou (o agente foi encerrado antes da resposta)	মেয়াদ শেষ (উত্তরের আগে এজেন্ট থেমে গেছে)
+Explique a estrutura deste projeto	এই প্রজেক্টের কাঠামো ব্যাখ্যা করো
+Falha ao clonar: {0}	ক্লোন ব্যর্থ: {0}
+Falha ao iniciar agente	এজেন্ট চালু করা যায়নি
+Falha ao preparar o ambiente: {0}	এনভায়রনমেন্ট প্রস্তুত করা যায়নি: {0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	OpenAI-এর সঙ্গে যোগাযোগে নেটওয়ার্ক ত্রুটি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।
+Falha: {0}	ব্যর্থ: {0}
+Fechar	বন্ধ করুন
+Ferramentas de desenvolvimento	ডেভেলপমেন্ট টুল
+ID do modelo	মডেল ID
+Idioma	ভাষা
+Idioma do sistema	সিস্টেমের ভাষা
+Imagem	ছবি
+Iniciando…	চালু হচ্ছে…
+Instalado · falta entrar na sua conta	ইনস্টল করা হয়েছে · আপনার অ্যাকাউন্টে লগইন বাকি
+Instalado · {0}	ইনস্টল করা হয়েছে · {0}
+Instalando…	ইনস্টল হচ্ছে…
+Instalar	ইনস্টল করুন
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	শুধু আপনার প্রজেক্টে যা লাগে তা-ই ইনস্টল করুন। এজেন্টরা {0} কমান্ড দিয়ে নিজেরাও ইনস্টল করতে পারে (যেমন: {1})।
+Interrompida	বাধাপ্রাপ্ত
+Leitura	পড়া
+Lista de conversas	কথোপকথনের তালিকা
+Lista informada pelo próprio agente	এজেন্টের নিজের দেওয়া তালিকা
+Login cancelado.	লগইন বাতিল হয়েছে।
+Mais opções	আরও বিকল্প
+Mantenha os agentes trabalhando	এজেন্টদের কাজ চালু রাখুন
+Manter o modelo atual	বর্তমান মডেল রাখুন
+Mensal	মাসিক
+Modelo	মডেল
+Modelo padrão	ডিফল্ট মডেল
+Modelo padrão do agente	এজেন্টের ডিফল্ট মডেল
+Modelo · {0}	মডেল · {0}
+Modelo: {0}	মডেল: {0}
+Mostrar detalhes técnicos	প্রযুক্তিগত বিবরণ দেখান
+Mover conversa	কথোপকথন সরান
+Mover esta conversa para uma pasta ou retirar	এই কথোপকথনটি কোনো ফোল্ডারে সরান বা বের করুন
+Mover, retirar ou criar pasta · também: segure e arraste	ফোল্ডারে সরান, বের করুন বা নতুন তৈরি করুন · অথবা: চেপে ধরে টানুন
+Muda agora, sem interromper	এখনই বদলায়, না থামিয়ে
+Muda agora, sem interromper a tarefa	এখনই বদলায়, কাজ না থামিয়ে
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	শুধু তালিকায় নাম বদলায়; এক্সিকিউশন, প্রসঙ্গ ও ইতিহাস চলতে থাকে।
+Muda só o rótulo; histórico e execução continuam.	শুধু নাম বদলায়; ইতিহাস ও এক্সিকিউশন চলতে থাকে।
+Muito alto	খুব উচ্চ
+Máximo	সর্বোচ্চ
+Médio	মাঝারি
+Mínimo	ন্যূনতম
+Na fila…	সারিতে…
+Nada encontrado	কিছু পাওয়া যায়নি
+Nada é perguntado — use em pastas que você confia	কিছুই জিজ্ঞেস করা হয় না — শুধু বিশ্বস্ত ফোল্ডারে ব্যবহার করুন
+Negado	প্রত্যাখ্যাত
+Negar	প্রত্যাখ্যান করুন
+Nenhum agente trabalhando agora	এখন কোনো এজেন্ট কাজ করছে না
+Nenhum navegador encontrado	কোনো ব্রাউজার পাওয়া যায়নি
+Nenhum provedor encontrado.	কোনো প্রোভাইডার পাওয়া যায়নি।
+Nenhum seletor de arquivos disponível neste aparelho	এই ডিভাইসে কোনো ফাইল পিকার নেই
+Nenhuma	কোনোটি নয়
+Nenhuma conversa corresponde à busca.	খোঁজের সঙ্গে কোনো কথোপকথন মেলেনি।
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	এই ডিভাইসে (ColorOS/OxygenOS): অ্যাপের ব্যাটারি ব্যবহারে ব্যাকগ্রাউন্ড অ্যাক্টিভিটি ও স্বয়ংক্রিয় চালুর অনুমতি দিন।
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	এই ডিভাইসে (Huawei/Honor): অ্যাপ লঞ্চে {0} ম্যানুয়ালি পরিচালনা করুন এবং ব্যাকগ্রাউন্ডে চলার অনুমতি দিন।
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	এই ডিভাইসে (Samsung): অ্যাপের ব্যাটারিতে "সীমাবদ্ধতাহীন" বেছে নিন এবং "স্লিপিং অ্যাপস" থেকে {0} সরান।
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	এই ডিভাইসে (Xiaomi/HyperOS): অ্যাপের তথ্যে "অটোস্টার্ট" চালু করুন এবং ব্যাটারি সেভারে "কোনো সীমাবদ্ধতা নেই" বেছে নিন।
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	এই ডিভাইসে (vivo): ব্যাটারিতে {0}-এর জন্য ব্যাকগ্রাউন্ডে বেশি শক্তি ব্যবহারের অনুমতি দিন।
+Nome	নাম
+Nome da conversa	কথোপকথনের নাম
+Nome da nova pasta	নতুন ফোল্ডারের নাম
+Nome da pasta	ফোল্ডারের নাম
+Notificações	বিজ্ঞপ্তি
+Nova	নতুন
+Nova pasta	নতুন ফোল্ডার
+Nova pasta aqui	এখানে নতুন ফোল্ডার
+Nova pasta…	নতুন ফোল্ডার…
+Nova tarefa	নতুন কাজ
+Novo arquivo	নতুন ফাইল
+Não aparece mais na lista do agente · mantido até você trocar	এজেন্টের তালিকায় আর নেই · আপনি না বদলানো পর্যন্ত থাকবে
+Não foi possível concluir: {0}	শেষ করা যায়নি: {0}
+Não foi possível consultar: {0}	জানতে চাওয়া যায়নি: {0}
+Não foi possível entrar.	লগইন করা যায়নি।
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	{0} ইনস্টল করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	OpenCode-এর প্রোভাইডারগুলো পড়া যায়নি। সংযোগ পরীক্ষা করুন।
+Níveis de esforço do modelo escolhido	বেছে নেওয়া মডেলের প্রচেষ্টার স্তর
+O Android exige "Acesso a todos os arquivos"	Android-এর জন্য "সব ফাইলে অ্যাক্সেস" প্রয়োজন
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	নন-ইন্টারঅ্যাকটিভ মোডে Codex অনুমোদন চায় না: এটি সবসময় বেছে নেওয়া ফোল্ডারের ভেতরেই কাজ করে।
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	চলার সময় Codex অনুমোদন চায় না: মোডটি পরের মেসেজ থেকে প্রযোজ্য হয়
+O KeepOnGo encontrou um erro	KeepOnGo-তে একটি ত্রুটি হয়েছে
+O agente está esperando você permitir ou negar uma ação	এজেন্ট অপেক্ষা করছে আপনি কোনো কাজের অনুমতি দেবেন নাকি প্রত্যাখ্যান করবেন
+O agente está trabalhando…	এজেন্ট কাজ করছে…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	এজেন্ট থামিয়ে দেওয়া হবে এবং আর চালু হবে না। এই কথোপকথনের ইতিহাস অ্যাপ থেকে মুছে যাবে; প্রজেক্ট ফাইল মুছবে না।
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	এজেন্ট থামিয়ে দেওয়া হবে এবং আর চালু হবে না। প্রজেক্ট ফাইল মুছবে না।
+O esforço "{0}" deixaria de valer.	প্রচেষ্টা "{0}" আর প্রযোজ্য থাকবে না।
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	এই কথোপকথনের ইতিহাস অ্যাপ থেকে মুছে যাবে; প্রজেক্ট ফাইল মুছবে না।
+O nome muda só na lista do app.	নাম শুধু অ্যাপের তালিকায় বদলায়।
+O organizador de pastas de sessões é separado.	সেশন ফোল্ডার সংগঠক আলাদা।
+O processo do app foi encerrado durante a execução.	এক্সিকিউশনের সময় অ্যাপের প্রসেস বন্ধ হয়ে গেছে।
+O que vamos construir?	আমরা কী তৈরি করব?
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	উত্তরটি আগের একটি লগইন থেকে এসেছে। "আবার চেষ্টা করুন"-এ ট্যাপ করুন এবং শুধু এখন খোলা পেজটি ব্যবহার করুন।
+O valor exato aceito pelo agente.	এজেন্ট যে নির্দিষ্ট মান গ্রহণ করে।
+Ocultar detalhes técnicos	প্রযুক্তিগত বিবরণ লুকান
+Ok	ঠিক আছে
+Onde o agente vai trabalhar?	এজেন্ট কোথায় কাজ করবে?
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI, Copilot, Anthropic, API কী…
+Organiza conversas dentro do app; não move arquivos do projeto.	অ্যাপের ভেতরে কথোপকথন সাজায়; প্রজেক্ট ফাইল সরায় না।
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	আপনি যে ভাষায় লেখেন এজেন্টরা সেই ভাষায় উত্তর দেয়; এই বিকল্প শুধু ইন্টারফেস বদলায়।
+Os agentes seguem com a tela bloqueada	স্ক্রিন লক থাকলেও এজেন্টরা কাজ চালিয়ে যায়
+Os arquivos do projeto ficam	প্রজেক্ট ফাইল থেকে যায়
+Os arquivos do projeto não são apagados.	প্রজেক্ট ফাইল মুছবে না।
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	বিস্তারিত {0}-এ সংরক্ষিত হয়েছে। আপনার ডেটা ও সেশন সুরক্ষিত আছে।
+Outro identificador de modelo	অন্য মডেল আইডেন্টিফায়ার
+Outro identificador…	অন্য আইডেন্টিফায়ার…
+Padrão do agente	এজেন্টের ডিফল্ট
+Padrão do modelo	মডেলের ডিফল্ট
+Padrão · {0}	ডিফল্ট · {0}
+Para as próximas mensagens	পরের মেসেজগুলোর জন্য
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	অ্যাপের বাইরের ফোল্ডারে (যেমন: Documents, Projects) এজেন্টদের কাজ করার জন্য Android-এ "সব ফাইলে অ্যাক্সেস" অনুমতি প্রয়োজন। এজেন্টরা শুধু আপনার বেছে নেওয়া ফোল্ডারেই কাজ করে।
+Parar	থামান
+Parar tudo	সব থামান
+Pasta	ফোল্ডার
+Pasta "{0}" criada	"{0}" ফোল্ডার তৈরি হয়েছে
+Pasta do projeto	প্রজেক্ট ফোল্ডার
+Pasta excluída · conversas preservadas	ফোল্ডার মোছা হয়েছে · কথোপকথন সুরক্ষিত
+Pasta: {0}	ফোল্ডার: {0}
+Pedidos de permissão	অনুমতির অনুরোধ
+Pedidos, respostas e ações em Markdown	Markdown-এ অনুরোধ, উত্তর ও কাজ
+Pensando	ভাবছে
+Perguntar	জিজ্ঞেস করুন
+Perguntar antes de agir	কাজের আগে জিজ্ঞেস করুন
+Permissão ({0}): {1}	অনুমতি ({0}): {1}
+Permissão pedida · {0}	অনুমতি চাওয়া হয়েছে · {0}
+Permissões	অনুমতি
+Permissões desta conversa	এই কথোপকথনের অনুমতি
+Permissões dos agentes	এজেন্টদের অনুমতি
+Permissões para novas tarefas	নতুন কাজের অনুমতি
+Permissões: {0}	অনুমতি: {0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	নিরবচ্ছিন্ন এক্সিকিউশনের অনুমতি দিন যাতে স্ক্রিন লক হলে কাজ থেমে না যায়।
+Permitido	অনুমতি দেওয়া হয়েছে
+Permitido nesta sessão	এই সেশনে অনুমতি দেওয়া হয়েছে
+Permitir	অনুমতি দিন
+Persistente	স্থায়ী
+Pesquisa web	ওয়েব সার্চ
+Plano	পরিকল্পনা
+Preparando o ambiente	এনভায়রনমেন্ট প্রস্তুত হচ্ছে
+Preparando o ambiente…	এনভায়রনমেন্ট প্রস্তুত হচ্ছে…
+Preparando o login oficial…	অফিশিয়াল লগইন প্রস্তুত হচ্ছে…
+Preparando {0}	{0} প্রস্তুত হচ্ছে
+Preparando…	প্রস্তুত হচ্ছে…
+Processo encerrado	প্রসেস শেষ
+Progresso, conclusões e retomadas	অগ্রগতি, সমাপ্তি ও পুনরারম্ভ
+Projetos do app ou armazenamento interno	অ্যাপের প্রজেক্ট বা অভ্যন্তরীণ স্টোরেজ
+Projetos do {0}	{0} প্রজেক্ট
+Pronto	প্রস্তুত
+Próxima mensagem:	পরের মেসেজ:
+Página web	ওয়েব পেজ
+Registro do ambiente	এনভায়রনমেন্ট লগ
+Registro técnico do ambiente	এনভায়রনমেন্টের প্রযুক্তিগত লগ
+Removendo…	সরানো হচ্ছে…
+Remover	সরান
+Remover "{0}" e usar o padrão	"{0}" সরিয়ে ডিফল্ট ব্যবহার করুন
+Remover ajuste separado e usar o padrão	আলাদা সেটিং সরিয়ে ডিফল্ট ব্যবহার করুন
+Remover {0}	{0} সরান
+Renomear	নাম বদলান
+Renomear conversa	কথোপকথনের নাম বদলান
+Renomear pasta	ফোল্ডারের নাম বদলান
+Responder ou pedir mais…	উত্তর দিন বা আরও চান…
+Resposta copiada	উত্তর কপি হয়েছে
+Resposta inesperada do OpenCode Go	OpenCode Go থেকে অপ্রত্যাশিত উত্তর
+Resultado	ফলাফল
+Retomada automaticamente após interrupção	বাধার পর স্বয়ংক্রিয়ভাবে আবার শুরু হয়েছে
+Retomar tarefas interrompidas	বাধাপ্রাপ্ত কাজ আবার শুরু করুন
+Sair da conta	লগ আউট করুন
+Sair de todos os provedores	সব প্রোভাইডার থেকে লগ আউট করুন
+Salvando…	সংরক্ষণ হচ্ছে…
+Salvar	সংরক্ষণ করুন
+Saída bruta e erros do agente	এজেন্টের কাঁচা আউটপুট ও ত্রুটি
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	ব্রাউজার যদি "localhost-এ পৌঁছানো যাচ্ছে না" দেখায়, তাহলে ঠিকানা বার থেকে ঠিকানাটি কপি করুন ({0} দিয়ে শুরু) এবং নিচে পেস্ট করুন।
+Se o sistema encerrar um agente, ele continua sozinho	সিস্টেম কোনো এজেন্ট থামিয়ে দিলে সেটি নিজে থেকেই চালিয়ে যায়
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	স্ক্রিন লক হলে এজেন্টরা থেমে গেলে, অ্যাপ সেটিংস খুলুন এবং ব্যাটারি সীমাবদ্ধতা ছাড়া ব্যাকগ্রাউন্ডে চলার অনুমতি দিন। কিছু নির্মাতার নিজস্ব শক্তি সাশ্রয় ব্যবস্থা থাকে, ভিন্ন ভিন্ন নামে।
+Sem dados de cota disponíveis	কোনো কোটা ডেটা নেই
+Sem pasta (lista principal)	কোনো ফোল্ডার নেই (মূল তালিকা)
+Sem raciocínio	রিজনিং ছাড়া
+Semanal	সাপ্তাহিক
+Sempre	সবসময়
+Será exibida após executar uma tarefa	কোনো কাজ চালানোর পর দেখানো হবে
+Sessão retomada automaticamente	সেশন স্বয়ংক্রিয়ভাবে আবার শুরু হয়েছে
+Sobre	সম্পর্কে
+Sua assinatura Claude Pro ou Max	আপনার Claude Pro বা Max সাবস্ক্রিপশন
+Sua conta ChatGPT Plus, Pro ou Team	আপনার ChatGPT Plus, Pro বা Team অ্যাকাউন্ট
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	আপনার Google অ্যাকাউন্ট (Google AI Pro, Ultra বা বিনামূল্যে)
+Subagente	সাব-এজেন্ট
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	শুধু যদি আপনি নিজের অ্যাকাউন্ট দিয়ে লগইন করতে না চান। এগুলো লগইনের চেয়ে অগ্রাধিকার পায়।
+Tarefas	কাজ
+Tentar de novo	আবার চেষ্টা করুন
+Tente novamente.	অনুগ্রহ করে আবার চেষ্টা করুন।
+Texto	টেক্সট
+Tipo de conta do GitHub	GitHub অ্যাকাউন্টের ধরন
+Toque para ver os resultados	ফলাফল দেখতে ট্যাপ করুন
+Troca para a próxima mensagem; histórico e contexto continuam	পরের মেসেজের জন্য বদলায়; ইতিহাস ও প্রসঙ্গ চলতে থাকে
+Trocar e usar o modelo como está	বদলান এবং মডেলটি যেমন আছে তেমন ব্যবহার করুন
+Trocar e usar o padrão do modelo	বদলান এবং মডেলের ডিফল্ট ব্যবহার করুন
+URL do repositório	রিপোজিটরির URL
+Ultra	আল্ট্রা
+Usar	ব্যবহার করুন
+Usar código	কোড ব্যবহার করুন
+Usar esta pasta	এই ফোল্ডারটি ব্যবহার করুন
+Use ChatGPT, Copilot, Claude e outros provedores	ChatGPT, Copilot, Claude ও অন্যান্য প্রোভাইডার ব্যবহার করুন
+Vale para as próximas mensagens	পরের মেসেজগুলোতে প্রযোজ্য
+Vazio	খালি
+Ver as conversas guardadas aqui	এখানে রাখা কথোপকথন দেখুন
+Verificando…	যাচাই করা হচ্ছে…
+Versão {0}	সংস্করণ {0}
+Versões anteriores	আগের সংস্করণ
+Você	আপনি
+Você aprova comandos e edições (também pela notificação)	কমান্ড ও সম্পাদনা আপনি অনুমোদন করেন (বিজ্ঞপ্তি থেকেও)
+Volta para a lista principal	মূল তালিকায় ফিরে যায়
+Voltar	ফিরে যান
+Vídeo	ভিডিও
+agora	এখনই
+aguardando você	আপনার অপেক্ষায়
+arquivo indisponível ou removido	ফাইল পাওয়া যাচ্ছে না বা সরানো হয়েছে
+atualizado {0}	{0} আপডেট হয়েছে
+atualizando…	আপডেট হচ্ছে…
+concluída	সম্পন্ন
+conectado	সংযুক্ত
+configurar	সেট আপ করুন
+confirmado pelo agente	এজেন্ট নিশ্চিত করেছে
+desatualizado · {0}	পুরোনো · {0}
+erro de leitura	পড়ার ত্রুটি
+esforço gerenciado pelo {0}	প্রচেষ্টা {0} দ্বারা পরিচালিত
+esforço no modelo	মডেলে প্রচেষ্টা
+esforço padrão do modelo	মডেলের ডিফল্ট প্রচেষ্টা
+esforço {0} (definido pelo modelo)	প্রচেষ্টা {0} (মডেল নির্ধারিত)
+esforço {0} ({1})	প্রচেষ্টা {0} ({1})
+falhou	ব্যর্থ
+falhou (código {0})	ব্যর্থ (কোড {0})
+há {0} d	{0} দিন আগে
+há {0} h	{0} ঘণ্টা আগে
+há {0} min	{0} মিনিট আগে
+indisponível	পাওয়া যাচ্ছে না
+interrompida	বাধাপ্রাপ্ত
+maior que {0}	{0}-এর চেয়ে বড়
+modelo confirmado	মডেল নিশ্চিত হয়েছে
+modelo confirmado; esforço solicitado	মডেল নিশ্চিত হয়েছে; প্রচেষ্টা অনুরোধ করা হয়েছে
+não foi possível criar a pasta de anexos	সংযুক্তির ফোল্ডার তৈরি করা যায়নি
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	Codex আর অপেক্ষা করছে না ({0})। আবার চেষ্টা করুন-এ ট্যাপ করুন।
+o Codex respondeu {0}: {1}	Codex উত্তর দিয়েছে {0}: {1}
+pendente	অপেক্ষমাণ
+renova agora	এখনই রিসেট হবে
+renova em {0} d {1} h	{0} দিন {1} ঘণ্টা পরে রিসেট হবে
+renova em {0} h {1} min	{0} ঘণ্টা {1} মিনিট পরে রিসেট হবে
+renova em {0} min	{0} মিনিট পরে রিসেট হবে
+retomando	আবার শুরু হচ্ছে
+selecionado	নির্বাচিত
+sem ajuste de esforço	প্রচেষ্টার কোনো সেটিং নেই
+sem leitura	এখনও পড়া হয়নি
+sem permissão de leitura (escolha de novo)	পড়ার অনুমতি নেই (আবার বেছে নিন)
+solicitado	অনুরোধ করা হয়েছে
+tamanho desconhecido	আকার অজানা
+trabalhando	কাজ করছে
+{0} aguardando você	{0}টি আপনার অপেক্ষায়
+{0} começou a trabalhar	{0} কাজ শুরু করেছে
+{0} já pode trabalhar com a sua conta.	{0} এখন আপনার অ্যাকাউন্ট দিয়ে কাজ করতে পারে।
+{0} não oferece ajuste de esforço	{0} প্রচেষ্টার সেটিং দেয় না
+{0} níveis	{0}টি স্তর
+{0} pede permissão: {1}	{0} অনুমতি চাইছে: {1}
+{0} pronto	{0} প্রস্তুত
+{0} tokens	{0} টোকেন
+{0} trabalhando	{0}টি কাজ করছে
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	{0} নিজের আইডেন্টিফায়ারে {1} ব্যবহার করে; পাঠানোর মতো আলাদা কোনো স্তর নেই।
+{0} · Cota	{0} · কোটা
+{0} · alterar modo	{0} · মোড বদলান
+{0} · aplicado agora	{0} · এখনই প্রয়োগ হয়েছে
+{0} · vale a partir da próxima mensagem	{0} · পরের মেসেজ থেকে প্রযোজ্য
+{0}%	{0}%
+{0}% usado	{0}% ব্যবহৃত
+Áudio	অডিও
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#one	কথোপকথনটি মূল তালিকায় ফিরে যাবে। কোনো সেশন, ইতিহাস বা প্রজেক্ট ফাইল মুছবে না।
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	{0}টি কথোপকথন মূল তালিকায় ফিরে যাবে। কোনো সেশন, ইতিহাস বা প্রজেক্ট ফাইল মুছবে না।
+Preparando {0} anexos…#one	{0}টি সংযুক্তি প্রস্তুত হচ্ছে…
+Preparando {0} anexos…#other	{0}টি সংযুক্তি প্রস্তুত হচ্ছে…
+{0} agentes trabalhando#one	{0}টি এজেন্ট কাজ করছে
+{0} agentes trabalhando#other	{0}টি এজেন্ট কাজ করছে
+{0} agentes trabalhando · continuam com a tela bloqueada#one	{0}টি এজেন্ট কাজ করছে · স্ক্রিন লক থাকলেও চলবে
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0}টি এজেন্ট কাজ করছে · স্ক্রিন লক থাকলেও চলবে
+{0} arquivos#one	{0}টি ফাইল
+{0} arquivos#other	{0}টি ফাইল
+{0} ações#one	{0}টি কাজ
+{0} ações#other	{0}টি কাজ
+{0} conversas#one	{0}টি কথোপকথন
+{0} conversas#other	{0}টি কথোপকথন

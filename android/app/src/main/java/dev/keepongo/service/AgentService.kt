@@ -46,15 +46,15 @@ class AgentService : Service() {
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build()
         val n = Notification.Builder(this, CH_PERMS)
             .setSmallIcon(statIcon()).setColor(0xFF7C6CFF.toInt())
-            .setContentTitle("${Agents.name(s.agent)} pede permissão: ${c.title}")
+            .setContentTitle(tr("{0} pede permissão: {1}", Agents.name(s.agent), c.title))
             .setContentText(c.body.take(140))
             .setStyle(Notification.BigTextStyle().bigText(c.body.take(600)))
             .setCategory(Notification.CATEGORY_REMINDER)
             .setContentIntent(openIntent())
             .setAutoCancel(true)
-            .addAction(action("Permitir", "allow", 1))
-            .addAction(action("Sempre", "always", 2))
-            .addAction(action("Negar", "deny", 3))
+            .addAction(action(tr("Permitir"), "allow", 1))
+            .addAction(action(tr("Sempre"), "always", 2))
+            .addAction(action(tr("Negar"), "deny", 3))
             .build()
         getSystemService(NotificationManager::class.java).notify(permNotifId(s.id, req), n)
     }
@@ -84,7 +84,7 @@ class AgentService : Service() {
                     intent.getStringExtra("cwd")!!, intent.getStringExtra("resume"),
                     intent.getStringExtra("mode") ?: modeFor(this), intent.getStringExtra("model"), intent.getStringExtra("effort"),
                     intent.getStringExtra("attachments"))
-                if (id.startsWith("error:")) notifyAlert(ERR_ID, "Falha ao iniciar agente", id.removePrefix("error:"))
+                if (id.startsWith("error:")) notifyAlert(ERR_ID, tr("Falha ao iniciar agente"), id.removePrefix("error:"))
             }
             ACTION_STOP -> intent.getStringExtra("session")?.let { markStopped(it); NativeCore.stop(it) }
             // Decisão de permissão vinda da notificação (funciona com a tela bloqueada) ou da UI
@@ -122,7 +122,7 @@ class AgentService : Service() {
             autoResumed.add(s.id)
             NativeCore.start(s.agent, "A execução anterior foi interrompida ($reason). Verifique o estado atual e continue a tarefa de onde parou.",
                 s.cwd, s.agentSessionId, s.mode ?: modeFor(this), s.model, s.effort, null) // exatamente o que a execução interrompida usava (anexos já estão no contexto)
-            notifyAlert(RESUME_ID, "Sessão retomada automaticamente", s.prompt.take(80))
+            notifyAlert(RESUME_ID, tr("Sessão retomada automaticamente"), s.prompt.take(80))
         }
     }
 
@@ -159,7 +159,7 @@ class AgentService : Service() {
             wakeLock = null; wifiLock = null
             idleSince = System.currentTimeMillis()
             val done = SessionStore.sessions.values.count { it.status == Status.DONE }
-            if (done > 0) notifyAlert(DONE_ID, "Agentes concluíram", "Toque para ver os resultados")
+            if (done > 0) notifyAlert(DONE_ID, tr("Agentes concluíram"), tr("Toque para ver os resultados"))
             // Pequena carência: uma retomada pode estar a caminho
             main.postDelayed({
                 if (NativeCore.runningCount() == 0 && !Bootstrap.running && !Logins.active) {
@@ -188,14 +188,13 @@ class AgentService : Service() {
         val active = SessionStore.sessions.values.filter { it.status == Status.RUNNING }.maxByOrNull { it.lastEventMs }
         val last = active?.cards?.lastOrNull { it.kind != "stderr" }
         val title = when {
-            Bootstrap.running -> "Preparando ${Bootstrap.currentAgent?.let { Agents.name(it) } ?: "o ambiente"}"
-            Logins.active && NativeCore.runningCount() == 0 -> "Aguardando seu login"
-            running == 1 -> "1 agente trabalhando"
-            else -> "$running agentes trabalhando"
+            Bootstrap.running -> Bootstrap.currentAgent?.let { tr("Preparando {0}", Agents.name(it)) } ?: tr("Preparando o ambiente")
+            Logins.active && NativeCore.runningCount() == 0 -> tr("Aguardando seu login")
+            else -> trn(running, "{0} agente trabalhando", "{0} agentes trabalhando")
         }
-        val text = if (Bootstrap.running) Bootstrap.phase + (if (Bootstrap.progress >= 0) " · ${(Bootstrap.progress * 100).toInt()}%" else "")
-            else if (Logins.active && NativeCore.runningCount() == 0) "Conclua o login no navegador e volte ao app"
-            else last?.let { "${it.title} ${it.body}".trim().replace('\n', ' ').take(140) } ?: "Iniciando…"
+        val text = if (Bootstrap.running) Bootstrap.phase + (if (Bootstrap.progress >= 0) " · " + tr("{0}%", I18n.num((Bootstrap.progress * 100).toInt())) else "")
+            else if (Logins.active && NativeCore.runningCount() == 0) tr("Conclua o login no navegador e volte ao app")
+            else last?.let { "${if (it.kind in SessionStore.APP_TITLED) tr(it.title) else it.title} ${it.body}".trim().replace('\n', ' ').take(140) } ?: tr("Iniciando…")
         return Notification.Builder(this, CH_RUNNING)
             .setSmallIcon(statIcon())
             .setColor(0xFF7C6CFF.toInt())
@@ -203,7 +202,7 @@ class AgentService : Service() {
             .setContentTitle(title).setContentText(text)
             .setOngoing(true).setOnlyAlertOnce(true)
             .setContentIntent(openIntent())
-            .addAction(Notification.Action.Builder(null, "Parar tudo", stopAll).build())
+            .addAction(Notification.Action.Builder(null, tr("Parar tudo"), stopAll).build())
             .build()
     }
 
@@ -213,14 +212,8 @@ class AgentService : Service() {
                 .setContentTitle(title).setContentText(text).setAutoCancel(true)
                 .setContentIntent(openIntent()).build())
 
-    private fun createChannels() {
-        val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CH_RUNNING, "Agentes em execução", NotificationManager.IMPORTANCE_LOW))
-        nm.createNotificationChannel(NotificationChannel(CH_ALERTS, "Conclusões e alertas", NotificationManager.IMPORTANCE_HIGH))
-        nm.createNotificationChannel(NotificationChannel(CH_PERMS, "Pedidos de permissão", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "O agente está esperando você permitir ou negar uma ação"
-        })
-    }
+    private fun createChannels() = channels(this)
+
 
     override fun onDestroy() {
         SessionStore.removeListener(storeListener)
@@ -233,6 +226,16 @@ class AgentService : Service() {
     }
 
     companion object {
+        /** Cria (ou renomeia, ao trocar o idioma) os canais de notificação. */
+        fun channels(c: android.content.Context) {
+            val nm = c.getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(NotificationChannel(CH_RUNNING, tr("Agentes em execução"), NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(NotificationChannel(CH_ALERTS, tr("Conclusões e alertas"), NotificationManager.IMPORTANCE_HIGH))
+            nm.createNotificationChannel(NotificationChannel(CH_PERMS, tr("Pedidos de permissão"), NotificationManager.IMPORTANCE_HIGH).apply {
+                description = tr("O agente está esperando você permitir ou negar uma ação")
+            })
+        }
+
         const val ACTION_START = "dev.keepongo.START"
         const val ACTION_STOP = "dev.keepongo.STOP"
         const val ACTION_STOP_ALL = "dev.keepongo.STOP_ALL"

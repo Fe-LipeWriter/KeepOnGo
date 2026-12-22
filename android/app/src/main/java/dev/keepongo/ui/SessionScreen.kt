@@ -43,7 +43,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     /** Modelo/esforço da PRÓXIMA mensagem desta conversa (troca sem perder histórico e contexto). */
     private val nextRow = HorizontalScrollView(a).apply { isHorizontalScrollBarEnabled = false; clipToPadding = false }
     private val nextChips = a.hbox()
-    private val nextLabel = a.text("Próxima mensagem:", T.Caption, Ui.p.muted)
+    private val nextLabel = a.text(tr("Próxima mensagem:"), T.Caption, Ui.p.muted)
     private val nextModel = a.text("", T.Caption, Ui.p.muted).apply {
         maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = a.dp(230)
     }
@@ -65,7 +65,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
 
     /** "‹" volta à lista (celular); "☰" mostra/oculta a lista lateral (telas médias); oculto com três painéis. */
     private val navBtn = IconView(a, Icon.BACK, Ui.p.text, 24).apply {
-        background = a.touchable(null, 999f); contentDescription = "Voltar"
+        background = a.touchable(null, 999f); contentDescription = tr("Voltar")
     }
     /** Pasta do projeto e ramificação Git (lida do .git/HEAD; só aparece se existir). */
     private val place = a.text("", T.Caption, Ui.p.muted, lines = 1).apply { ellipsize = TextUtils.TruncateAt.MIDDLE }
@@ -78,8 +78,8 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
 
     fun setChrome(spec: PaneSpec) {
         when (spec.pane) {
-            Pane.COMPACT -> { navBtn.visibility = View.VISIBLE; navBtn.icon = Icon.BACK; navBtn.contentDescription = "Voltar"; navBtn.onTap { a.closeConversation() } }
-            Pane.MEDIUM -> { navBtn.visibility = View.VISIBLE; navBtn.icon = Icon.MENU; navBtn.contentDescription = "Lista de conversas"; navBtn.onTap { a.toggleSidebar() } }
+            Pane.COMPACT -> { navBtn.visibility = View.VISIBLE; navBtn.icon = Icon.BACK; navBtn.contentDescription = tr("Voltar"); navBtn.onTap { a.closeConversation() } }
+            Pane.MEDIUM -> { navBtn.visibility = View.VISIBLE; navBtn.icon = Icon.MENU; navBtn.contentDescription = tr("Lista de conversas"); navBtn.onTap { a.toggleSidebar() } }
             Pane.EXPANDED -> navBtn.visibility = View.GONE
         }
     }
@@ -105,7 +105,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             addView(avatarBox, lp(WRAP).margins(l = a.dp(2), r = a.dp(10)))
             addView(a.vbox().apply { addView(name); addView(status, lp().margins(t = a.dp(2))); addView(place, lp().margins(t = a.dp(2))) }, lp(0, WRAP, 1f))
             addView(IconView(a, Icon.MORE, Ui.p.muted, 20).apply {
-                background = a.touchable(null, 999f); contentDescription = "Mais opções"
+                background = a.touchable(null, 999f); contentDescription = tr("Mais opções")
                 onTap { moreMenu(this) }
             }, LinearLayout.LayoutParams(a.dp(40), a.dp(40)))
             addView(action, lp(WRAP).margins(l = a.dp(4)))
@@ -139,15 +139,15 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         if (now - branchAt > 5000) { branchAt = now; branch = runCatching { GitInfo.branch(last.cwd) }.getOrNull() }
         if (place.compoundDrawablesRelative[0] == null) place.leadingIcon(Icon.FOLDER, Ui.p.muted, 12, 4)
         place.text = android.text.TextUtils.concat(last.cwd.replace(Runtime.HOME, "~"), *(branch?.let { arrayOf("  ·  ", place.iconSpan(Icon.BRANCH, Ui.p.muted), " $it") } ?: emptyArray<CharSequence>()))
-        status.text = label + " · " + ago(last.lastEventMs) + (if (chain.sumOf { it.tokens } > 0) " · ${fmtTokens(chain.sumOf { it.tokens })} tokens" else "")
+        status.text = label + " · " + ago(last.lastEventMs) + (if (chain.sumOf { it.tokens } > 0) " · " + tr("{0} tokens", fmtTokens(chain.sumOf { it.tokens })) else "")
         status.setTextColor(color)
         bar.visibility = if (last.status == Status.RUNNING) View.VISIBLE else View.INVISIBLE
         action.removeAllViews()
         if (last.status == Status.RUNNING || last.status == Status.WAITING_YOU)
-            action.addView(a.button("Parar", Btn.Danger) { AgentService.stop(a, last.id) })
+            action.addView(a.button(tr("Parar"), Btn.Danger) { AgentService.stop(a, last.id) })
         val running = last.status == Status.RUNNING
         input.isEnabled = !running
-        input.hint = if (running) "O agente está trabalhando…" else "Responder ou pedir mais…"
+        input.hint = if (running) tr("O agente está trabalhando…") else tr("Responder ou pedir mais…")
 
         bindNext(last)
         items = buildItems()
@@ -158,54 +158,54 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     private fun moreMenu(anchor: View) {
         val last = chain.lastOrNull()
         val items = arrayListOf(
-            MenuItem("Copiar conversa inteira", "Pedidos, respostas e ações em Markdown") { copy("Conversa copiada", transcript()) },
-            MenuItem("Copiar última resposta") { this@SessionScreen.items.lastOrNull { x -> x is Item.Msg }?.let { m -> copy("Resposta copiada", (m as Item.Msg).text) } },
-            MenuItem(if (showDetails) "Ocultar detalhes técnicos" else "Mostrar detalhes técnicos", "Saída bruta e erros do agente") { showDetails = !showDetails; update() },
+            MenuItem(tr("Copiar conversa inteira"), tr("Pedidos, respostas e ações em Markdown")) { copy(tr("Conversa copiada"), transcript()) },
+            MenuItem(tr("Copiar última resposta")) { this@SessionScreen.items.lastOrNull { x -> x is Item.Msg }?.let { m -> copy(tr("Resposta copiada"), (m as Item.Msg).text) } },
+            MenuItem(if (showDetails) tr("Ocultar detalhes técnicos") else tr("Mostrar detalhes técnicos"), tr("Saída bruta e erros do agente")) { showDetails = !showDetails; update() },
         )
-        if (last != null) items.add(0, MenuItem("Permissões: ${Pickers.modeLabel(Pickers.convMode(a, key, last))}",
-            if (last.status == Status.RUNNING || last.status == Status.WAITING_YOU) "Muda agora, sem interromper a tarefa" else "Vale para as próximas mensagens") {
+        if (last != null) items.add(0, MenuItem(tr("Permissões: {0}", Pickers.modeLabel(Pickers.convMode(a, key, last))),
+            if (last.status == Status.RUNNING || last.status == Status.WAITING_YOU) tr("Muda agora, sem interromper a tarefa") else tr("Vale para as próximas mensagens")) {
             modeMenu(anchor) })
         // Acesso permanente a modelo, esforço e pasta, inclusive com a tarefa em execução.
         target?.let { t ->
-            items.add(if (last != null) 1 else 0, MenuItem("Modelo: ${Pickers.modelLabel(a, t)}", "Troca para a próxima mensagem; histórico e contexto continuam") {
+            items.add(if (last != null) 1 else 0, MenuItem(tr("Modelo: {0}", Pickers.modelLabel(a, t)), tr("Troca para a próxima mensagem; histórico e contexto continuam")) {
                 Pickers.pickModel(a, anchor, t) { update() }
             })
             val effortText = Pickers.effortChip(a, t)
-            if (effortText != null) items.add(if (last != null) 2 else 1, MenuItem(effortText, "Níveis de esforço do modelo escolhido") {
+            if (effortText != null) items.add(if (last != null) 2 else 1, MenuItem(effortText, tr("Níveis de esforço do modelo escolhido")) {
                 Pickers.pickEffort(a, anchor, t, done = { update() })
             })
         }
         val folderId = SessionStore.folderOf(key)
         val folderName = folderId?.let { id -> SessionStore.folders().firstOrNull { it.id == id }?.name }
-        items += MenuItem("Pasta: ${folderName ?: "Nenhuma"}", "Mover esta conversa para uma pasta ou retirar") {
+        items += MenuItem(tr("Pasta: {0}", folderName ?: tr("Nenhuma")), tr("Mover esta conversa para uma pasta ou retirar")) {
             FoldersUI.pick(a, anchor, key) { update() }
         }
-        if (last != null) items += MenuItem("Copiar pasta do projeto", last.cwd.replace(Runtime.HOME, "~")) { copy("Caminho copiado", last.cwd) }
-        items += MenuItem("Renomear conversa") { rename() }
-        items += MenuItem("Excluir conversa", "Encerra a execução; os arquivos do projeto ficam", danger = true) { confirmDelete(anchor) }
+        if (last != null) items += MenuItem(tr("Copiar pasta do projeto"), last.cwd.replace(Runtime.HOME, "~")) { copy(tr("Caminho copiado"), last.cwd) }
+        items += MenuItem(tr("Renomear conversa")) { rename() }
+        items += MenuItem(tr("Excluir conversa"), tr("Encerra a execução; os arquivos do projeto ficam"), danger = true) { confirmDelete(anchor) }
         a.menu(anchor, SessionStore.title(key) ?: Agents.name(last?.agent ?: ""), items)
     }
 
     private fun modeMenu(anchor: View) {
         val last = chain.lastOrNull() ?: return
         val live = last.status == Status.RUNNING || last.status == Status.WAITING_YOU
-        Pickers.pickMode(a, anchor, Pickers.convMode(a, key, last), "Permissões desta conversa",
-            if (live) "Aplica na hora, inclusive a pedidos pendentes" else null) { m -> Pickers.setConvMode(a, key, last, m); update() }
+        Pickers.pickMode(a, anchor, Pickers.convMode(a, key, last), tr("Permissões desta conversa"),
+            if (live) tr("Aplica na hora, inclusive a pedidos pendentes") else null) { m -> Pickers.setConvMode(a, key, last, m); update() }
     }
 
     private fun rename() {
-        Modal.input(a, "Renomear conversa", "Muda só o rótulo na lista; execução, contexto e histórico continuam.",
+        Modal.input(a, tr("Renomear conversa"), tr("Muda só o rótulo na lista; execução, contexto e histórico continuam."),
             initial = SessionStore.title(key) ?: chain.firstOrNull()?.prompt?.take(60) ?: "",
-            hint = "Nome da conversa", confirmLabel = "Salvar") { SessionStore.rename(key, it); update() }
+            hint = tr("Nome da conversa"), confirmLabel = tr("Salvar")) { SessionStore.rename(key, it); update() }
     }
 
     private fun confirmDelete(anchor: View) {
         val live = chain.any { it.status == Status.RUNNING || it.status == Status.WAITING_YOU }
-        a.menu(anchor, "Excluir esta conversa?", listOf(
-            MenuItem("Excluir", (if (live) "O agente será encerrado e não será retomado. " else "") + "Os arquivos do projeto não são apagados.", danger = true) {
+        a.menu(anchor, tr("Excluir esta conversa?"), listOf(
+            MenuItem(tr("Excluir"), if (live) tr("O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.") else tr("Os arquivos do projeto não são apagados."), danger = true) {
                 AgentService.deleteConversation(a, key); a.closeConversation()
             },
-            MenuItem("Cancelar") {}))
+            MenuItem(tr("Cancelar")) {}))
     }
 
     /** Chips roláveis acima da resposta: mostram e trocam modelo/esforço sem comprimir o texto. */
@@ -233,7 +233,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         nextModel.setTextColor(col); nextEffort.setTextColor(col)
         nextModel.leadingIcon(Icon.MODEL, col, 14, 5); nextEffort.leadingIcon(Icon.EFFORT, col, 14, 5)
         val running = last.status == Status.RUNNING || last.status == Status.WAITING_YOU
-        nextLabel.text = if (running) "Ajustes:" else "Próxima mensagem:"
+        nextLabel.text = if (running) tr("Ajustes:") else tr("Próxima mensagem:")
         // Sempre acessíveis (roláveis); com a tarefa em execução, modelo/esforço valem na próxima mensagem e o modo ao vivo.
         nextModel.visibility = View.VISIBLE
     }
@@ -247,10 +247,10 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     /** Conversa em texto (Markdown simples): pedidos, respostas completas e ações. */
     private fun transcript(): String = buildString {
         for (i in buildItems()) when (i) {
-            is Item.User -> append("## Você\n").append(i.text).append(i.files?.let { "\n\nAnexos: $it" } ?: "").append("\n\n")
+            is Item.User -> append("## ").append(tr("Você")).append("\n").append(i.text).append(i.files?.let { "\n\n" + tr("Anexos: {0}", it) } ?: "").append("\n\n")
             is Item.Msg -> append("## ").append(Agents.name(chain.lastOrNull()?.agent ?: "")).append("\n").append(i.text).append("\n\n")
             is Item.Tool -> append("- ").append(i.title).append(": `").append(i.body.replace('\n', ' ')).append("`\n")
-            is Item.Perm -> append("- Permissão (").append(i.resolved ?: "pendente").append("): ").append(i.body).append("\n")
+            is Item.Perm -> append("- ").append(tr("Permissão ({0}): {1}", i.resolved ?: tr("pendente"), i.body)).append("\n")
             is Item.Note -> append("> ").append(i.text).append("\n")
             else -> {}
         }
@@ -261,35 +261,35 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         val id = s.modelUsed ?: s.model
         val info = Catalog.find(a, s.agent, id)
         val model = when {
-            id == null -> "Modelo padrão do agente"
+            id == null -> tr("Modelo padrão do agente")
             info != null && info.name != id -> "${info.name} · $id"
             else -> id
         }
         val embedded = info?.embeddedEffort ?: EffortRules.embeddedInId(id).takeIf { s.agent == "antigravity" }
         val effortVal = if (s.configConfirmed) s.effortUsed else s.effort
         val effort = when {
-            embedded != null -> "esforço ${Catalog.effortLabel(embedded)} (definido pelo modelo)"
-            s.agent == "gemini" -> "esforço gerenciado pelo Gemini CLI"
-            effortVal == null && Catalog.cached(a, s.agent)?.effortSupported == false -> "sem ajuste de esforço"
-            effortVal != null -> "esforço ${Catalog.effortLabel(effortVal)} ($effortVal)"
-            else -> "esforço padrão do modelo"
+            embedded != null -> tr("esforço {0} (definido pelo modelo)", Catalog.effortLabel(embedded))
+            s.agent == "gemini" -> tr("esforço gerenciado pelo {0}", "Gemini CLI")
+            effortVal == null && Catalog.cached(a, s.agent)?.effortSupported == false -> tr("sem ajuste de esforço")
+            effortVal != null -> tr("esforço {0} ({1})", Catalog.effortLabel(effortVal), effortVal)
+            else -> tr("esforço padrão do modelo")
         }
         val proof = when {
-            s.configConfirmed -> "confirmado pelo agente"
-            s.modelUsed != null && s.agent == "claude" -> "modelo confirmado; esforço solicitado"
-            s.modelUsed != null -> "modelo confirmado"
-            else -> "solicitado"
+            s.configConfirmed -> tr("confirmado pelo agente")
+            s.modelUsed != null && s.agent == "claude" -> tr("modelo confirmado; esforço solicitado")
+            s.modelUsed != null -> tr("modelo confirmado")
+            else -> tr("solicitado")
         }
         return "$model · $effort · $proof"
     }
 
-    private fun fmtTokens(n: Long) = if (n >= 1000) "%.1fk".format(n / 1000.0) else n.toString()
+    private fun fmtTokens(n: Long) = if (n >= 1000) I18n.dec(n / 1000.0, 1) + "k" else I18n.num(n)
 
     private fun buildItems(): List<Item> {
         val out = ArrayList<Item>()
         for ((i, s) in chain.withIndex()) {
             val auto = s.prompt.startsWith("A execução anterior foi interrompida")
-            if (auto) out += Item.Note("↻ Retomada automaticamente após interrupção", Ui.p.warn)
+            if (auto) out += Item.Note(tr("Retomada automaticamente após interrupção"), Ui.p.warn)
             else out += Item.User(s.prompt, s.attachments.takeIf { it.isNotEmpty() }?.joinToString(" · "))
             var lastMsg: String? = null
             for (c in s.cards) when (c.kind) {
@@ -298,20 +298,20 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                 "summary" -> if (c.body.isNotBlank() && !Replies.isEcho(c.body, lastMsg)) out += Item.Msg(c.body.trim())
                 "thinking" -> if (c.body.isNotBlank()) out += Item.Thought(c.body.trim())
                 "tool" -> out += Item.Tool(toolTitle(c.title), c.body, c.ok, toolIcon(c.title))
-                "file" -> out += Item.Tool("Arquivo ${verb(c.title)}", c.body.substringAfterLast('/'), true, Icon.EDIT)
-                "mode" -> out += Item.Note("◎ Permissões: ${Pickers.modeLabel(c.body)}", Ui.p.muted)
+                "file" -> out += Item.Tool(verb(c.title), c.body.substringAfterLast('/'), true, Icon.EDIT)
+                "mode" -> out += Item.Note(tr("Permissões: {0}", Pickers.modeLabel(c.body)), Ui.p.muted)
                 "permission" -> out += Item.Perm(s.id, c.reqId ?: "", c.title, c.body, c.resolved,
                     s.status == Status.RUNNING || s.status == Status.WAITING_YOU)
-                "error" -> if (!(SessionStore.wasResumed(s) && i < chain.size - 1)) out += Item.Note(c.body, Ui.p.danger)
+                "error" -> if (!(SessionStore.wasResumed(s) && i < chain.size - 1)) out += Item.Note(tr(c.body), Ui.p.danger) // tr: só textos do próprio app mudam; mensagens do agente ficam intactas
                 "stderr", "raw" -> if (showDetails) out += Item.Raw(c.body, c.kind == "stderr")
             }
-            if (s.status == Status.FAILED && s.cards.none { it.kind == "summary" }) out += Item.Note("A tarefa falhou.", Ui.p.danger)
+            if (s.status == Status.FAILED && s.cards.none { it.kind == "summary" }) out += Item.Note(tr("A tarefa falhou."), Ui.p.danger)
         }
         return out
     }
 
     private fun verb(change: String) = when (change.lowercase()) {
-        "write", "add", "create" -> "criado"; "delete", "remove" -> "removido"; else -> "editado"
+        "write", "add", "create" -> tr("Arquivo criado"); "delete", "remove" -> tr("Arquivo removido"); else -> tr("Arquivo editado")
     }
 
     private fun toolIcon(t: String) = when (t.lowercase()) {
@@ -326,16 +326,16 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     }
 
     private fun toolTitle(t: String) = when (t.lowercase()) {
-        "bash", "shell", "command" -> "Comando"
-        "edit", "multiedit", "replace" -> "Edição"
-        "write", "write_file" -> "Novo arquivo"
-        "read", "read_file", "view" -> "Leitura"
-        "grep", "search_file_content" -> "Busca no código"
-        "glob", "find", "list", "ls" -> "Arquivos"
-        "webfetch", "web_fetch" -> "Página web"
-        "websearch", "google_web_search" -> "Pesquisa web"
-        "todowrite" -> "Plano"
-        "task", "agent" -> "Subagente"
+        "bash", "shell", "command" -> tr("Comando")
+        "edit", "multiedit", "replace" -> tr("Edição")
+        "write", "write_file" -> tr("Novo arquivo")
+        "read", "read_file", "view" -> tr("Leitura")
+        "grep", "search_file_content" -> tr("Busca no código")
+        "glob", "find", "list", "ls" -> tr("Arquivos")
+        "webfetch", "web_fetch" -> tr("Página web")
+        "websearch", "google_web_search" -> tr("Pesquisa web")
+        "todowrite" -> tr("Plano")
+        "task", "agent" -> tr("Subagente")
         else -> t
     }
 
@@ -357,7 +357,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         val typed = input.text.toString().trim()
         val last = chain.lastOrNull() ?: return
         if ((typed.isEmpty() && attach.items.isEmpty()) || last.status == Status.RUNNING) return
-        val text = typed.ifEmpty { "Analise os arquivos anexados." }
+        val text = typed.ifEmpty { tr("Analise os arquivos anexados.") }
         val resume = chain.lastOrNull { it.agentSessionId != null }?.agentSessionId
         val t = target
         val mode = Pickers.convMode(a, key, last)
@@ -384,7 +384,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
 
         override fun getView(i: Int, convert: View?, parent: ViewGroup?): View = when (val it = items[i]) {
             is Item.User -> (convert as? FrameLayout ?: FrameLayout(a).apply {
-                setPadding(a.dp(48), a.dp(10), 0, a.dp(8))
+                setPaddingRelative(a.dp(48), a.dp(10), 0, a.dp(8))
                 addView(a.text("", T.Body, Ui.p.text).apply {
                     setPadding(a.dp(14), a.dp(10), a.dp(14), a.dp(10))
                     background = a.shape(Ui.p.tint(Ui.p.accent, 0x2A), 18f)
@@ -405,12 +405,12 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                 val box = convert as? LinearLayout ?: a.vbox().apply {
                     setPadding(a.dp(2), a.dp(8), a.dp(2), a.dp(4))
                     addView(a.text("", T.Body).apply { setTextIsSelectable(true) })
-                    addView(a.text("Copiar", T.Caption, Ui.p.accent).apply {
-                        setPadding(0, a.dp(6), a.dp(12), a.dp(4)); background = a.touchable(null, 8f)
+                    addView(a.text(tr("Copiar"), T.Caption, Ui.p.accent).apply {
+                        setPaddingRelative(0, a.dp(6), a.dp(12), a.dp(4)); background = a.touchable(null, 8f)
                     }, lp(WRAP))
                 }
                 (box.getChildAt(0) as TextView).text = it.text
-                box.getChildAt(1).setOnClickListener { _ -> copy("Resposta copiada", it.text) }
+                box.getChildAt(1).setOnClickListener { _ -> copy(tr("Resposta copiada"), it.text) }
                 box
             }
 
@@ -419,35 +419,38 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                 val box = wrap.getChildAt(0) as LinearLayout
                 box.removeAllViews()
                 box.background = a.shape(Ui.p.tint(Ui.p.warn, if (it.resolved == null && it.live) 0x26 else 0x12), 16f)
-                box.addView(a.text("Permissão pedida · ${toolTitle(it.tool)}", T.Label, Ui.p.warn))
+                box.addView(a.text(tr("Permissão pedida · {0}", toolTitle(it.tool)), T.Label, Ui.p.warn))
                 box.addView(a.text(it.body, T.Code, Ui.p.text).apply { setTextIsSelectable(true) }, lp().margins(t = a.dp(6)))
                 if (it.resolved == null && it.live) {
                     box.addView(a.hbox().apply {
-                        addView(a.button("Permitir", Btn.Primary) { AgentService.permit(a, it.session, it.reqId, "allow") })
-                        addView(a.button("Sempre", Btn.Tonal) { AgentService.permit(a, it.session, it.reqId, "always") }, lp(WRAP).margins(l = a.dp(8)))
+                        addView(a.button(tr("Permitir"), Btn.Primary) { AgentService.permit(a, it.session, it.reqId, "allow") })
+                        addView(a.button(tr("Sempre"), Btn.Tonal) { AgentService.permit(a, it.session, it.reqId, "always") }, lp(WRAP).margins(l = a.dp(8)))
                         addView(View(a), lp(0, 1, 1f))
-                        addView(a.button("Negar", Btn.Danger) { AgentService.permit(a, it.session, it.reqId, "deny") })
+                        addView(a.button(tr("Negar"), Btn.Danger) { AgentService.permit(a, it.session, it.reqId, "deny") })
                     }, lp().margins(t = a.dp(12)))
                     // Trocar o modo daqui também resolve este pedido, se o novo modo o permitir
-                    box.addView(a.text("◎ ${Pickers.modeLabel(Pickers.convMode(a, key, chain.lastOrNull()))} · alterar modo", T.Caption, Ui.p.accent).apply {
-                        setPadding(0, a.dp(10), a.dp(12), a.dp(2)); background = a.touchable(null, 8f)
+                    box.addView(a.text(tr("{0} · alterar modo", Pickers.modeLabel(Pickers.convMode(a, key, chain.lastOrNull()))), T.Caption, Ui.p.accent).apply {
+                        leadingIcon(Icon.SHIELD, Ui.p.accent, 13, 5)
+                        setPaddingRelative(0, a.dp(10), a.dp(12), a.dp(2)); background = a.touchable(null, 8f)
                         onTap { modeMenu(this) }
                     }, lp(WRAP))
                 } else {
                     val (txt, col) = when (it.resolved) {
-                        "allow" -> "✓ Permitido" to Ui.p.success
-                        "always" -> "✓ Permitido nesta sessão" to Ui.p.success
-                        "auto" -> "✓ Aprovado pelo modo de permissões" to Ui.p.success
-                        "deny" -> "✕ Negado" to Ui.p.danger
-                        else -> "Expirou (o agente foi encerrado antes da resposta)" to Ui.p.muted
+                        "allow" -> tr("Permitido") to Ui.p.success
+                        "always" -> tr("Permitido nesta sessão") to Ui.p.success
+                        "auto" -> tr("Aprovado pelo modo de permissões") to Ui.p.success
+                        "deny" -> tr("Negado") to Ui.p.danger
+                        else -> tr("Expirou (o agente foi encerrado antes da resposta)") to Ui.p.muted
                     }
-                    box.addView(a.text(txt, T.Caption, col), lp().margins(t = a.dp(8)))
+                    box.addView(a.text(txt, T.Caption, col).apply {
+                        when (it.resolved) { "allow", "always", "auto" -> leadingIcon(Icon.CHECK, col, 13, 5); "deny" -> leadingIcon(Icon.CLOSE, col, 13, 5) }
+                    }, lp().margins(t = a.dp(8)))
                 }
                 wrap
             }
 
             is Item.Thought -> (convert as? TextView ?: a.text("", T.Caption, Ui.p.muted, lines = 3).apply {
-                setPadding(a.dp(12), a.dp(4), a.dp(4), a.dp(6))
+                setPaddingRelative(a.dp(12), a.dp(4), a.dp(4), a.dp(6))
                 setTypeface(Ui.regular, android.graphics.Typeface.ITALIC)
             }).also { v -> v.text = it.text }
 

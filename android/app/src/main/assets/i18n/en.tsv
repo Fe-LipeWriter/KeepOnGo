@@ -1,0 +1,447 @@
+# KeepOnGo · catálogo en · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	"{0}" isn't available for this model. Choose a level:
+5 horas	5 hours
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	OpenAI rejected the code (expired or already used). Try again.
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	The key is stored only on this device, in OpenCode's own credentials file.
+A conversa será movida para a nova pasta.	The conversation will be moved to the new folder.
+A cota do Claude atualiza automaticamente durante as tarefas	Claude's quota updates automatically while tasks run
+A execução, o contexto e o histórico não mudam	Execution, context and history stay the same
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	The folder is empty and will be removed. No conversations will be deleted.
+A tarefa falhou.	The task failed.
+Abrir	Open
+Abrir ajuste	Open setting
+Abrir ajustes do app	Open app settings
+Abrir o assistente do OpenCode	Open the OpenCode assistant
+Abrir pasta	Open folder
+Abrir página de login	Open sign-in page
+Abrir página de novo	Open page again
+Acesso às suas pastas	Access to your folders
+Adicionar provedor	Add provider
+Agente	Agent
+Agentes	Agents
+Agentes concluíram	Agents finished
+Agentes em execução	Running agents
+Aguardando seu login	Waiting for your sign-in
+Aguarde a instalação atual	Wait for the current installation
+Ajustes:	Settings:
+Alterar	Change
+Alto	High
+Ambiente: {0}	Environment: {0}
+Analise os arquivos anexados.	Analyze the attached files.
+Anexar arquivos	Attach files
+Anexo não enviado: {0}. A mensagem não foi enviada.	Attachment not sent: {0}. The message was not sent.
+Anexos: {0}	Attachments: {0}
+Aplica na hora, inclusive a pedidos pendentes	Applies immediately, including pending requests
+Aprovado pelo modo de permissões	Approved by the permission mode
+Armazenamento	Storage
+Armazenamento interno	Internal storage
+Armazenamento interno (permitir acesso)	Internal storage (allow access)
+Arquivo	File
+Arquivo criado	File created
+Arquivo editado	File edited
+Arquivo removido	File removed
+Arquivos	Files
+As conversas voltam para a lista principal	Conversations go back to the main list
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	Subscriptions (ChatGPT, Copilot) sign in through the browser; others require an API key.
+Ativar	Turn on
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	Enable device code sign-in in ChatGPT's security settings, or use browser sign-in.
+Atualizar agente	Update agent
+Atualizar cota	Refresh quota
+Atualizar lista	Refresh list
+Atualizar níveis de esforço	Refresh effort levels
+Atualmente: {0}	Currently: {0}
+Autonomia	Autonomy
+Autonomia total	Full autonomy
+Autorize o acesso na página oficial.	Authorize access on the official page.
+Avançado	Advanced
+Baixa a versão mais recente	Downloads the latest version
+Baixa para {0}	Downloads to {0}
+Baixando {0}…	Downloading {0}…
+Baixo	Low
+Bateria sem restrições	Unrestricted battery
+Busca no código	Code search
+Buscar (ex.: {0})	Search (e.g. {0})
+Buscar sessões	Search sessions
+Caminho copiado	Path copied
+Cancelar	Cancel
+Chaves de API (opcional)	API keys (optional)
+Clonando {0}…	Cloning {0}…
+Clonar	Clone
+Clonar repositório Git	Clone Git repository
+Colar	Paste
+Cole a chave aqui	Paste the key here
+Cole o código aqui	Paste the code here
+Cole o código de autorização.	Paste the authorization code.
+Cole o endereço que começa com {0}	Paste the address that starts with {0}
+Cole sua chave de API	Paste your API key
+Comando	Command
+Como entrar?	How do you want to sign in?
+Compactado	Archive
+Conclua o login no navegador e volte ao app	Finish signing in in the browser and return to the app
+Concluir com o endereço colado	Finish with the pasted address
+Conclusões e alertas	Completions and alerts
+Conectado	Connected
+Conectado · pronto para trabalhar	Connected · ready to work
+Conectar provedor ao {0}	Connect a provider to {0}
+Conecte um agente para começar	Connect an agent to get started
+Configurar	Set up
+Configurações	Settings
+Confirmar	Confirm
+Consultando cota	Checking quota
+Consultando {0}…	Checking {0}…
+Conta do Console	Console account
+Continuar	Continue
+Conversa copiada	Conversation copied
+Conversa movida para "{0}"	Conversation moved to "{0}"
+Conversa movida para a lista principal	Conversation moved to the main list
+Conversa na lista principal	Conversation in the main list
+Copiar	Copy
+Copiar conversa inteira	Copy entire conversation
+Copiar código e abrir página	Copy code and open page
+Copiar pasta do projeto	Copy project folder
+Copiar última resposta	Copy last reply
+Cota consumida: {0}%	Quota used: {0}%
+Cota indisponível	Quota unavailable
+Cota indisponível para esta chave	Quota unavailable for this key
+Cota · {0}	Quota · {0}
+Criar	Create
+Criar e mover	Create and move
+Crie um README claro	Write a clear README
+Código	Code
+Delegue uma tarefa e acompanhe daqui	Delegate a task and follow it from here
+Depois de autorizar, copie o código mostrado e volte para cá.	After authorizing, copy the code shown and come back here.
+Depois de autorizar, volte para cá. A conexão termina sozinha.	After authorizing, come back here. The connection finishes on its own.
+Depois de autorizar, volte para cá: a conexão termina sozinha.	After authorizing, come back here: the connection finishes on its own.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	Describe the task as you would to a teammate. The agent works on its own, even with the screen locked, and lets you know when it's done.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	Describe the task as you would to a teammate. The agent works on its own, even with your phone in your pocket, and lets you know when it's done.
+Descreva a tarefa…	Describe the task…
+Detalhes	Details
+Digitar chave de API	Enter API key
+Digite e confirme	Type and confirm
+Digite este código na página da OpenAI:	Enter this code on the OpenAI page:
+Disponível apenas para assinatura OpenCode Go	Available only with an OpenCode Go subscription
+Disponível depois de instalar o primeiro agente.	Available after installing the first agent.
+Documento	Document
+Edita arquivos sozinho; pergunta antes de rodar comandos	Edits files on its own; asks before running commands
+Edição	Edit
+Edições livres	Free edits
+Ele aparece na página depois que você autoriza o acesso.	It appears on the page after you authorize access.
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	It's valid for 15 minutes. If the page says code sign-in is disabled, enable "Device code authorization" in ChatGPT's security settings.
+Encerra a execução; os arquivos do projeto ficam	Stops the run; project files are kept
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	Stops the agent without resuming. Project files are kept
+Encontre e corrija bugs óbvios	Find and fix obvious bugs
+Entrar	Sign in
+Entrar com código de dispositivo	Sign in with device code
+Entrar com outra conta	Sign in with another account
+Entrar no {0}	Sign in to {0}
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	Sign in with the accounts and subscriptions you already use. The agents run right here on your phone.
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	Sign in with your Claude, ChatGPT or Google account. It takes a minute.
+Entregando ao Codex…	Handing off to Codex…
+Enviar	Send
+Escolha o esforço para este modelo (ou use o padrão):	Choose the effort for this model (or use the default):
+Escolha o provedor	Choose the provider
+Escolha uma pasta ou crie uma nova	Choose a folder or create a new one
+Escolher pasta…	Choose folder…
+Escreva testes para as funções principais	Write tests for the main functions
+Esforço definido pelo modelo	Effort set by the model
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	Model effort: {0}. The separate "{1}" setting will be removed.
+Esforço padrão	Default effort
+Esforço · {0}	Effort · {0}
+Esforço: {0}	Effort: {0}
+Esforço: {0} (no modelo)	Effort: {0} (in the model)
+Espaço	Space
+Este modelo	This model
+Este modelo não oferece níveis de esforço	This model doesn't offer effort levels
+Este modelo traz o esforço no próprio identificador	This model carries the effort in its own identifier
+Excluir	Delete
+Excluir a pasta "{0}"?	Delete the folder "{0}"?
+Excluir conversa	Delete conversation
+Excluir esta conversa?	Delete this conversation?
+Excluir pasta	Delete folder
+Execução contínua	Continuous execution
+Expirou (o agente foi encerrado antes da resposta)	Expired (the agent was stopped before the reply)
+Explique a estrutura deste projeto	Explain the structure of this project
+Falha ao clonar: {0}	Clone failed: {0}
+Falha ao iniciar agente	Couldn't start the agent
+Falha ao preparar o ambiente: {0}	Couldn't prepare the environment: {0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	Network error while talking to OpenAI. Check your connection and try again.
+Falha: {0}	Failed: {0}
+Fechar	Close
+Ferramentas de desenvolvimento	Developer tools
+ID do modelo	Model ID
+Idioma	Language
+Idioma do sistema	System language
+Imagem	Image
+Iniciando…	Starting…
+Instalado · falta entrar na sua conta	Installed · sign in to your account
+Instalado · {0}	Installed · {0}
+Instalando…	Installing…
+Instalar	Install
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	Install only what your projects use. Agents can also install on their own with the {0} command (e.g. {1}).
+Interrompida	Interrupted
+Leitura	Read
+Lista de conversas	Conversation list
+Lista informada pelo próprio agente	List provided by the agent itself
+Login cancelado.	Sign-in canceled.
+Mais opções	More options
+Mantenha os agentes trabalhando	Keep the agents working
+Manter o modelo atual	Keep the current model
+Mensal	Monthly
+Modelo	Model
+Modelo padrão	Default model
+Modelo padrão do agente	Agent's default model
+Modelo · {0}	Model · {0}
+Modelo: {0}	Model: {0}
+Mostrar detalhes técnicos	Show technical details
+Mover conversa	Move conversation
+Mover esta conversa para uma pasta ou retirar	Move this conversation to a folder or take it out
+Mover, retirar ou criar pasta · também: segure e arraste	Move, remove or create a folder · also: press and drag
+Muda agora, sem interromper	Changes now, without interrupting
+Muda agora, sem interromper a tarefa	Changes now, without interrupting the task
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	Changes only the label in the list; execution, context and history continue.
+Muda só o rótulo; histórico e execução continuam.	Changes only the label; history and execution continue.
+Muito alto	Very high
+Máximo	Maximum
+Médio	Medium
+Mínimo	Minimal
+Na fila…	Queued…
+Nada encontrado	Nothing found
+Nada é perguntado — use em pastas que você confia	Nothing is asked — use in folders you trust
+Negado	Denied
+Negar	Deny
+Nenhum agente trabalhando agora	No agents working right now
+Nenhum navegador encontrado	No browser found
+Nenhum provedor encontrado.	No provider found.
+Nenhum seletor de arquivos disponível neste aparelho	No file picker available on this device
+Nenhuma	None
+Nenhuma conversa corresponde à busca.	No conversation matches the search.
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	On this device (ColorOS/OxygenOS): under the app's Battery usage, allow background activity and auto-launch.
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	On this device (Huawei/Honor): under App launch, manage {0} manually and allow it to run in the background.
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	On this device (Samsung): under the app's Battery, choose "Unrestricted" and remove {0} from "Sleeping apps".
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	On this device (Xiaomi/HyperOS): under App info, turn on "Autostart" and choose "No restrictions" under Battery saver.
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	On this device (vivo): under Battery, allow high background power usage for {0}.
+Nome	Name
+Nome da conversa	Conversation name
+Nome da nova pasta	New folder name
+Nome da pasta	Folder name
+Notificações	Notifications
+Nova	New
+Nova pasta	New folder
+Nova pasta aqui	New folder here
+Nova pasta…	New folder…
+Nova tarefa	New task
+Novo arquivo	New file
+Não aparece mais na lista do agente · mantido até você trocar	No longer in the agent's list · kept until you change it
+Não foi possível concluir: {0}	Couldn't finish: {0}
+Não foi possível consultar: {0}	Couldn't check: {0}
+Não foi possível entrar.	Couldn't sign in.
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	Couldn't install {0}. Check your connection and try again.
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	Couldn't read OpenCode's providers. Check your connection.
+Níveis de esforço do modelo escolhido	Effort levels for the chosen model
+O Android exige "Acesso a todos os arquivos"	Android requires "All files access"
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	In non-interactive mode, Codex doesn't ask for approvals: it always acts inside the chosen folder.
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	Codex doesn't ask for approvals while running: the mode applies from the next message
+O KeepOnGo encontrou um erro	KeepOnGo ran into an error
+O agente está esperando você permitir ou negar uma ação	The agent is waiting for you to allow or deny an action
+O agente está trabalhando…	The agent is working…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	The agent will be stopped and won't resume. This conversation's history will be deleted from the app; project files are not deleted.
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	The agent will be stopped and won't resume. Project files are not deleted.
+O esforço "{0}" deixaria de valer.	The effort "{0}" would no longer apply.
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	This conversation's history will be deleted from the app; project files are not deleted.
+O nome muda só na lista do app.	The name changes only in the app's list.
+O organizador de pastas de sessões é separado.	The session folder organizer is separate.
+O processo do app foi encerrado durante a execução.	The app process was terminated during execution.
+O que vamos construir?	What are we building?
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	The response came from an earlier sign-in. Tap "Try again" and use only the page opened now.
+O valor exato aceito pelo agente.	The exact value accepted by the agent.
+Ocultar detalhes técnicos	Hide technical details
+Ok	OK
+Onde o agente vai trabalhar?	Where will the agent work?
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI, Copilot, Anthropic, API key…
+Organiza conversas dentro do app; não move arquivos do projeto.	Organizes conversations inside the app; doesn't move project files.
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	Agents reply in the language you write in; this option changes only the interface.
+Os agentes seguem com a tela bloqueada	Agents keep going with the screen locked
+Os arquivos do projeto ficam	Project files are kept
+Os arquivos do projeto não são apagados.	Project files are not deleted.
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	The details were saved to {0}. Your data and sessions are preserved.
+Outro identificador de modelo	Other model identifier
+Outro identificador…	Other identifier…
+Padrão do agente	Agent default
+Padrão do modelo	Model default
+Padrão · {0}	Default · {0}
+Para as próximas mensagens	For the next messages
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	For agents to work in folders outside the app (e.g. Documents, Projects), Android requires the "All files access" permission. Agents only touch the folder you choose.
+Parar	Stop
+Parar tudo	Stop all
+Pasta	Folder
+Pasta "{0}" criada	Folder "{0}" created
+Pasta do projeto	Project folder
+Pasta excluída · conversas preservadas	Folder deleted · conversations preserved
+Pasta: {0}	Folder: {0}
+Pedidos de permissão	Permission requests
+Pedidos, respostas e ações em Markdown	Requests, replies and actions in Markdown
+Pensando	Thinking
+Perguntar	Ask
+Perguntar antes de agir	Ask before acting
+Permissão ({0}): {1}	Permission ({0}): {1}
+Permissão pedida · {0}	Permission requested · {0}
+Permissões	Permissions
+Permissões desta conversa	Permissions for this conversation
+Permissões dos agentes	Agent permissions
+Permissões para novas tarefas	Permissions for new tasks
+Permissões: {0}	Permissions: {0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	Allow continuous execution so tasks don't stop when the screen locks.
+Permitido	Allowed
+Permitido nesta sessão	Allowed for this session
+Permitir	Allow
+Persistente	Persistent
+Pesquisa web	Web search
+Plano	Plan
+Preparando o ambiente	Preparing the environment
+Preparando o ambiente…	Preparing the environment…
+Preparando o login oficial…	Preparing the official sign-in…
+Preparando {0}	Preparing {0}
+Preparando…	Preparing…
+Processo encerrado	Process ended
+Progresso, conclusões e retomadas	Progress, completions and resumes
+Projetos do app ou armazenamento interno	App projects or internal storage
+Projetos do {0}	{0} projects
+Pronto	Ready
+Próxima mensagem:	Next message:
+Página web	Web page
+Registro do ambiente	Environment log
+Registro técnico do ambiente	Technical environment log
+Removendo…	Removing…
+Remover	Remove
+Remover "{0}" e usar o padrão	Remove "{0}" and use the default
+Remover ajuste separado e usar o padrão	Remove separate setting and use the default
+Remover {0}	Remove {0}
+Renomear	Rename
+Renomear conversa	Rename conversation
+Renomear pasta	Rename folder
+Responder ou pedir mais…	Reply or ask for more…
+Resposta copiada	Reply copied
+Resposta inesperada do OpenCode Go	Unexpected response from OpenCode Go
+Resultado	Result
+Retomada automaticamente após interrupção	Resumed automatically after an interruption
+Retomar tarefas interrompidas	Resume interrupted tasks
+Sair da conta	Sign out
+Sair de todos os provedores	Sign out of all providers
+Salvando…	Saving…
+Salvar	Save
+Saída bruta e erros do agente	Raw output and agent errors
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	If the browser shows "can't reach localhost", copy the address from the bar (it starts with {0}) and paste it below.
+Se o sistema encerrar um agente, ele continua sozinho	If the system stops an agent, it continues on its own
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	If agents stop when the screen locks, open the app settings and allow background execution with no battery restrictions. Some manufacturers have their own power saving, under different names.
+Sem dados de cota disponíveis	No quota data available
+Sem pasta (lista principal)	No folder (main list)
+Sem raciocínio	No reasoning
+Semanal	Weekly
+Sempre	Always
+Será exibida após executar uma tarefa	Shown after running a task
+Sessão retomada automaticamente	Session resumed automatically
+Sobre	About
+Sua assinatura Claude Pro ou Max	Your Claude Pro or Max subscription
+Sua conta ChatGPT Plus, Pro ou Team	Your ChatGPT Plus, Pro or Team account
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	Your Google account (Google AI Pro, Ultra or free)
+Subagente	Subagent
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	Only if you don't want to sign in with your account. They take priority over sign-in.
+Tarefas	Tasks
+Tentar de novo	Try again
+Tente novamente.	Please try again.
+Texto	Text
+Tipo de conta do GitHub	GitHub account type
+Toque para ver os resultados	Tap to see the results
+Troca para a próxima mensagem; histórico e contexto continuam	Switches for the next message; history and context continue
+Trocar e usar o modelo como está	Switch and use the model as is
+Trocar e usar o padrão do modelo	Switch and use the model's default
+URL do repositório	Repository URL
+Ultra	Ultra
+Usar	Use
+Usar código	Use code
+Usar esta pasta	Use this folder
+Use ChatGPT, Copilot, Claude e outros provedores	Use ChatGPT, Copilot, Claude and other providers
+Vale para as próximas mensagens	Applies to the next messages
+Vazio	Empty
+Ver as conversas guardadas aqui	See the conversations stored here
+Verificando…	Verifying…
+Versão {0}	Version {0}
+Versões anteriores	Earlier versions
+Você	You
+Você aprova comandos e edições (também pela notificação)	You approve commands and edits (also from the notification)
+Volta para a lista principal	Goes back to the main list
+Voltar	Back
+Vídeo	Video
+agora	now
+aguardando você	waiting for you
+arquivo indisponível ou removido	file unavailable or removed
+atualizado {0}	updated {0}
+atualizando…	updating…
+concluída	done
+conectado	connected
+configurar	set up
+confirmado pelo agente	confirmed by the agent
+desatualizado · {0}	outdated · {0}
+erro de leitura	read error
+esforço gerenciado pelo {0}	effort managed by {0}
+esforço no modelo	effort in the model
+esforço padrão do modelo	model's default effort
+esforço {0} (definido pelo modelo)	{0} effort (set by the model)
+esforço {0} ({1})	{0} effort ({1})
+falhou	failed
+falhou (código {0})	failed (code {0})
+há {0} d	{0} d ago
+há {0} h	{0} h ago
+há {0} min	{0} min ago
+indisponível	unavailable
+interrompida	interrupted
+maior que {0}	larger than {0}
+modelo confirmado	model confirmed
+modelo confirmado; esforço solicitado	model confirmed; effort requested
+não foi possível criar a pasta de anexos	couldn't create the attachments folder
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	Codex is no longer waiting ({0}). Tap Try again.
+o Codex respondeu {0}: {1}	Codex responded {0}: {1}
+pendente	pending
+renova agora	renews now
+renova em {0} d {1} h	renews in {0} d {1} h
+renova em {0} h {1} min	renews in {0} h {1} min
+renova em {0} min	renews in {0} min
+retomando	resuming
+selecionado	selected
+sem ajuste de esforço	no effort setting
+sem leitura	not read yet
+sem permissão de leitura (escolha de novo)	no read permission (choose again)
+solicitado	requested
+tamanho desconhecido	unknown size
+trabalhando	working
+{0} aguardando você	{0} waiting for you
+{0} começou a trabalhar	{0} started working
+{0} já pode trabalhar com a sua conta.	{0} is ready to work with your account.
+{0} não oferece ajuste de esforço	{0} doesn't offer effort settings
+{0} níveis	{0} levels
+{0} pede permissão: {1}	{0} asks for permission: {1}
+{0} pronto	{0} ready
+{0} tokens	{0} tokens
+{0} trabalhando	{0} working
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	{0} uses {1} in its own identifier; there's no separate level to send.
+{0} · Cota	{0} · Quota
+{0} · alterar modo	{0} · change mode
+{0} · aplicado agora	{0} · applied now
+{0} · vale a partir da próxima mensagem	{0} · applies from the next message
+{0}%	{0}%
+{0}% usado	{0}% used
+Áudio	Audio
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#one	The conversation goes back to the main list. No session, history or project file will be deleted.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	The {0} conversations go back to the main list. No session, history or project file will be deleted.
+Preparando {0} anexos…#one	Preparing {0} attachment…
+Preparando {0} anexos…#other	Preparing {0} attachments…
+{0} agentes trabalhando#one	{0} agent working
+{0} agentes trabalhando#other	{0} agents working
+{0} agentes trabalhando · continuam com a tela bloqueada#one	{0} agent working · keeps going with the screen locked
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0} agents working · keep going with the screen locked
+{0} arquivos#one	{0} file
+{0} arquivos#other	{0} files
+{0} ações#one	{0} action
+{0} ações#other	{0} actions
+{0} conversas#one	{0} conversation
+{0} conversas#other	{0} conversations

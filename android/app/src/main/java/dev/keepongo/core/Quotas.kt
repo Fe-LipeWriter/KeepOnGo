@@ -125,7 +125,7 @@ object QuotaStore {
                 .put("available", false)
                 .put("source", "opencode.ai/inference/go/v1/usage")
                 .put("fetchedMs", now)
-                .put("error", "Disponível apenas para assinatura OpenCode Go")
+                .put("error", mark("Disponível apenas para assinatura OpenCode Go"))
                 .put("groups", org.json.JSONArray())
                 .toString()
         }
@@ -143,11 +143,11 @@ object QuotaStore {
                 val body = conn.inputStream.bufferedReader().use { it.readText() }
                 val snap = QuotaLogic.fromOpenCodeGoJson(body, now)
                 if (snap != null) snapshotToJson(snap)
-                else errorJson("opencode", "Resposta inesperada do OpenCode Go", now)
+                else errorJson("opencode", mark("Resposta inesperada do OpenCode Go"), now)
             } else if (code == 401 || code == 403) {
-                errorJson("opencode", "Cota indisponível para esta chave", now)
+                errorJson("opencode", mark("Cota indisponível para esta chave"), now)
             } else {
-                errorJson("opencode", "Cota indisponível (HTTP $code)", now)
+                errorJson("opencode", mark("Cota indisponível") + " (HTTP $code)", now)
             }
         } finally {
             conn.disconnect()

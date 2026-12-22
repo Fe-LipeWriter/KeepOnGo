@@ -47,23 +47,23 @@ object Adaptive {
 data class VendorTip(val vendor: String?, val text: String)
 
 object VendorTips {
-    const val GENERIC = "Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano " +
-        "sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes."
+    val GENERIC get() = tr(GENERIC_SRC)
+    private val GENERIC_SRC = mark("Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.")
 
     fun forDevice(manufacturer: String?, brand: String? = null): VendorTip {
         val m = "${manufacturer.orEmpty()} ${brand.orEmpty()}".lowercase()
         fun has(vararg k: String) = k.any { m.contains(it) }
         return when {
             has("xiaomi", "redmi", "poco") -> VendorTip("Xiaomi",
-                "Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative \"Início automático\" e escolha \"Sem restrições\" em Economia de bateria.")
+                tr("Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative \"Início automático\" e escolha \"Sem restrições\" em Economia de bateria."))
             has("samsung") -> VendorTip("Samsung",
-                "Neste aparelho (Samsung): em Bateria do app, escolha \"Sem restrições\" e tire o KeepOnGo de \"Apps em suspensão\".")
+                tr("Neste aparelho (Samsung): em Bateria do app, escolha \"Sem restrições\" e tire o {0} de \"Apps em suspensão\".", "KeepOnGo"))
             has("huawei", "honor") -> VendorTip("Huawei/Honor",
-                "Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o KeepOnGo manualmente e permita a execução em segundo plano.")
+                tr("Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.", "KeepOnGo"))
             has("oneplus", "oppo", "realme") -> VendorTip("OnePlus/OPPO/realme",
-                "Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.")
+                tr("Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática."))
             has("vivo", "iqoo") -> VendorTip("vivo",
-                "Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o KeepOnGo.")
+                tr("Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.", "KeepOnGo"))
             else -> VendorTip(null, GENERIC)
         }
     }

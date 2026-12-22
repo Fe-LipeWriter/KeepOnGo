@@ -29,19 +29,19 @@ data class AgentSpec(
 
 object Agents {
     val ALL = listOf(
-        AgentSpec("claude", "Claude Code", "Sua assinatura Claude Pro ou Max", 0xFFE07A5F.toInt(), "C",
+        AgentSpec("claude", "Claude Code", mark("Sua assinatura Claude Pro ou Max"), 0xFFE07A5F.toInt(), "C",
             login = listOf("claude", "auth", "login"), credentials = ".claude/.credentials.json",
             logout = listOf("claude", "auth", "logout")),
-        AgentSpec("codex", "Codex", "Sua conta ChatGPT Plus, Pro ou Team", 0xFF2BB08A.toInt(), "X",
+        AgentSpec("codex", "Codex", mark("Sua conta ChatGPT Plus, Pro ou Team"), 0xFF2BB08A.toInt(), "X",
             login = listOf("codex", "login"), credentials = ".codex/auth.json",
             logout = listOf("codex", "logout")),
         // Google Antigravity (sucessor do Gemini CLI para contas Google): build oficial para Android + ACP oficial.
         // Sem arquivo de credencial documentado: o sucesso é confirmado por `antigravity login --status`
         // e registrado num marcador (credentials).
-        AgentSpec("antigravity", "Antigravity", "Sua conta Google (Google AI Pro, Ultra ou gratuita)", 0xFF5B8DEF.toInt(), "A",
+        AgentSpec("antigravity", "Antigravity", mark("Sua conta Google (Google AI Pro, Ultra ou gratuita)"), 0xFF5B8DEF.toInt(), "A",
             login = listOf("antigravity", "login", "--no-browser"), credentials = ".gemini/antigravity-cli/.keepongo-connected",
             logout = listOf("antigravity", "logout"), statusCheck = listOf("antigravity", "login", "--status")),
-        AgentSpec("opencode", "OpenCode", "Use ChatGPT, Copilot, Claude e outros provedores", 0xFFF2A93B.toInt(), "O",
+        AgentSpec("opencode", "OpenCode", mark("Use ChatGPT, Copilot, Claude e outros provedores"), 0xFFF2A93B.toInt(), "O",
             login = listOf("opencode", "auth", "login"), credentials = ".local/share/opencode/auth.json",
             logout = null, interactiveMenu = true),
     )

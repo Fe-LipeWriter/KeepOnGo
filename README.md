@@ -1,6 +1,6 @@
 # KeepOnGo
 
-**Versão 0.7.5r** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.6** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
 > **Situação:** em desenvolvimento na ramificação `_dev` (KOG-012-R: suporte completo a `codex-code-mode-host` via `kogload` e monitoramento de cotas).
 > Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
@@ -191,3 +191,6 @@ Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK i
 2. Diagnóstico do login do Codex com conta real (registro completo da tentativa).
 3. Validação do Antigravity com conta Google.
 4. Build do KeepOnGo dentro do próprio KeepOnGo.
+
+## Idiomas e configurações (0.7.6)
+Interface em 10 idiomas (English, 简体中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Bahasa Indonesia, اردو), com RTL para árabe e urdu. Na primeira abertura usa o idioma do sistema, se suportado; senão inglês. A engrenagem no topo abre Configurações: Idioma, Execução contínua (movida da aba Agentes) e Sobre (versão lida do pacote). Catálogos em `android/app/src/main/assets/i18n/<tag>.tsv`; o texto pt-BR do código é a chave. Para novas strings: envolver em `tr()`/`trn()`, rodar `python3 tools/i18n_extract.py` e acrescentar as linhas nos TSVs (o `I18nTest` aponta chaves faltantes).

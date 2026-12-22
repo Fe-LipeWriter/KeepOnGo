@@ -100,3 +100,8 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
 
 ### Interface 0.7.4r
 - A barra lateral compacta, o compositor adaptado ao teclado e a remoção da Atividade **não foram vistos rodando**: precisam de homologação em celular deitado, tablet e multijanela.
+
+### Idiomas 0.7.6
+- Traduções geradas por IA, sem revisão nativa; podem soar pouco naturais.
+- RTL, scripts não latinos e textos longos foram validados por testes e auditoria de código, **não vistos rodando**.
+- O prompt de retomada automática enviado ao agente permanece em português (é entrada do agente, não interface).

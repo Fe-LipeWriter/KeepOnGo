@@ -1,0 +1,447 @@
+# KeepOnGo · catálogo ur · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	اس ماڈل میں "{0}" دستیاب نہیں۔ کوئی سطح منتخب کریں:
+5 horas	5 گھنٹے
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	OpenAI نے کوڈ مسترد کر دیا (میعاد ختم یا پہلے استعمال شدہ)۔ دوبارہ کوشش کریں۔
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	کلید صرف اسی ڈیوائس پر، OpenCode کی اپنی اسناد کی فائل میں محفوظ رہتی ہے۔
+A conversa será movida para a nova pasta.	گفتگو نئے فولڈر میں منتقل کر دی جائے گی۔
+A cota do Claude atualiza automaticamente durante as tarefas	کاموں کے دوران Claude کا کوٹا خود بخود اپ ڈیٹ ہوتا ہے
+A execução, o contexto e o histórico não mudam	عمل درآمد، سیاق اور سرگزشت تبدیل نہیں ہوتے
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	فولڈر خالی ہے اور ہٹا دیا جائے گا۔ کوئی گفتگو حذف نہیں ہوگی۔
+A tarefa falhou.	کام ناکام ہو گیا۔
+Abrir	کھولیں
+Abrir ajuste	ترتیب کھولیں
+Abrir ajustes do app	ایپ کی ترتیبات کھولیں
+Abrir o assistente do OpenCode	OpenCode اسسٹنٹ کھولیں
+Abrir pasta	فولڈر کھولیں
+Abrir página de login	لاگ ان صفحہ کھولیں
+Abrir página de novo	صفحہ دوبارہ کھولیں
+Acesso às suas pastas	آپ کے فولڈرز تک رسائی
+Adicionar provedor	فراہم کنندہ شامل کریں
+Agente	ایجنٹ
+Agentes	ایجنٹس
+Agentes concluíram	ایجنٹس نے کام مکمل کر لیا
+Agentes em execução	چلنے والے ایجنٹس
+Aguardando seu login	آپ کے لاگ ان کا انتظار
+Aguarde a instalação atual	موجودہ انسٹالیشن مکمل ہونے کا انتظار کریں
+Ajustes:	ترتیبات:
+Alterar	تبدیل کریں
+Alto	زیادہ
+Ambiente: {0}	ماحول: {0}
+Analise os arquivos anexados.	منسلک فائلوں کا تجزیہ کریں۔
+Anexar arquivos	فائلیں منسلک کریں
+Anexo não enviado: {0}. A mensagem não foi enviada.	منسلکہ نہیں بھیجا گیا: {0}۔ پیغام نہیں بھیجا گیا۔
+Anexos: {0}	منسلکات: {0}
+Aplica na hora, inclusive a pedidos pendentes	فوراً لاگو ہوتا ہے، زیرِ التوا درخواستوں پر بھی
+Aprovado pelo modo de permissões	اجازت موڈ کے ذریعے منظور شدہ
+Armazenamento	اسٹوریج
+Armazenamento interno	اندرونی اسٹوریج
+Armazenamento interno (permitir acesso)	اندرونی اسٹوریج (رسائی کی اجازت دیں)
+Arquivo	فائل
+Arquivo criado	فائل بنائی گئی
+Arquivo editado	فائل میں ترمیم کی گئی
+Arquivo removido	فائل ہٹائی گئی
+Arquivos	فائلیں
+As conversas voltam para a lista principal	گفتگوئیں مرکزی فہرست میں واپس چلی جاتی ہیں
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	سبسکرپشنز (ChatGPT، Copilot) براؤزر سے لاگ ان ہوتی ہیں؛ دیگر کے لیے API کلید درکار ہے۔
+Ativar	فعال کریں
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	ChatGPT کی سیکیورٹی ترتیبات میں ڈیوائس کوڈ لاگ ان فعال کریں، یا براؤزر سے لاگ ان کریں۔
+Atualizar agente	ایجنٹ اپ ڈیٹ کریں
+Atualizar cota	کوٹا ریفریش کریں
+Atualizar lista	فہرست ریفریش کریں
+Atualizar níveis de esforço	کوشش کی سطحیں ریفریش کریں
+Atualmente: {0}	فی الحال: {0}
+Autonomia	خود مختاری
+Autonomia total	مکمل خود مختاری
+Autorize o acesso na página oficial.	سرکاری صفحے پر رسائی کی اجازت دیں۔
+Avançado	اعلیٰ درجے کی
+Baixa a versão mais recente	تازہ ترین ورژن ڈاؤن لوڈ کرتا ہے
+Baixa para {0}	{0} میں ڈاؤن لوڈ کرتا ہے
+Baixando {0}…	{0} ڈاؤن لوڈ ہو رہا ہے…
+Baixo	کم
+Bateria sem restrições	بیٹری بغیر پابندی کے
+Busca no código	کوڈ میں تلاش
+Buscar (ex.: {0})	تلاش کریں (مثلاً: {0})
+Buscar sessões	سیشنز تلاش کریں
+Caminho copiado	پاتھ کاپی ہو گیا
+Cancelar	منسوخ کریں
+Chaves de API (opcional)	API کلیدیں (اختیاری)
+Clonando {0}…	{0} کلون ہو رہا ہے…
+Clonar	کلون کریں
+Clonar repositório Git	Git ریپوزٹری کلون کریں
+Colar	پیسٹ کریں
+Cole a chave aqui	کلید یہاں پیسٹ کریں
+Cole o código aqui	کوڈ یہاں پیسٹ کریں
+Cole o código de autorização.	اجازت کا کوڈ پیسٹ کریں۔
+Cole o endereço que começa com {0}	{0} سے شروع ہونے والا پتہ پیسٹ کریں
+Cole sua chave de API	اپنی API کلید پیسٹ کریں
+Comando	کمانڈ
+Como entrar?	آپ کیسے لاگ ان کرنا چاہتے ہیں؟
+Compactado	کمپریسڈ
+Conclua o login no navegador e volte ao app	براؤزر میں لاگ ان مکمل کریں اور ایپ پر واپس آئیں
+Concluir com o endereço colado	پیسٹ کیے گئے پتے سے مکمل کریں
+Conclusões e alertas	تکمیل اور انتباہات
+Conectado	منسلک
+Conectado · pronto para trabalhar	منسلک · کام کے لیے تیار
+Conectar provedor ao {0}	{0} سے فراہم کنندہ منسلک کریں
+Conecte um agente para começar	شروع کرنے کے لیے ایک ایجنٹ منسلک کریں
+Configurar	سیٹ اپ کریں
+Configurações	ترتیبات
+Confirmar	تصدیق کریں
+Consultando cota	کوٹا معلوم کیا جا رہا ہے
+Consultando {0}…	{0} سے معلوم کیا جا رہا ہے…
+Conta do Console	Console اکاؤنٹ
+Continuar	جاری رکھیں
+Conversa copiada	گفتگو کاپی ہو گئی
+Conversa movida para "{0}"	گفتگو "{0}" میں منتقل کر دی گئی
+Conversa movida para a lista principal	گفتگو مرکزی فہرست میں منتقل کر دی گئی
+Conversa na lista principal	گفتگو مرکزی فہرست میں
+Copiar	کاپی کریں
+Copiar conversa inteira	پوری گفتگو کاپی کریں
+Copiar código e abrir página	کوڈ کاپی کریں اور صفحہ کھولیں
+Copiar pasta do projeto	پروجیکٹ فولڈر کاپی کریں
+Copiar última resposta	آخری جواب کاپی کریں
+Cota consumida: {0}%	استعمال شدہ کوٹا: {0}%
+Cota indisponível	کوٹا دستیاب نہیں
+Cota indisponível para esta chave	اس کلید کے لیے کوٹا دستیاب نہیں
+Cota · {0}	کوٹا · {0}
+Criar	بنائیں
+Criar e mover	بنائیں اور منتقل کریں
+Crie um README claro	ایک واضح README لکھیں
+Código	کوڈ
+Delegue uma tarefa e acompanhe daqui	کوئی کام سونپیں اور یہیں سے اس پر نظر رکھیں
+Depois de autorizar, copie o código mostrado e volte para cá.	اجازت دینے کے بعد دکھایا گیا کوڈ کاپی کریں اور یہاں واپس آئیں۔
+Depois de autorizar, volte para cá. A conexão termina sozinha.	اجازت دینے کے بعد یہاں واپس آئیں۔ کنکشن خود بخود مکمل ہو جائے گا۔
+Depois de autorizar, volte para cá: a conexão termina sozinha.	اجازت دینے کے بعد یہاں واپس آئیں: کنکشن خود بخود مکمل ہو جائے گا۔
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	کام ایسے بیان کریں جیسے ٹیم کے کسی ساتھی کو بتاتے۔ ایجنٹ خود کام کرتا ہے، اسکرین لاک ہونے پر بھی، اور مکمل ہونے پر اطلاع دیتا ہے۔
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	کام ایسے بیان کریں جیسے ٹیم کے کسی ساتھی کو بتاتے۔ ایجنٹ خود کام کرتا ہے، فون جیب میں ہونے پر بھی، اور مکمل ہونے پر اطلاع دیتا ہے۔
+Descreva a tarefa…	کام بیان کریں…
+Detalhes	تفصیلات
+Digitar chave de API	API کلید ٹائپ کریں
+Digite e confirme	ٹائپ کریں اور تصدیق کریں
+Digite este código na página da OpenAI:	OpenAI کے صفحے پر یہ کوڈ درج کریں:
+Disponível apenas para assinatura OpenCode Go	صرف OpenCode Go سبسکرپشن کے ساتھ دستیاب
+Disponível depois de instalar o primeiro agente.	پہلا ایجنٹ انسٹال کرنے کے بعد دستیاب۔
+Documento	دستاویز
+Edita arquivos sozinho; pergunta antes de rodar comandos	فائلوں میں خود ترمیم کرتا ہے؛ کمانڈ چلانے سے پہلے پوچھتا ہے
+Edição	ترمیم
+Edições livres	آزاد ترمیم
+Ele aparece na página depois que você autoriza o acesso.	رسائی کی اجازت دینے کے بعد یہ صفحے پر ظاہر ہوتا ہے۔
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	یہ 15 منٹ کے لیے درست ہے۔ اگر صفحہ کہے کہ کوڈ سے لاگ ان غیر فعال ہے تو ChatGPT کی سیکیورٹی ترتیبات میں "ڈیوائس کوڈ اجازت" فعال کریں۔
+Encerra a execução; os arquivos do projeto ficam	عمل درآمد روکتا ہے؛ پروجیکٹ کی فائلیں باقی رہتی ہیں
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	ایجنٹ کو دوبارہ شروع کیے بغیر روکتا ہے۔ پروجیکٹ کی فائلیں باقی رہتی ہیں
+Encontre e corrija bugs óbvios	واضح بگز تلاش کریں اور ٹھیک کریں
+Entrar	لاگ ان کریں
+Entrar com código de dispositivo	ڈیوائس کوڈ سے لاگ ان کریں
+Entrar com outra conta	کسی اور اکاؤنٹ سے لاگ ان کریں
+Entrar no {0}	{0} میں لاگ ان کریں
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	ان اکاؤنٹس اور سبسکرپشنز سے لاگ ان کریں جو آپ پہلے سے استعمال کرتے ہیں۔ ایجنٹس یہیں آپ کے فون پر چلتے ہیں۔
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	اپنے Claude، ChatGPT یا Google اکاؤنٹ سے لاگ ان کریں۔ اس میں ایک منٹ لگتا ہے۔
+Entregando ao Codex…	Codex کو حوالے کیا جا رہا ہے…
+Enviar	بھیجیں
+Escolha o esforço para este modelo (ou use o padrão):	اس ماڈل کے لیے کوشش منتخب کریں (یا پہلے سے طے شدہ استعمال کریں):
+Escolha o provedor	فراہم کنندہ منتخب کریں
+Escolha uma pasta ou crie uma nova	کوئی فولڈر منتخب کریں یا نیا بنائیں
+Escolher pasta…	فولڈر منتخب کریں…
+Escreva testes para as funções principais	اہم فنکشنز کے لیے ٹیسٹ لکھیں
+Esforço definido pelo modelo	کوشش ماڈل طے کرتا ہے
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	ماڈل کی کوشش: {0}۔ الگ ترتیب "{1}" ہٹا دی جائے گی۔
+Esforço padrão	پہلے سے طے شدہ کوشش
+Esforço · {0}	کوشش · {0}
+Esforço: {0}	کوشش: {0}
+Esforço: {0} (no modelo)	کوشش: {0} (ماڈل میں)
+Espaço	اسپیس
+Este modelo	یہ ماڈل
+Este modelo não oferece níveis de esforço	یہ ماڈل کوشش کی سطحیں فراہم نہیں کرتا
+Este modelo traz o esforço no próprio identificador	یہ ماڈل اپنے شناخت کنندہ ہی میں کوشش رکھتا ہے
+Excluir	حذف کریں
+Excluir a pasta "{0}"?	فولڈر "{0}" حذف کریں؟
+Excluir conversa	گفتگو حذف کریں
+Excluir esta conversa?	یہ گفتگو حذف کریں؟
+Excluir pasta	فولڈر حذف کریں
+Execução contínua	مسلسل عمل درآمد
+Expirou (o agente foi encerrado antes da resposta)	میعاد ختم (جواب سے پہلے ایجنٹ رک گیا)
+Explique a estrutura deste projeto	اس پروجیکٹ کی ساخت واضح کریں
+Falha ao clonar: {0}	کلون ناکام: {0}
+Falha ao iniciar agente	ایجنٹ شروع نہیں ہو سکا
+Falha ao preparar o ambiente: {0}	ماحول تیار نہیں ہو سکا: {0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	OpenAI سے رابطے میں نیٹ ورک کی خرابی۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔
+Falha: {0}	ناکام: {0}
+Fechar	بند کریں
+Ferramentas de desenvolvimento	ڈیولپمنٹ ٹولز
+ID do modelo	ماڈل ID
+Idioma	زبان
+Idioma do sistema	سسٹم کی زبان
+Imagem	تصویر
+Iniciando…	شروع ہو رہا ہے…
+Instalado · falta entrar na sua conta	انسٹال شدہ · اپنے اکاؤنٹ میں لاگ ان باقی ہے
+Instalado · {0}	انسٹال شدہ · {0}
+Instalando…	انسٹال ہو رہا ہے…
+Instalar	انسٹال کریں
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	صرف وہی انسٹال کریں جو آپ کے پروجیکٹس استعمال کرتے ہیں۔ ایجنٹس {0} کمانڈ سے خود بھی انسٹال کر سکتے ہیں (مثلاً: {1})۔
+Interrompida	رکی ہوئی
+Leitura	پڑھنا
+Lista de conversas	گفتگوؤں کی فہرست
+Lista informada pelo próprio agente	ایجنٹ کی اپنی فراہم کردہ فہرست
+Login cancelado.	لاگ ان منسوخ ہو گیا۔
+Mais opções	مزید اختیارات
+Mantenha os agentes trabalhando	ایجنٹس کو کام کرتے رہنے دیں
+Manter o modelo atual	موجودہ ماڈل برقرار رکھیں
+Mensal	ماہانہ
+Modelo	ماڈل
+Modelo padrão	پہلے سے طے شدہ ماڈل
+Modelo padrão do agente	ایجنٹ کا پہلے سے طے شدہ ماڈل
+Modelo · {0}	ماڈل · {0}
+Modelo: {0}	ماڈل: {0}
+Mostrar detalhes técnicos	تکنیکی تفصیلات دکھائیں
+Mover conversa	گفتگو منتقل کریں
+Mover esta conversa para uma pasta ou retirar	اس گفتگو کو کسی فولڈر میں منتقل کریں یا نکالیں
+Mover, retirar ou criar pasta · também: segure e arraste	فولڈر میں منتقل کریں، نکالیں یا نیا بنائیں · یا: دبا کر رکھیں اور گھسیٹیں
+Muda agora, sem interromper	ابھی تبدیل ہوتا ہے، روکے بغیر
+Muda agora, sem interromper a tarefa	ابھی تبدیل ہوتا ہے، کام روکے بغیر
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	صرف فہرست میں نام تبدیل ہوتا ہے؛ عمل درآمد، سیاق اور سرگزشت جاری رہتے ہیں۔
+Muda só o rótulo; histórico e execução continuam.	صرف نام تبدیل ہوتا ہے؛ سرگزشت اور عمل درآمد جاری رہتے ہیں۔
+Muito alto	بہت زیادہ
+Máximo	زیادہ سے زیادہ
+Médio	درمیانی
+Mínimo	کم سے کم
+Na fila…	قطار میں…
+Nada encontrado	کچھ نہیں ملا
+Nada é perguntado — use em pastas que você confia	کچھ نہیں پوچھا جاتا — صرف قابلِ اعتماد فولڈرز میں استعمال کریں
+Negado	مسترد
+Negar	مسترد کریں
+Nenhum agente trabalhando agora	اس وقت کوئی ایجنٹ کام نہیں کر رہا
+Nenhum navegador encontrado	کوئی براؤزر نہیں ملا
+Nenhum provedor encontrado.	کوئی فراہم کنندہ نہیں ملا۔
+Nenhum seletor de arquivos disponível neste aparelho	اس ڈیوائس پر کوئی فائل منتخب کنندہ دستیاب نہیں
+Nenhuma	کوئی نہیں
+Nenhuma conversa corresponde à busca.	کوئی گفتگو تلاش سے مطابقت نہیں رکھتی۔
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	اس ڈیوائس پر (ColorOS/OxygenOS): ایپ کے بیٹری استعمال میں، پس منظر کی سرگرمی اور خودکار آغاز کی اجازت دیں۔
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	اس ڈیوائس پر (Huawei/Honor): ایپ لانچ میں {0} کو دستی طور پر منظم کریں اور پس منظر میں چلنے کی اجازت دیں۔
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	اس ڈیوائس پر (Samsung): ایپ کی بیٹری میں "غیر محدود" منتخب کریں اور {0} کو "سوئی ہوئی ایپس" سے ہٹا دیں۔
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	اس ڈیوائس پر (Xiaomi/HyperOS): ایپ کی معلومات میں "خودکار آغاز" فعال کریں اور بیٹری سیور میں "کوئی پابندی نہیں" منتخب کریں۔
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	اس ڈیوائس پر (vivo): بیٹری میں {0} کے لیے پس منظر میں زیادہ توانائی کے استعمال کی اجازت دیں۔
+Nome	نام
+Nome da conversa	گفتگو کا نام
+Nome da nova pasta	نئے فولڈر کا نام
+Nome da pasta	فولڈر کا نام
+Notificações	اطلاعات
+Nova	نیا
+Nova pasta	نیا فولڈر
+Nova pasta aqui	یہاں نیا فولڈر
+Nova pasta…	نیا فولڈر…
+Nova tarefa	نیا کام
+Novo arquivo	نئی فائل
+Não aparece mais na lista do agente · mantido até você trocar	اب ایجنٹ کی فہرست میں نہیں · آپ کے تبدیل کرنے تک برقرار
+Não foi possível concluir: {0}	مکمل نہیں ہو سکا: {0}
+Não foi possível consultar: {0}	معلوم نہیں ہو سکا: {0}
+Não foi possível entrar.	لاگ ان نہیں ہو سکا۔
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	{0} انسٹال نہیں ہو سکا۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	OpenCode کے فراہم کنندگان نہیں پڑھے جا سکے۔ کنکشن چیک کریں۔
+Níveis de esforço do modelo escolhido	منتخب ماڈل کی کوشش کی سطحیں
+O Android exige "Acesso a todos os arquivos"	Android کو "تمام فائلوں تک رسائی" درکار ہے
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	غیر انٹرایکٹو موڈ میں Codex منظوری نہیں مانگتا: یہ ہمیشہ منتخب فولڈر کے اندر ہی کام کرتا ہے۔
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	چلتے وقت Codex منظوری نہیں مانگتا: موڈ اگلے پیغام سے لاگو ہوتا ہے
+O KeepOnGo encontrou um erro	KeepOnGo کو ایک خرابی پیش آئی
+O agente está esperando você permitir ou negar uma ação	ایجنٹ انتظار کر رہا ہے کہ آپ کسی کارروائی کی اجازت دیں یا مسترد کریں
+O agente está trabalhando…	ایجنٹ کام کر رہا ہے…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	ایجنٹ روک دیا جائے گا اور دوبارہ شروع نہیں ہوگا۔ اس گفتگو کی سرگزشت ایپ سے حذف ہو جائے گی؛ پروجیکٹ کی فائلیں حذف نہیں ہوں گی۔
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	ایجنٹ روک دیا جائے گا اور دوبارہ شروع نہیں ہوگا۔ پروجیکٹ کی فائلیں حذف نہیں ہوں گی۔
+O esforço "{0}" deixaria de valer.	کوشش "{0}" اب لاگو نہیں رہے گی۔
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	اس گفتگو کی سرگزشت ایپ سے حذف ہو جائے گی؛ پروجیکٹ کی فائلیں حذف نہیں ہوں گی۔
+O nome muda só na lista do app.	نام صرف ایپ کی فہرست میں تبدیل ہوتا ہے۔
+O organizador de pastas de sessões é separado.	سیشن فولڈر منتظم الگ ہے۔
+O processo do app foi encerrado durante a execução.	عمل درآمد کے دوران ایپ کا پروسیس بند ہو گیا۔
+O que vamos construir?	ہم کیا بنائیں گے؟
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	یہ جواب پچھلے لاگ ان سے آیا ہے۔ "دوبارہ کوشش کریں" پر ٹیپ کریں اور صرف ابھی کھلا صفحہ استعمال کریں۔
+O valor exato aceito pelo agente.	ایجنٹ کی قبول کردہ درست قدر۔
+Ocultar detalhes técnicos	تکنیکی تفصیلات چھپائیں
+Ok	ٹھیک ہے
+Onde o agente vai trabalhar?	ایجنٹ کہاں کام کرے گا؟
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI، Copilot، Anthropic، API کلید…
+Organiza conversas dentro do app; não move arquivos do projeto.	ایپ کے اندر گفتگوئیں منظم کرتا ہے؛ پروجیکٹ کی فائلیں منتقل نہیں کرتا۔
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	ایجنٹس اسی زبان میں جواب دیتے ہیں جس میں آپ لکھتے ہیں؛ یہ اختیار صرف انٹرفیس تبدیل کرتا ہے۔
+Os agentes seguem com a tela bloqueada	اسکرین لاک ہونے پر بھی ایجنٹس کام جاری رکھتے ہیں
+Os arquivos do projeto ficam	پروجیکٹ کی فائلیں باقی رہتی ہیں
+Os arquivos do projeto não são apagados.	پروجیکٹ کی فائلیں حذف نہیں ہوں گی۔
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	تفصیلات {0} میں محفوظ کر دی گئیں۔ آپ کا ڈیٹا اور سیشنز محفوظ ہیں۔
+Outro identificador de modelo	دوسرا ماڈل شناخت کنندہ
+Outro identificador…	دوسرا شناخت کنندہ…
+Padrão do agente	ایجنٹ کا پہلے سے طے شدہ
+Padrão do modelo	ماڈل کا پہلے سے طے شدہ
+Padrão · {0}	پہلے سے طے شدہ · {0}
+Para as próximas mensagens	اگلے پیغامات کے لیے
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	ایپ سے باہر کے فولڈرز (مثلاً: Documents، Projects) میں ایجنٹس کے کام کرنے کے لیے Android کو "تمام فائلوں تک رسائی" کی اجازت درکار ہے۔ ایجنٹس صرف آپ کے منتخب کردہ فولڈر میں تبدیلی کرتے ہیں۔
+Parar	روکیں
+Parar tudo	سب روکیں
+Pasta	فولڈر
+Pasta "{0}" criada	فولڈر "{0}" بنایا گیا
+Pasta do projeto	پروجیکٹ فولڈر
+Pasta excluída · conversas preservadas	فولڈر حذف ہو گیا · گفتگوئیں محفوظ
+Pasta: {0}	فولڈر: {0}
+Pedidos de permissão	اجازت کی درخواستیں
+Pedidos, respostas e ações em Markdown	Markdown میں درخواستیں، جوابات اور کارروائیاں
+Pensando	سوچ رہا ہے
+Perguntar	پوچھیں
+Perguntar antes de agir	کارروائی سے پہلے پوچھیں
+Permissão ({0}): {1}	اجازت ({0}): {1}
+Permissão pedida · {0}	اجازت طلب کی گئی · {0}
+Permissões	اجازتیں
+Permissões desta conversa	اس گفتگو کی اجازتیں
+Permissões dos agentes	ایجنٹس کی اجازتیں
+Permissões para novas tarefas	نئے کاموں کی اجازتیں
+Permissões: {0}	اجازتیں: {0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	مسلسل عمل درآمد کی اجازت دیں تاکہ اسکرین لاک ہونے پر کام نہ رکیں۔
+Permitido	اجازت دی گئی
+Permitido nesta sessão	اس سیشن کے لیے اجازت دی گئی
+Permitir	اجازت دیں
+Persistente	مستقل
+Pesquisa web	ویب تلاش
+Plano	منصوبہ
+Preparando o ambiente	ماحول تیار ہو رہا ہے
+Preparando o ambiente…	ماحول تیار ہو رہا ہے…
+Preparando o login oficial…	سرکاری لاگ ان تیار ہو رہا ہے…
+Preparando {0}	{0} تیار ہو رہا ہے
+Preparando…	تیار ہو رہا ہے…
+Processo encerrado	پروسیس ختم
+Progresso, conclusões e retomadas	پیش رفت، تکمیل اور دوبارہ آغاز
+Projetos do app ou armazenamento interno	ایپ کے پروجیکٹس یا اندرونی اسٹوریج
+Projetos do {0}	{0} کے پروجیکٹس
+Pronto	تیار
+Próxima mensagem:	اگلا پیغام:
+Página web	ویب صفحہ
+Registro do ambiente	ماحول کا لاگ
+Registro técnico do ambiente	ماحول کا تکنیکی لاگ
+Removendo…	ہٹایا جا رہا ہے…
+Remover	ہٹائیں
+Remover "{0}" e usar o padrão	"{0}" ہٹائیں اور پہلے سے طے شدہ استعمال کریں
+Remover ajuste separado e usar o padrão	الگ ترتیب ہٹائیں اور پہلے سے طے شدہ استعمال کریں
+Remover {0}	{0} ہٹائیں
+Renomear	نام تبدیل کریں
+Renomear conversa	گفتگو کا نام تبدیل کریں
+Renomear pasta	فولڈر کا نام تبدیل کریں
+Responder ou pedir mais…	جواب دیں یا مزید کہیں…
+Resposta copiada	جواب کاپی ہو گیا
+Resposta inesperada do OpenCode Go	OpenCode Go سے غیر متوقع جواب
+Resultado	نتیجہ
+Retomada automaticamente após interrupção	رکاوٹ کے بعد خود بخود دوبارہ شروع ہوئی
+Retomar tarefas interrompidas	رکے ہوئے کام دوبارہ شروع کریں
+Sair da conta	لاگ آؤٹ کریں
+Sair de todos os provedores	تمام فراہم کنندگان سے لاگ آؤٹ کریں
+Salvando…	محفوظ ہو رہا ہے…
+Salvar	محفوظ کریں
+Saída bruta e erros do agente	ایجنٹ کا خام آؤٹ پٹ اور خرابیاں
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	اگر براؤزر "localhost تک رسائی نہیں ہو سکی" دکھائے تو ایڈریس بار سے پتہ کاپی کریں ({0} سے شروع ہوتا ہے) اور نیچے پیسٹ کریں۔
+Se o sistema encerrar um agente, ele continua sozinho	اگر سسٹم کسی ایجنٹ کو روک دے تو وہ خود کام جاری رکھتا ہے
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	اگر اسکرین لاک ہونے پر ایجنٹس رک جائیں تو ایپ کی ترتیبات کھولیں اور بیٹری کی پابندی کے بغیر پس منظر میں چلنے کی اجازت دیں۔ کچھ مینوفیکچررز کی اپنی بیٹری بچت کی خصوصیت ہوتی ہے، جس کے نام مختلف ہوتے ہیں۔
+Sem dados de cota disponíveis	کوٹا کا کوئی ڈیٹا دستیاب نہیں
+Sem pasta (lista principal)	کوئی فولڈر نہیں (مرکزی فہرست)
+Sem raciocínio	بغیر استدلال
+Semanal	ہفتہ وار
+Sempre	ہمیشہ
+Será exibida após executar uma tarefa	کوئی کام چلانے کے بعد دکھایا جائے گا
+Sessão retomada automaticamente	سیشن خود بخود دوبارہ شروع ہوا
+Sobre	تعارف
+Sua assinatura Claude Pro ou Max	آپ کی Claude Pro یا Max سبسکرپشن
+Sua conta ChatGPT Plus, Pro ou Team	آپ کا ChatGPT Plus، Pro یا Team اکاؤنٹ
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	آپ کا Google اکاؤنٹ (Google AI Pro، Ultra یا مفت)
+Subagente	ذیلی ایجنٹ
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	صرف اس صورت میں جب آپ اپنے اکاؤنٹ سے لاگ ان نہ کرنا چاہیں۔ انہیں لاگ ان پر ترجیح حاصل ہے۔
+Tarefas	کام
+Tentar de novo	دوبارہ کوشش کریں
+Tente novamente.	براہ کرم دوبارہ کوشش کریں۔
+Texto	متن
+Tipo de conta do GitHub	GitHub اکاؤنٹ کی قسم
+Toque para ver os resultados	نتائج دیکھنے کے لیے ٹیپ کریں
+Troca para a próxima mensagem; histórico e contexto continuam	اگلے پیغام کے لیے تبدیل ہوتا ہے؛ سرگزشت اور سیاق جاری رہتے ہیں
+Trocar e usar o modelo como está	تبدیل کریں اور ماڈل کو جوں کا توں استعمال کریں
+Trocar e usar o padrão do modelo	تبدیل کریں اور ماڈل کا پہلے سے طے شدہ استعمال کریں
+URL do repositório	ریپوزٹری URL
+Ultra	الٹرا
+Usar	استعمال کریں
+Usar código	کوڈ استعمال کریں
+Usar esta pasta	یہ فولڈر استعمال کریں
+Use ChatGPT, Copilot, Claude e outros provedores	ChatGPT، Copilot، Claude اور دیگر فراہم کنندگان استعمال کریں
+Vale para as próximas mensagens	اگلے پیغامات پر لاگو ہوتا ہے
+Vazio	خالی
+Ver as conversas guardadas aqui	یہاں محفوظ گفتگوئیں دیکھیں
+Verificando…	تصدیق ہو رہی ہے…
+Versão {0}	ورژن {0}
+Versões anteriores	پچھلے ورژن
+Você	آپ
+Você aprova comandos e edições (também pela notificação)	کمانڈز اور ترامیم آپ منظور کرتے ہیں (اطلاع سے بھی)
+Volta para a lista principal	مرکزی فہرست میں واپس جاتا ہے
+Voltar	واپس
+Vídeo	ویڈیو
+agora	ابھی
+aguardando você	آپ کا انتظار
+arquivo indisponível ou removido	فائل دستیاب نہیں یا ہٹا دی گئی
+atualizado {0}	{0} اپ ڈیٹ ہوا
+atualizando…	اپ ڈیٹ ہو رہا ہے…
+concluída	مکمل
+conectado	منسلک
+configurar	سیٹ اپ کریں
+confirmado pelo agente	ایجنٹ نے تصدیق کی
+desatualizado · {0}	پرانا · {0}
+erro de leitura	پڑھنے میں خرابی
+esforço gerenciado pelo {0}	کوشش {0} کے زیرِ انتظام
+esforço no modelo	ماڈل میں کوشش
+esforço padrão do modelo	ماڈل کی پہلے سے طے شدہ کوشش
+esforço {0} (definido pelo modelo)	کوشش {0} (ماڈل کی طے کردہ)
+esforço {0} ({1})	کوشش {0} ({1})
+falhou	ناکام
+falhou (código {0})	ناکام (کوڈ {0})
+há {0} d	{0} دن پہلے
+há {0} h	{0} گھنٹے پہلے
+há {0} min	{0} منٹ پہلے
+indisponível	دستیاب نہیں
+interrompida	رکی ہوئی
+maior que {0}	{0} سے بڑی
+modelo confirmado	ماڈل کی تصدیق ہو گئی
+modelo confirmado; esforço solicitado	ماڈل کی تصدیق ہو گئی؛ کوشش کی درخواست کی گئی
+não foi possível criar a pasta de anexos	منسلکات کا فولڈر نہیں بن سکا
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	Codex اب انتظار نہیں کر رہا ({0})۔ دوبارہ کوشش کریں پر ٹیپ کریں۔
+o Codex respondeu {0}: {1}	Codex نے جواب دیا {0}: {1}
+pendente	زیرِ التوا
+renova agora	ابھی تجدید ہوگی
+renova em {0} d {1} h	{0} دن {1} گھنٹے میں تجدید ہوگی
+renova em {0} h {1} min	{0} گھنٹے {1} منٹ میں تجدید ہوگی
+renova em {0} min	{0} منٹ میں تجدید ہوگی
+retomando	دوبارہ شروع ہو رہی ہے
+selecionado	منتخب
+sem ajuste de esforço	کوشش کی کوئی ترتیب نہیں
+sem leitura	ابھی پڑھا نہیں گیا
+sem permissão de leitura (escolha de novo)	پڑھنے کی اجازت نہیں (دوبارہ منتخب کریں)
+solicitado	درخواست کی گئی
+tamanho desconhecido	سائز نامعلوم
+trabalhando	کام کر رہا ہے
+{0} aguardando você	{0} آپ کے منتظر
+{0} começou a trabalhar	{0} نے کام شروع کر دیا
+{0} já pode trabalhar com a sua conta.	{0} اب آپ کے اکاؤنٹ سے کام کر سکتا ہے۔
+{0} não oferece ajuste de esforço	{0} کوشش کی ترتیب فراہم نہیں کرتا
+{0} níveis	{0} سطحیں
+{0} pede permissão: {1}	{0} اجازت مانگ رہا ہے: {1}
+{0} pronto	{0} تیار
+{0} tokens	{0} ٹوکنز
+{0} trabalhando	{0} کام کر رہے ہیں
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	{0} اپنے شناخت کنندہ میں {1} استعمال کرتا ہے؛ بھیجنے کے لیے کوئی الگ سطح نہیں۔
+{0} · Cota	{0} · کوٹا
+{0} · alterar modo	{0} · موڈ تبدیل کریں
+{0} · aplicado agora	{0} · ابھی لاگو
+{0} · vale a partir da próxima mensagem	{0} · اگلے پیغام سے لاگو
+{0}%	{0}%
+{0}% usado	{0}% استعمال شدہ
+Áudio	آڈیو
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#one	گفتگو مرکزی فہرست میں واپس چلی جائے گی۔ کوئی سیشن، سرگزشت یا پروجیکٹ فائل حذف نہیں ہوگی۔
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	{0} گفتگوئیں مرکزی فہرست میں واپس چلی جائیں گی۔ کوئی سیشن، سرگزشت یا پروجیکٹ فائل حذف نہیں ہوگی۔
+Preparando {0} anexos…#one	{0} منسلکہ تیار ہو رہا ہے…
+Preparando {0} anexos…#other	{0} منسلکات تیار ہو رہے ہیں…
+{0} agentes trabalhando#one	{0} ایجنٹ کام کر رہا ہے
+{0} agentes trabalhando#other	{0} ایجنٹس کام کر رہے ہیں
+{0} agentes trabalhando · continuam com a tela bloqueada#one	{0} ایجنٹ کام کر رہا ہے · اسکرین لاک ہونے پر بھی جاری
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0} ایجنٹس کام کر رہے ہیں · اسکرین لاک ہونے پر بھی جاری
+{0} arquivos#one	{0} فائل
+{0} arquivos#other	{0} فائلیں
+{0} ações#one	{0} کارروائی
+{0} ações#other	{0} کارروائیاں
+{0} conversas#one	{0} گفتگو
+{0} conversas#other	{0} گفتگوئیں

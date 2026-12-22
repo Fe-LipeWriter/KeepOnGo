@@ -18,17 +18,19 @@ import java.io.File
 
 /** Estado legível de uma conversa (pela sessão mais recente). */
 fun statusOf(s: Session): Pair<String, Int> = when (s.status) {
-    Status.RUNNING -> "trabalhando" to Ui.p.accent
-    Status.WAITING_YOU -> "aguardando você" to Ui.p.warn
-    Status.DONE -> "concluída" to Ui.p.success
-    Status.FAILED -> "falhou" to Ui.p.danger
-    Status.KILLED -> (if (SessionStore.wasResumed(s)) "retomando" else "interrompida") to Ui.p.warn
+    Status.RUNNING -> tr("trabalhando") to Ui.p.accent
+    Status.WAITING_YOU -> tr("aguardando você") to Ui.p.warn
+    Status.DONE -> tr("concluída") to Ui.p.success
+    Status.FAILED -> tr("falhou") to Ui.p.danger
+    Status.KILLED -> (if (SessionStore.wasResumed(s)) tr("retomando") else tr("interrompida")) to Ui.p.warn
 }
 
-fun ago(ms: Long): String {
-    val d = (System.currentTimeMillis() - ms) / 1000
-    return when { d < 45 -> "agora"; d < 3600 -> "há ${d / 60} min"; d < 86400 -> "há ${d / 3600} h"; else -> "há ${d / 86400} d" }
-}
+/** Tempo relativo no idioma da interface (mesmas regras do painel de cotas). */
+fun ago(ms: Long): String = QuotaLogic.formatAge(ms, System.currentTimeMillis())
+
+/** Medidas padronizadas dos chips do compositor (dp). */
+const val CHIP_H = 34
+const val CHIP_GAP = 6
 
 class TasksScreen(private val a: MainActivity) : Screen {
     private val prefs = a.getSharedPreferences("prefs", Context.MODE_PRIVATE)
@@ -87,8 +89,12 @@ class TasksScreen(private val a: MainActivity) : Screen {
     val composerBox: View = composer()
     private val header = a.vbox(20, 0).apply {
         setPadding(a.dp(20), a.dp(18), a.dp(20), a.dp(6))
-        addView(a.text("KeepOnGo", T.Display))
-        addView(subtitle, lp().margins(t = a.dp(4)))
+        // Título com a engrenagem das configurações à direita, alinhada a ele
+        addView(a.hbox().apply {
+            addView(a.text("KeepOnGo", T.Display, lines = 1), lp(0, WRAP, 1f))
+            addView(a.gearButton(), LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
+        })
+        addView(subtitle, lp().margins(t = a.dp(2)))
     }
     private var wide = false
 
@@ -96,7 +102,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
         searchRow = a.hbox().apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(search.apply {
-                hint = "Buscar sessões"; setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text); textSize = 14f; typeface = Ui.regular
+                hint = tr("Buscar sessões"); setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text); textSize = 14f; typeface = Ui.regular
                 maxLines = 1; inputType = InputType.TYPE_CLASS_TEXT; imeOptions = EditorInfo.IME_ACTION_SEARCH or EditorInfo.IME_FLAG_NO_EXTRACT_UI
                 setPadding(a.dp(14), a.dp(9), a.dp(14), a.dp(9))
                 background = a.shape(Ui.p.surface, 999f, Ui.p.outline)
@@ -106,11 +112,11 @@ class TasksScreen(private val a: MainActivity) : Screen {
                     override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
                 })
             }, lp(0, WRAP, 1f))
-            addView(a.text("Pasta", T.Label, Ui.p.accent).apply {
+            addView(a.text(tr("Pasta"), T.Label, Ui.p.accent, lines = 1).apply {
                 leadingIcon(Icon.PLUS, Ui.p.accent, 14, 4)
                 gravity = Gravity.CENTER; setPadding(a.dp(12), a.dp(9), a.dp(12), a.dp(9))
                 background = a.touchable(a.shape(Ui.p.tint(Ui.p.accent, 0x16), 999f, Ui.p.tint(Ui.p.accent, 0x44)), 999f)
-                contentDescription = "Nova pasta"
+                contentDescription = tr("Nova pasta")
                 onTap(haptic = true) { FoldersUI.create(a) { org.update() } }
             }, lp(WRAP).margins(l = a.dp(8)))
         }
@@ -174,9 +180,8 @@ class TasksScreen(private val a: MainActivity) : Screen {
         val running = SessionStore.sessions.values.count { it.status == Status.RUNNING }
         val all = SessionStore.conversations()
         subtitle.text = when {
-            running == 0 -> if (all.isEmpty()) "Delegue uma tarefa e acompanhe daqui" else "Nenhum agente trabalhando agora"
-            running == 1 -> "1 agente trabalhando · continua com a tela bloqueada"
-            else -> "$running agentes trabalhando · continuam com a tela bloqueada"
+            running == 0 -> if (all.isEmpty()) tr("Delegue uma tarefa e acompanhe daqui") else tr("Nenhum agente trabalhando agora")
+            else -> trn(running, "{0} agente trabalhando · continua com a tela bloqueada", "{0} agentes trabalhando · continuam com a tela bloqueada")
         }
         updateEmptyState()
         updateBanners()
@@ -190,10 +195,10 @@ class TasksScreen(private val a: MainActivity) : Screen {
         if (show && empty.parent == null) emptyHost.addView(empty)
         else if (!show && empty.parent != null) emptyHost.removeView(empty)
         when {
-            search.text.isNotBlank() -> { emptyTitle.text = "Nada encontrado"; emptyBody.text = "Nenhuma conversa corresponde à busca."; emptySuggestions.visibility = View.GONE }
+            search.text.isNotBlank() -> { emptyTitle.text = tr("Nada encontrado"); emptyBody.text = tr("Nenhuma conversa corresponde à busca."); emptySuggestions.visibility = View.GONE }
             else -> {
-                emptyTitle.text = "O que vamos construir?"
-                emptyBody.text = "Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar."
+                emptyTitle.text = tr("O que vamos construir?")
+                emptyBody.text = tr("Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.")
                 emptySuggestions.visibility = View.VISIBLE
             }
         }
@@ -211,9 +216,9 @@ class TasksScreen(private val a: MainActivity) : Screen {
                 isVerticalScrollBarEnabled = false
                 addView(a.vbox(side, if (low) 12 else 24).apply {
                     addView(banners)
-                    addView(a.text("Nova tarefa", if (low) T.Title else T.Display))
+                    addView(a.text(tr("Nova tarefa"), if (low) T.Title else T.Display))
                     addView(a.text(subtitle.text, T.Caption, Ui.p.muted), lp().margins(t = a.dp(4), b = a.dp(if (low) 8 else 18)))
-                    addView(a.text("Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.", T.Body, Ui.p.muted))
+                    addView(a.text(tr("Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar."), T.Body, Ui.p.muted))
                     for (s in suggestions) addView(a.text(s, T.Body).apply {
                         setPadding(a.dp(14), a.dp(12), a.dp(14), a.dp(12))
                         background = a.touchable(a.shape(Ui.p.surface, 16f, if (Ui.p.dark) null else Ui.p.outline), 16f)
@@ -230,11 +235,11 @@ class TasksScreen(private val a: MainActivity) : Screen {
     private fun updateBanners() {
         banners.removeAllViews()
         val readyAny = Agents.ALL.any { Agents.ready(a, it.id) }
-        if (!readyAny) banners.addView(banner("Conecte um agente para começar",
-            "Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.", "Configurar", Ui.p.accent) { a.goToAgents() })
+        if (!readyAny) banners.addView(banner(tr("Conecte um agente para começar"),
+            tr("Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto."), tr("Configurar"), Ui.p.accent) { a.goToAgents() })
         val pm = a.getSystemService(PowerManager::class.java)
-        if (!pm.isIgnoringBatteryOptimizations(a.packageName)) banners.addView(banner("Mantenha os agentes trabalhando",
-            "Permita a execução contínua para que as tarefas não parem com a tela bloqueada.", "Permitir", Ui.p.warn) {
+        if (!pm.isIgnoringBatteryOptimizations(a.packageName)) banners.addView(banner(tr("Mantenha os agentes trabalhando"),
+            tr("Permita a execução contínua para que as tarefas não parem com a tela bloqueada."), tr("Permitir"), Ui.p.warn) {
             a.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${a.packageName}")))
         })
     }
@@ -246,15 +251,14 @@ class TasksScreen(private val a: MainActivity) : Screen {
         addView(a.button(action, Btn.Primary, f), lp(WRAP))
     }.let { b -> FrameLayout(a).apply { setPadding(0, 0, 0, a.dp(10)); addView(b) } }
 
-    private val suggestions = listOf("Explique a estrutura deste projeto", "Escreva testes para as funções principais",
-        "Encontre e corrija bugs óbvios", "Crie um README claro")
+    private val suggestions get() = listOf(tr("Explique a estrutura deste projeto"), tr("Escreva testes para as funções principais"),
+        tr("Encontre e corrija bugs óbvios"), tr("Crie um README claro"))
 
     private fun buildEmpty() = a.vbox(6, 20).apply {
         addView(emptyTitle)
         addView(emptyBody, lp().margins(t = a.dp(6)))
         addView(emptySuggestions, lp().margins(t = a.dp(14)))
-        for (s in listOf("Explique a estrutura deste projeto", "Escreva testes para as funções principais",
-                "Encontre e corrija bugs óbvios", "Crie um README claro")) {
+        for (s in suggestions) {
             emptySuggestions.addView(a.text(s, T.Body).apply {
                 setPadding(a.dp(14), a.dp(12), a.dp(14), a.dp(12))
                 background = a.touchable(a.shape(Ui.p.surface, 16f, if (Ui.p.dark) null else Ui.p.outline), 16f)
@@ -270,23 +274,24 @@ class TasksScreen(private val a: MainActivity) : Screen {
         val live = chain.any { it.status == Status.RUNNING || it.status == Status.WAITING_YOU }
         val folderName = FoldersUI.name(SessionStore.folderOf(key))
         a.menu(anchor, SessionStore.title(key) ?: last.prompt.take(48), listOf(
-            MenuItem("Abrir") { a.openConversation(key) },
-            MenuItem("Pasta: ${folderName ?: "Nenhuma"}", "Mover, retirar ou criar pasta · também: segure e arraste") {
+            MenuItem(tr("Abrir")) { a.openConversation(key) },
+            MenuItem(tr("Pasta: {0}", folderName ?: tr("Nenhuma")), tr("Mover, retirar ou criar pasta · também: segure e arraste")) {
                 FoldersUI.pick(a, anchor, key) { org.update() }
             },
-            MenuItem("Renomear") {
-                Modal.input(a, "Renomear conversa", "Muda só o rótulo; histórico e execução continuam.",
-                    initial = SessionStore.title(key) ?: chain.first().prompt.take(60), hint = "Nome da conversa", confirmLabel = "Salvar") {
+            MenuItem(tr("Renomear")) {
+                Modal.input(a, tr("Renomear conversa"), tr("Muda só o rótulo; histórico e execução continuam."),
+                    initial = SessionStore.title(key) ?: chain.first().prompt.take(60), hint = tr("Nome da conversa"), confirmLabel = tr("Salvar")) {
                     SessionStore.rename(key, it); update()
                 }
             },
-            MenuItem("Permissões: ${Pickers.modeLabel(Pickers.convMode(a, key, last))}", if (live) "Muda agora, sem interromper" else "Para as próximas mensagens") {
-                Pickers.pickMode(a, anchor, Pickers.convMode(a, key, last), "Permissões desta conversa", null) { m -> Pickers.setConvMode(a, key, last, m) }
+            MenuItem(tr("Permissões: {0}", Pickers.modeLabel(Pickers.convMode(a, key, last))), if (live) tr("Muda agora, sem interromper") else tr("Para as próximas mensagens")) {
+                Pickers.pickMode(a, anchor, Pickers.convMode(a, key, last), tr("Permissões desta conversa"), null) { m -> Pickers.setConvMode(a, key, last, m) }
             },
-            MenuItem("Excluir", (if (live) "Encerra o agente, sem retomada. " else "") + "Os arquivos do projeto ficam", danger = true) {
-                Modal.confirm(a, "Excluir esta conversa?",
-                    (if (live) "O agente será encerrado e não será retomado. " else "") + "O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.",
-                    confirmLabel = "Excluir", danger = true) {
+            MenuItem(tr("Excluir"), if (live) tr("Encerra o agente, sem retomada. Os arquivos do projeto ficam") else tr("Os arquivos do projeto ficam"), danger = true) {
+                Modal.confirm(a, tr("Excluir esta conversa?"),
+                    if (live) tr("O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.")
+                    else tr("O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados."),
+                    confirmLabel = tr("Excluir"), danger = true) {
                     AgentService.deleteConversation(a, key); a.onConversationDeleted(key); update()
                 }
             }))
@@ -304,26 +309,31 @@ class TasksScreen(private val a: MainActivity) : Screen {
         addView(agentsHolder, lp())
         addView(attach.view, lp().margins(t = a.dp(6)))
         input = EditText(a).apply {
-            hint = "Descreva a tarefa…"; setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text)
+            hint = tr("Descreva a tarefa…"); setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text)
             textSize = 16f; typeface = Ui.regular; background = null
             setPadding(a.dp(4), a.dp(8), a.dp(4), a.dp(8)); maxLines = 6; minLines = 1
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
         }
         sendBtn = a.sendButton { send() }
         addView(ComposerRow(a, attach.button(44), input, sendBtn, 44, 6), lp().margins(t = a.dp(4)))
+        // Chips de configuração (0.7.6): mesma altura (34 dp), espaçamento simétrico e conjunto CENTRALIZADO
+        // quando cabe; se excede a largura, a faixa rola na horizontal (fillViewport + gravity CENTER).
         addView(HorizontalScrollView(a).apply {
-            isHorizontalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false; isFillViewport = true
             addView(a.hbox().apply {
+                gravity = Gravity.CENTER
                 for ((chip, act) in listOf<Pair<TextView, () -> Unit>>(agentChip to { pickAgent() }, folder to { pickFolder() },
                         modelChip to { selectedAgent()?.let { ag -> Pickers.pickModel(a, modelChip, Pickers.Defaults(ag)) { updateComposer() } } },
                         effortChip to { selectedAgent()?.let { ag -> Pickers.pickEffort(a, effortChip, Pickers.Defaults(ag), done = { updateComposer() }) } },
                         modeChip to { Pickers.pickMode(a, modeChip) { updateComposer() } })) {
                     addView(chip.apply {
-                        setPadding(a.dp(10), a.dp(7), a.dp(10), a.dp(7)); maxLines = 1; minHeight = a.dp(34)
+                        setPaddingRelative(a.dp(10), 0, a.dp(12), 0); maxLines = 1
+                        gravity = Gravity.CENTER_VERTICAL
                         background = a.touchable(a.shape(Ui.p.surface2, 999f), 999f)
                         onTap { act() }
-                    }, lp(WRAP).margins(r = a.dp(6)))
+                    }, LinearLayout.LayoutParams(WRAP, a.dp(CHIP_H)).margins(l = a.dp(CHIP_GAP / 2), r = a.dp(CHIP_GAP / 2)))
                 }
             })
         }, lp().margins(t = a.dp(4)))
@@ -332,11 +342,11 @@ class TasksScreen(private val a: MainActivity) : Screen {
     /** Seletor condensado: todos os agentes num popover (acesso garantido mesmo com pouca altura). */
     private fun pickAgent() {
         val pop = Popover(a, agentChip)
-        pop.header("Agente")
+        pop.header(tr("Agente"))
         val sel = selectedAgent()
         for (spec in Agents.ALL) {
             val ready = Agents.ready(a, spec.id)
-            pop.item(spec.name, if (ready) null else "configurar", selected = spec.id == sel) {
+            pop.item(spec.name, if (ready) null else tr("configurar"), selected = spec.id == sel) {
                 if (ready) { prefs.edit().putString("agent", spec.id).apply(); updateComposer() } else a.goToAgents()
             }
         }
@@ -353,7 +363,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
         val chips: ViewGroup = if (wide) chipsFlow else chipsLine
         chipsLine.removeAllViews(); chipsFlow.removeAllViews()
         val sel = selectedAgent()
-        agentChip.text = sel?.let { Agents.name(it) } ?: "Agente"; agentChip.leadingIcon(Icon.AGENT, Ui.p.accent, 14, 5)
+        agentChip.text = sel?.let { Agents.name(it) } ?: tr("Agente"); agentChip.leadingIcon(Icon.AGENT, Ui.p.accent, 14, 5)
         sel?.let { Agents.get(it) }?.let { agentChip.setTextColor(it.color) }
         for (spec in Agents.ALL) {
             val ready = Agents.ready(a, spec.id)
@@ -363,13 +373,13 @@ class TasksScreen(private val a: MainActivity) : Screen {
                     if (on) spec.color else null), 999f)
                 addView(Avatar(a, spec.color, spec.glyph, 20))
                 addView(a.text(spec.name, T.Label, if (ready) Ui.p.text else Ui.p.muted), lp(WRAP).margins(l = a.dp(6)))
-                if (!ready) addView(a.text("  configurar", T.Caption, Ui.p.accent))
+                if (!ready) addView(a.text(tr("configurar"), T.Caption, Ui.p.accent), lp(WRAP).margins(l = a.dp(6)))
                 onTap { if (ready) { prefs.edit().putString("agent", spec.id).apply(); updateComposer() } else a.goToAgents() }
             }, if (wide) ViewGroup.MarginLayoutParams(WRAP, WRAP) else lp(WRAP).margins(r = a.dp(6)))
         }
         val repo = prefs.getString("cwd", Runtime.projectsDir().path)!!
         folder.leadingIcon(Icon.FOLDER, Ui.p.muted, 14, 5); folder.text = (if (repo == Runtime.projectsDir().path) "projects" else File(repo).name)
-        modelChip.leadingIcon(Icon.MODEL, Ui.p.muted, 14, 5); modelChip.text = (sel?.let { Pickers.modelLabel(a, it) } ?: "Modelo")
+        modelChip.leadingIcon(Icon.MODEL, Ui.p.muted, 14, 5); modelChip.text = (sel?.let { Pickers.modelLabel(a, it) } ?: tr("Modelo"))
         // Esforço só aparece se o modelo escolhido declara níveis ou tem esforço no id
         val ec = sel?.let { Pickers.effortChip(a, it) }
         effortChip.visibility = if (ec == null) View.GONE else View.VISIBLE
@@ -380,7 +390,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
             a.runOnUiThread { refreshing.remove(sel); updateComposer() }
         }.start()
         val m = Pickers.mode(a)
-        modeChip.text = when (m) { "ask" -> "Perguntar"; "edits" -> "Edições livres"; else -> "Autonomia" }
+        modeChip.text = when (m) { "ask" -> tr("Perguntar"); "edits" -> tr("Edições livres"); else -> tr("Autonomia") }
         val mc = if (m == "auto") Ui.p.warn else Ui.p.muted
         modeChip.setTextColor(mc); modeChip.leadingIcon(Icon.SHIELD, mc, 14, 5)
     }
@@ -391,24 +401,24 @@ class TasksScreen(private val a: MainActivity) : Screen {
         val agent = selectedAgent() ?: run { a.goToAgents(); return }
         val repo = prefs.getString("cwd", Runtime.projectsDir().path)!!
         File(repo).mkdirs()
-        val p = typed.ifEmpty { "Analise os arquivos anexados." }
+        val p = typed.ifEmpty { tr("Analise os arquivos anexados.") }
         sendBtn.isEnabled = false
         // Os arquivos só são lidos/copiados agora, no envio efetivo; se algum falhar, nada é enviado
         FileStage.sendWith(a, attach) { lines ->
             AgentService.start(a, agent, p, repo, attachments = lines.ifEmpty { null })
             input.setText("")
-            Toast.makeText(a, "${Agents.name(agent)} começou a trabalhar", Toast.LENGTH_SHORT).show()
+            Toast.makeText(a, tr("{0} começou a trabalhar", Agents.name(agent)), Toast.LENGTH_SHORT).show()
         }
         sendBtn.isEnabled = true
     }
 
     /** Pasta de trabalho: projetos do app, armazenamento interno (com permissão) ou clonar um repositório. */
     private fun pickFolder() {
-        a.menu(folder, "Pasta do projeto", listOf(
-            MenuItem("Escolher pasta…", "Projetos do app ou armazenamento interno") { Pickers.pickFolder(a) { setCwd(it) } },
-            MenuItem("Clonar repositório Git", "Baixa para ~/projects") {
-                Modal.input(a, "Clonar repositório Git", "Baixa para ~/projects", initial = "https://github.com/",
-                    hint = "URL do repositório", confirmLabel = "Clonar") { url -> clone(url) }
+        a.menu(folder, tr("Pasta do projeto"), listOf(
+            MenuItem(tr("Escolher pasta…"), tr("Projetos do app ou armazenamento interno")) { Pickers.pickFolder(a) { setCwd(it) } },
+            MenuItem(tr("Clonar repositório Git"), tr("Baixa para {0}", "~/projects")) {
+                Modal.input(a, tr("Clonar repositório Git"), tr("Baixa para {0}", "~/projects"), initial = "https://github.com/",
+                    hint = tr("URL do repositório"), confirmLabel = tr("Clonar")) { url -> clone(url) }
             }))
     }
 
@@ -417,13 +427,13 @@ class TasksScreen(private val a: MainActivity) : Screen {
     private fun clone(url: String) {
         val name = url.trimEnd('/').substringAfterLast('/').removeSuffix(".git").ifEmpty { "repo" }
         val dest = File(Runtime.projectsDir(), name)
-        Toast.makeText(a, "Clonando $name…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(a, tr("Clonando {0}…", name), Toast.LENGTH_SHORT).show()
         Thread {
             val out = StringBuilder()
             val code = runCatching { Runtime.shell(a, "git clone --depth 50 '${url.replace("'", "")}' '${dest.path}' 2>&1") { out.appendLine(it) } }.getOrDefault(-1)
             a.runOnUiThread {
-                if (code == 0) { setCwd(dest); Toast.makeText(a, "$name pronto", Toast.LENGTH_SHORT).show() }
-                else Toast.makeText(a, "Falha ao clonar: ${out.lines().lastOrNull { it.isNotBlank() } ?: code}", Toast.LENGTH_LONG).show()
+                if (code == 0) { setCwd(dest); Toast.makeText(a, tr("{0} pronto", name), Toast.LENGTH_SHORT).show() }
+                else Toast.makeText(a, tr("Falha ao clonar: {0}", out.lines().lastOrNull { it.isNotBlank() } ?: code), Toast.LENGTH_LONG).show()
             }
         }.start()
     }

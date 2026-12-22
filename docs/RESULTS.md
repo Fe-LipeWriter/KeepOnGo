@@ -617,3 +617,21 @@ Reprovada na homologação visual da 0.7.4r; revisão corretiva, sem novas funç
 - Instalação por cima da 0.7.4r.
 
 Nada foi publicado; `_dev` não foi integrada a `master`.
+
+# Fase 13 — internacionalização e configurações (v0.7.6, KOG-013)
+
+## Implementado
+- Compositor: campo centralizado verticalmente com os botões em linha única (`RowGeometry.vertical`), ancorado embaixo quando cresce; chips com altura (34 dp) e espaçamento (6 dp) padronizados, grupo centralizado quando cabe e rolagem horizontal quando transborda.
+- 10 idiomas: detecção do sistema, fallback inglês, escolha manual persistida, aplicação imediata sem reinstalar. 432 strings + 7 plurais × 9 catálogos (pt-BR é a fonte). Marcas, modelos, comandos, caminhos e conteúdo de usuário/agente não são traduzidos; agentes não são forçados ao idioma da interface.
+- RTL (ar, ur): `supportsRtl`, margens start/end, `FlowRow`/`ComposerRow` espelhados, ícones direcionais espelhados, código sempre LTR; scripts altos com `includeFontPadding`.
+- Configurações (ícone GEAR vetorial): Idioma, Execução contínua (bateria, notificações, retomada, dicas do fabricante — movidos da aba Agentes, mesmas preferências), Sobre com versão do pacote.
+
+## Testes
+I18nTest (90 verificações: detecção, fallback, persistência, migração, completude, placeholders, plurais, formatação, RTL, geometria, chips, preservação de estado) + Folders, Adaptive, Attachments, ModelSelection, Replies, Quotas, Layout e cargo — todos passando.
+
+## Entrega
+APK 7.586.676 bytes, versionCode 179794375, SHA-256 `38ffb1c26f9b6bd8f04e46b10e48a09c00aa43179a31d9e22c5dd6ff43b960c5`, assinado com a chave original (`b65f4252…`).
+
+## Aguardando homologação manual
+- Revisão das traduções por falantes nativos (geradas por IA).
+- Visual de RTL, textos longos (hi, bn), chips e compositor em retrato, paisagem, tablet e multijanela; troca de idioma com agente em execução.

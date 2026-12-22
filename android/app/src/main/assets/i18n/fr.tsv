@@ -1,0 +1,454 @@
+# KeepOnGo · catálogo fr · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	« {0} » n'existe pas pour ce modèle. Choisissez un niveau :
+5 horas	5 heures
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	OpenAI a refusé le code (expiré ou déjà utilisé). Réessayez.
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	La clé est enregistrée uniquement sur cet appareil, dans le fichier d'identifiants d'OpenCode.
+A conversa será movida para a nova pasta.	La conversation sera déplacée dans le nouveau dossier.
+A cota do Claude atualiza automaticamente durante as tarefas	Le quota de Claude se met à jour automatiquement pendant les tâches
+A execução, o contexto e o histórico não mudam	L'exécution, le contexte et l'historique ne changent pas
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	Le dossier est vide et sera supprimé. Aucune conversation ne sera supprimée.
+A tarefa falhou.	La tâche a échoué.
+Abrir	Ouvrir
+Abrir ajuste	Ouvrir le réglage
+Abrir ajustes do app	Ouvrir les réglages de l'app
+Abrir o assistente do OpenCode	Ouvrir l'assistant OpenCode
+Abrir pasta	Ouvrir le dossier
+Abrir página de login	Ouvrir la page de connexion
+Abrir página de novo	Rouvrir la page
+Acesso às suas pastas	Accès à vos dossiers
+Adicionar provedor	Ajouter un fournisseur
+Agente	Agent
+Agentes	Agents
+Agentes concluíram	Les agents ont terminé
+Agentes em execução	Agents en cours d'exécution
+Aguardando seu login	En attente de votre connexion
+Aguarde a instalação atual	Attendez la fin de l'installation en cours
+Ajustes:	Réglages :
+Alterar	Modifier
+Alto	Élevé
+Ambiente: {0}	Environnement : {0}
+Analise os arquivos anexados.	Analyse les fichiers joints.
+Anexar arquivos	Joindre des fichiers
+Anexo não enviado: {0}. A mensagem não foi enviada.	Pièce jointe non envoyée : {0}. Le message n'a pas été envoyé.
+Anexos: {0}	Pièces jointes : {0}
+Aplica na hora, inclusive a pedidos pendentes	S'applique immédiatement, y compris aux demandes en attente
+Aprovado pelo modo de permissões	Approuvé par le mode d'autorisations
+Armazenamento	Stockage
+Armazenamento interno	Stockage interne
+Armazenamento interno (permitir acesso)	Stockage interne (autoriser l'accès)
+Arquivo	Fichier
+Arquivo criado	Fichier créé
+Arquivo editado	Fichier modifié
+Arquivo removido	Fichier supprimé
+Arquivos	Fichiers
+As conversas voltam para a lista principal	Les conversations reviennent dans la liste principale
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	Les abonnements (ChatGPT, Copilot) se connectent via le navigateur ; les autres demandent une clé d'API.
+Ativar	Activer
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	Activez la connexion par code d'appareil dans les paramètres de sécurité de ChatGPT, ou utilisez la connexion via le navigateur.
+Atualizar agente	Mettre à jour l'agent
+Atualizar cota	Actualiser le quota
+Atualizar lista	Actualiser la liste
+Atualizar níveis de esforço	Actualiser les niveaux d'effort
+Atualmente: {0}	Actuellement : {0}
+Autonomia	Autonomie
+Autonomia total	Autonomie totale
+Autorize o acesso na página oficial.	Autorisez l'accès sur la page officielle.
+Avançado	Avancé
+Baixa a versão mais recente	Télécharge la dernière version
+Baixa para {0}	Télécharge dans {0}
+Baixando {0}…	Téléchargement de {0}…
+Baixo	Faible
+Bateria sem restrições	Batterie sans restrictions
+Busca no código	Recherche dans le code
+Buscar (ex.: {0})	Rechercher (ex. : {0})
+Buscar sessões	Rechercher des sessions
+Caminho copiado	Chemin copié
+Cancelar	Annuler
+Chaves de API (opcional)	Clés d'API (facultatif)
+Clonando {0}…	Clonage de {0}…
+Clonar	Cloner
+Clonar repositório Git	Cloner un dépôt Git
+Colar	Coller
+Cole a chave aqui	Collez la clé ici
+Cole o código aqui	Collez le code ici
+Cole o código de autorização.	Collez le code d'autorisation.
+Cole o endereço que começa com {0}	Collez l'adresse qui commence par {0}
+Cole sua chave de API	Collez votre clé d'API
+Comando	Commande
+Como entrar?	Comment vous connecter ?
+Compactado	Archive
+Conclua o login no navegador e volte ao app	Terminez la connexion dans le navigateur et revenez dans l'app
+Concluir com o endereço colado	Terminer avec l'adresse collée
+Conclusões e alertas	Fins de tâche et alertes
+Conectado	Connecté
+Conectado · pronto para trabalhar	Connecté · prêt à travailler
+Conectar provedor ao {0}	Connecter un fournisseur à {0}
+Conecte um agente para começar	Connectez un agent pour commencer
+Configurar	Configurer
+Configurações	Paramètres
+Confirmar	Confirmer
+Consultando cota	Consultation du quota
+Consultando {0}…	Consultation de {0}…
+Conta do Console	Compte Console
+Continuar	Continuer
+Conversa copiada	Conversation copiée
+Conversa movida para "{0}"	Conversation déplacée dans « {0} »
+Conversa movida para a lista principal	Conversation déplacée dans la liste principale
+Conversa na lista principal	Conversation dans la liste principale
+Copiar	Copier
+Copiar conversa inteira	Copier toute la conversation
+Copiar código e abrir página	Copier le code et ouvrir la page
+Copiar pasta do projeto	Copier le dossier du projet
+Copiar última resposta	Copier la dernière réponse
+Cota consumida: {0}%	Quota consommé : {0} %
+Cota indisponível	Quota indisponible
+Cota indisponível para esta chave	Quota indisponible pour cette clé
+Cota · {0}	Quota · {0}
+Criar	Créer
+Criar e mover	Créer et déplacer
+Crie um README claro	Rédige un README clair
+Código	Code
+Delegue uma tarefa e acompanhe daqui	Déléguez une tâche et suivez-la d'ici
+Depois de autorizar, copie o código mostrado e volte para cá.	Après l'autorisation, copiez le code affiché et revenez ici.
+Depois de autorizar, volte para cá. A conexão termina sozinha.	Après l'autorisation, revenez ici. La connexion se termine toute seule.
+Depois de autorizar, volte para cá: a conexão termina sozinha.	Après l'autorisation, revenez ici : la connexion se termine toute seule.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	Décrivez la tâche comme vous le feriez à un collègue. L'agent travaille seul, même écran verrouillé, et vous prévient quand il a fini.
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	Décrivez la tâche comme vous le feriez à un collègue. L'agent travaille seul, même téléphone en poche, et vous prévient quand il a fini.
+Descreva a tarefa…	Décrivez la tâche…
+Detalhes	Détails
+Digitar chave de API	Saisir une clé d'API
+Digite e confirme	Saisissez et confirmez
+Digite este código na página da OpenAI:	Saisissez ce code sur la page d'OpenAI :
+Disponível apenas para assinatura OpenCode Go	Disponible uniquement avec l'abonnement OpenCode Go
+Disponível depois de instalar o primeiro agente.	Disponible après l'installation du premier agent.
+Documento	Document
+Edita arquivos sozinho; pergunta antes de rodar comandos	Modifie les fichiers seul ; demande avant d'exécuter des commandes
+Edição	Modification
+Edições livres	Modifications libres
+Ele aparece na página depois que você autoriza o acesso.	Il apparaît sur la page une fois l'accès autorisé.
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	Il est valable 15 minutes. Si la page indique que la connexion par code est désactivée, activez « Autorisation par code d'appareil » dans les paramètres de sécurité de ChatGPT.
+Encerra a execução; os arquivos do projeto ficam	Arrête l'exécution ; les fichiers du projet sont conservés
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	Arrête l'agent sans reprise. Les fichiers du projet sont conservés
+Encontre e corrija bugs óbvios	Trouve et corrige les bugs évidents
+Entrar	Se connecter
+Entrar com código de dispositivo	Se connecter avec un code d'appareil
+Entrar com outra conta	Se connecter avec un autre compte
+Entrar no {0}	Se connecter à {0}
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	Connectez-vous avec les comptes et abonnements que vous utilisez déjà. Les agents tournent ici, sur votre téléphone.
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	Connectez-vous avec votre compte Claude, ChatGPT ou Google. Cela prend une minute.
+Entregando ao Codex…	Transmission à Codex…
+Enviar	Envoyer
+Escolha o esforço para este modelo (ou use o padrão):	Choisissez l'effort pour ce modèle (ou utilisez la valeur par défaut) :
+Escolha o provedor	Choisissez le fournisseur
+Escolha uma pasta ou crie uma nova	Choisissez un dossier ou créez-en un
+Escolher pasta…	Choisir un dossier…
+Escreva testes para as funções principais	Écris des tests pour les fonctions principales
+Esforço definido pelo modelo	Effort défini par le modèle
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	Effort du modèle : {0}. Le réglage séparé « {1} » sera supprimé.
+Esforço padrão	Effort par défaut
+Esforço · {0}	Effort · {0}
+Esforço: {0}	Effort : {0}
+Esforço: {0} (no modelo)	Effort : {0} (dans le modèle)
+Espaço	Espace
+Este modelo	Ce modèle
+Este modelo não oferece níveis de esforço	Ce modèle ne propose pas de niveaux d'effort
+Este modelo traz o esforço no próprio identificador	Ce modèle intègre l'effort dans son propre identifiant
+Excluir	Supprimer
+Excluir a pasta "{0}"?	Supprimer le dossier « {0} » ?
+Excluir conversa	Supprimer la conversation
+Excluir esta conversa?	Supprimer cette conversation ?
+Excluir pasta	Supprimer le dossier
+Execução contínua	Exécution continue
+Expirou (o agente foi encerrado antes da resposta)	Expiré (l'agent a été arrêté avant la réponse)
+Explique a estrutura deste projeto	Explique la structure de ce projet
+Falha ao clonar: {0}	Échec du clonage : {0}
+Falha ao iniciar agente	Impossible de démarrer l'agent
+Falha ao preparar o ambiente: {0}	Impossible de préparer l'environnement : {0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	Erreur réseau lors de la communication avec OpenAI. Vérifiez la connexion et réessayez.
+Falha: {0}	Échec : {0}
+Fechar	Fermer
+Ferramentas de desenvolvimento	Outils de développement
+ID do modelo	ID du modèle
+Idioma	Langue
+Idioma do sistema	Langue du système
+Imagem	Image
+Iniciando…	Démarrage…
+Instalado · falta entrar na sua conta	Installé · connexion au compte requise
+Instalado · {0}	Installé · {0}
+Instalando…	Installation…
+Instalar	Installer
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	Installez seulement ce que vos projets utilisent. Les agents peuvent aussi installer seuls avec la commande {0} (ex. : {1}).
+Interrompida	Interrompue
+Leitura	Lecture
+Lista de conversas	Liste des conversations
+Lista informada pelo próprio agente	Liste fournie par l'agent lui-même
+Login cancelado.	Connexion annulée.
+Mais opções	Plus d'options
+Mantenha os agentes trabalhando	Gardez les agents au travail
+Manter o modelo atual	Garder le modèle actuel
+Mensal	Mensuel
+Modelo	Modèle
+Modelo padrão	Modèle par défaut
+Modelo padrão do agente	Modèle par défaut de l'agent
+Modelo · {0}	Modèle · {0}
+Modelo: {0}	Modèle : {0}
+Mostrar detalhes técnicos	Afficher les détails techniques
+Mover conversa	Déplacer la conversation
+Mover esta conversa para uma pasta ou retirar	Déplacer cette conversation dans un dossier ou l'en retirer
+Mover, retirar ou criar pasta · também: segure e arraste	Déplacer, retirer ou créer un dossier · aussi : appui long et glisser
+Muda agora, sem interromper	Change maintenant, sans interrompre
+Muda agora, sem interromper a tarefa	Change maintenant, sans interrompre la tâche
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	Change seulement le libellé dans la liste ; l'exécution, le contexte et l'historique continuent.
+Muda só o rótulo; histórico e execução continuam.	Change seulement le libellé ; l'historique et l'exécution continuent.
+Muito alto	Très élevé
+Máximo	Maximum
+Médio	Moyen
+Mínimo	Minimal
+Na fila…	En file d'attente…
+Nada encontrado	Aucun résultat
+Nada é perguntado — use em pastas que você confia	Rien n'est demandé — à utiliser dans des dossiers de confiance
+Negado	Refusé
+Negar	Refuser
+Nenhum agente trabalhando agora	Aucun agent au travail pour le moment
+Nenhum navegador encontrado	Aucun navigateur trouvé
+Nenhum provedor encontrado.	Aucun fournisseur trouvé.
+Nenhum seletor de arquivos disponível neste aparelho	Aucun sélecteur de fichiers disponible sur cet appareil
+Nenhuma	Aucun
+Nenhuma conversa corresponde à busca.	Aucune conversation ne correspond à la recherche.
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	Sur cet appareil (ColorOS/OxygenOS) : dans Utilisation de la batterie de l'app, autorisez l'activité en arrière-plan et le démarrage automatique.
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	Sur cet appareil (Huawei/Honor) : dans Lancement des applis, gérez {0} manuellement et autorisez l'exécution en arrière-plan.
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	Sur cet appareil (Samsung) : dans Batterie de l'app, choisissez « Non restreinte » et retirez {0} des « Applis en veille ».
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	Sur cet appareil (Xiaomi/HyperOS) : dans Infos de l'app, activez « Démarrage automatique » et choisissez « Aucune restriction » dans Économiseur de batterie.
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	Sur cet appareil (vivo) : dans Batterie, autorisez une consommation élevée en arrière-plan pour {0}.
+Nome	Nom
+Nome da conversa	Nom de la conversation
+Nome da nova pasta	Nom du nouveau dossier
+Nome da pasta	Nom du dossier
+Notificações	Notifications
+Nova	Nouvelle
+Nova pasta	Nouveau dossier
+Nova pasta aqui	Nouveau dossier ici
+Nova pasta…	Nouveau dossier…
+Nova tarefa	Nouvelle tâche
+Novo arquivo	Nouveau fichier
+Não aparece mais na lista do agente · mantido até você trocar	N'apparaît plus dans la liste de l'agent · conservé jusqu'à ce que vous changiez
+Não foi possível concluir: {0}	Impossible de terminer : {0}
+Não foi possível consultar: {0}	Impossible de consulter : {0}
+Não foi possível entrar.	Connexion impossible.
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	Impossible d'installer {0}. Vérifiez la connexion et réessayez.
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	Impossible de lire les fournisseurs d'OpenCode. Vérifiez la connexion.
+Níveis de esforço do modelo escolhido	Niveaux d'effort du modèle choisi
+O Android exige "Acesso a todos os arquivos"	Android exige « Accès à tous les fichiers »
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	En mode non interactif, Codex ne demande pas d'approbation : il agit toujours dans le dossier choisi.
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	Codex ne demande pas d'approbation pendant l'exécution : le mode s'applique à partir du prochain message
+O KeepOnGo encontrou um erro	KeepOnGo a rencontré une erreur
+O agente está esperando você permitir ou negar uma ação	L'agent attend que vous autorisiez ou refusiez une action
+O agente está trabalhando…	L'agent travaille…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	L'agent sera arrêté et ne reprendra pas. L'historique de cette conversation sera supprimé de l'app ; les fichiers du projet ne sont pas supprimés.
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	L'agent sera arrêté et ne reprendra pas. Les fichiers du projet ne sont pas supprimés.
+O esforço "{0}" deixaria de valer.	L'effort « {0} » ne s'appliquerait plus.
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	L'historique de cette conversation sera supprimé de l'app ; les fichiers du projet ne sont pas supprimés.
+O nome muda só na lista do app.	Le nom change seulement dans la liste de l'app.
+O organizador de pastas de sessões é separado.	L'organisateur de dossiers de sessions est distinct.
+O processo do app foi encerrado durante a execução.	Le processus de l'app a été arrêté pendant l'exécution.
+O que vamos construir?	Que construisons-nous ?
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	La réponse provient d'une connexion précédente. Touchez « Réessayer » et utilisez uniquement la page ouverte maintenant.
+O valor exato aceito pelo agente.	La valeur exacte acceptée par l'agent.
+Ocultar detalhes técnicos	Masquer les détails techniques
+Ok	OK
+Onde o agente vai trabalhar?	Où l'agent va-t-il travailler ?
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI, Copilot, Anthropic, clé d'API…
+Organiza conversas dentro do app; não move arquivos do projeto.	Organise les conversations dans l'app ; ne déplace pas les fichiers du projet.
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	Les agents répondent dans la langue dans laquelle vous écrivez ; cette option change seulement l'interface.
+Os agentes seguem com a tela bloqueada	Les agents continuent écran verrouillé
+Os arquivos do projeto ficam	Les fichiers du projet sont conservés
+Os arquivos do projeto não são apagados.	Les fichiers du projet ne sont pas supprimés.
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	Les détails ont été enregistrés dans {0}. Vos données et sessions sont préservées.
+Outro identificador de modelo	Autre identifiant de modèle
+Outro identificador…	Autre identifiant…
+Padrão do agente	Par défaut de l'agent
+Padrão do modelo	Par défaut du modèle
+Padrão · {0}	Par défaut · {0}
+Para as próximas mensagens	Pour les prochains messages
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	Pour que les agents travaillent dans des dossiers hors de l'app (ex. : Documents, Projets), Android exige l'autorisation « Accès à tous les fichiers ». Les agents ne touchent qu'au dossier que vous choisissez.
+Parar	Arrêter
+Parar tudo	Tout arrêter
+Pasta	Dossier
+Pasta "{0}" criada	Dossier « {0} » créé
+Pasta do projeto	Dossier du projet
+Pasta excluída · conversas preservadas	Dossier supprimé · conversations conservées
+Pasta: {0}	Dossier : {0}
+Pedidos de permissão	Demandes d'autorisation
+Pedidos, respostas e ações em Markdown	Demandes, réponses et actions en Markdown
+Pensando	Réflexion
+Perguntar	Demander
+Perguntar antes de agir	Demander avant d'agir
+Permissão ({0}): {1}	Autorisation ({0}) : {1}
+Permissão pedida · {0}	Autorisation demandée · {0}
+Permissões	Autorisations
+Permissões desta conversa	Autorisations de cette conversation
+Permissões dos agentes	Autorisations des agents
+Permissões para novas tarefas	Autorisations pour les nouvelles tâches
+Permissões: {0}	Autorisations : {0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	Autorisez l'exécution continue pour que les tâches ne s'arrêtent pas écran verrouillé.
+Permitido	Autorisé
+Permitido nesta sessão	Autorisé pour cette session
+Permitir	Autoriser
+Persistente	Persistant
+Pesquisa web	Recherche web
+Plano	Plan
+Preparando o ambiente	Préparation de l'environnement
+Preparando o ambiente…	Préparation de l'environnement…
+Preparando o login oficial…	Préparation de la connexion officielle…
+Preparando {0}	Préparation de {0}
+Preparando…	Préparation…
+Processo encerrado	Processus terminé
+Progresso, conclusões e retomadas	Progression, fins de tâche et reprises
+Projetos do app ou armazenamento interno	Projets de l'app ou stockage interne
+Projetos do {0}	Projets {0}
+Pronto	Prêt
+Próxima mensagem:	Prochain message :
+Página web	Page web
+Registro do ambiente	Journal de l'environnement
+Registro técnico do ambiente	Journal technique de l'environnement
+Removendo…	Suppression…
+Remover	Supprimer
+Remover "{0}" e usar o padrão	Retirer « {0} » et utiliser la valeur par défaut
+Remover ajuste separado e usar o padrão	Retirer le réglage séparé et utiliser la valeur par défaut
+Remover {0}	Retirer {0}
+Renomear	Renommer
+Renomear conversa	Renommer la conversation
+Renomear pasta	Renommer le dossier
+Responder ou pedir mais…	Répondre ou demander plus…
+Resposta copiada	Réponse copiée
+Resposta inesperada do OpenCode Go	Réponse inattendue d'OpenCode Go
+Resultado	Résultat
+Retomada automaticamente após interrupção	Reprise automatiquement après une interruption
+Retomar tarefas interrompidas	Reprendre les tâches interrompues
+Sair da conta	Se déconnecter
+Sair de todos os provedores	Se déconnecter de tous les fournisseurs
+Salvando…	Enregistrement…
+Salvar	Enregistrer
+Saída bruta e erros do agente	Sortie brute et erreurs de l'agent
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	Si le navigateur affiche « impossible d'accéder à localhost », copiez l'adresse de la barre (elle commence par {0}) et collez-la ci-dessous.
+Se o sistema encerrar um agente, ele continua sozinho	Si le système arrête un agent, il continue tout seul
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	Si les agents s'arrêtent écran verrouillé, ouvrez les réglages de l'app et autorisez l'exécution en arrière-plan sans restrictions de batterie. Certains fabricants ont leur propre économie d'énergie, sous d'autres noms.
+Sem dados de cota disponíveis	Aucune donnée de quota disponible
+Sem pasta (lista principal)	Sans dossier (liste principale)
+Sem raciocínio	Sans raisonnement
+Semanal	Hebdomadaire
+Sempre	Toujours
+Será exibida após executar uma tarefa	Sera affiché après l'exécution d'une tâche
+Sessão retomada automaticamente	Session reprise automatiquement
+Sobre	À propos
+Sua assinatura Claude Pro ou Max	Votre abonnement Claude Pro ou Max
+Sua conta ChatGPT Plus, Pro ou Team	Votre compte ChatGPT Plus, Pro ou Team
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	Votre compte Google (Google AI Pro, Ultra ou gratuit)
+Subagente	Sous-agent
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	Seulement si vous ne voulez pas vous connecter avec votre compte. Elles sont prioritaires sur la connexion.
+Tarefas	Tâches
+Tentar de novo	Réessayer
+Tente novamente.	Veuillez réessayer.
+Texto	Texte
+Tipo de conta do GitHub	Type de compte GitHub
+Toque para ver os resultados	Touchez pour voir les résultats
+Troca para a próxima mensagem; histórico e contexto continuam	Change pour le prochain message ; l'historique et le contexte continuent
+Trocar e usar o modelo como está	Changer et utiliser le modèle tel quel
+Trocar e usar o padrão do modelo	Changer et utiliser la valeur par défaut du modèle
+URL do repositório	URL du dépôt
+Ultra	Ultra
+Usar	Utiliser
+Usar código	Utiliser un code
+Usar esta pasta	Utiliser ce dossier
+Use ChatGPT, Copilot, Claude e outros provedores	Utilisez ChatGPT, Copilot, Claude et d'autres fournisseurs
+Vale para as próximas mensagens	S'applique aux prochains messages
+Vazio	Vide
+Ver as conversas guardadas aqui	Voir les conversations rangées ici
+Verificando…	Vérification…
+Versão {0}	Version {0}
+Versões anteriores	Versions précédentes
+Você	Vous
+Você aprova comandos e edições (também pela notificação)	Vous approuvez les commandes et modifications (aussi depuis la notification)
+Volta para a lista principal	Revient dans la liste principale
+Voltar	Retour
+Vídeo	Vidéo
+agora	maintenant
+aguardando você	vous attend
+arquivo indisponível ou removido	fichier indisponible ou supprimé
+atualizado {0}	mis à jour {0}
+atualizando…	mise à jour…
+concluída	terminée
+conectado	connecté
+configurar	configurer
+confirmado pelo agente	confirmé par l'agent
+desatualizado · {0}	obsolète · {0}
+erro de leitura	erreur de lecture
+esforço gerenciado pelo {0}	effort géré par {0}
+esforço no modelo	effort dans le modèle
+esforço padrão do modelo	effort par défaut du modèle
+esforço {0} (definido pelo modelo)	effort {0} (défini par le modèle)
+esforço {0} ({1})	effort {0} ({1})
+falhou	échec
+falhou (código {0})	échec (code {0})
+há {0} d	il y a {0} j
+há {0} h	il y a {0} h
+há {0} min	il y a {0} min
+indisponível	indisponible
+interrompida	interrompue
+maior que {0}	plus de {0}
+modelo confirmado	modèle confirmé
+modelo confirmado; esforço solicitado	modèle confirmé ; effort demandé
+não foi possível criar a pasta de anexos	impossible de créer le dossier des pièces jointes
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	Codex n'attend plus ({0}). Touchez Réessayer.
+o Codex respondeu {0}: {1}	Codex a répondu {0} : {1}
+pendente	en attente
+renova agora	se renouvelle maintenant
+renova em {0} d {1} h	se renouvelle dans {0} j {1} h
+renova em {0} h {1} min	se renouvelle dans {0} h {1} min
+renova em {0} min	se renouvelle dans {0} min
+retomando	reprise
+selecionado	sélectionné
+sem ajuste de esforço	pas de réglage d'effort
+sem leitura	pas encore lu
+sem permissão de leitura (escolha de novo)	pas d'autorisation de lecture (choisissez à nouveau)
+solicitado	demandé
+tamanho desconhecido	taille inconnue
+trabalhando	au travail
+{0} aguardando você	{0} en attente
+{0} começou a trabalhar	{0} s'est mis au travail
+{0} já pode trabalhar com a sua conta.	{0} peut maintenant travailler avec votre compte.
+{0} não oferece ajuste de esforço	{0} ne propose pas de réglage d'effort
+{0} níveis	{0} niveaux
+{0} pede permissão: {1}	{0} demande une autorisation : {1}
+{0} pronto	{0} prêt
+{0} tokens	{0} jetons
+{0} trabalhando	{0} au travail
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	{0} utilise {1} dans son propre identifiant ; il n'y a pas de niveau séparé à envoyer.
+{0} · Cota	{0} · Quota
+{0} · alterar modo	{0} · changer de mode
+{0} · aplicado agora	{0} · appliqué maintenant
+{0} · vale a partir da próxima mensagem	{0} · s'applique à partir du prochain message
+{0}%	{0} %
+{0}% usado	{0} % utilisé
+Áudio	Audio
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#one	La conversation revient dans la liste principale. Aucune session, aucun historique ni aucun fichier du projet ne sera supprimé.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#many	Les {0} conversations reviennent dans la liste principale. Aucune session, aucun historique ni aucun fichier du projet ne sera supprimé.
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	Les {0} conversations reviennent dans la liste principale. Aucune session, aucun historique ni aucun fichier du projet ne sera supprimé.
+Preparando {0} anexos…#one	Préparation de {0} pièce jointe…
+Preparando {0} anexos…#many	Préparation de {0} pièces jointes…
+Preparando {0} anexos…#other	Préparation de {0} pièces jointes…
+{0} agentes trabalhando#one	{0} agent au travail
+{0} agentes trabalhando#many	{0} agents au travail
+{0} agentes trabalhando#other	{0} agents au travail
+{0} agentes trabalhando · continuam com a tela bloqueada#one	{0} agent au travail · continue écran verrouillé
+{0} agentes trabalhando · continuam com a tela bloqueada#many	{0} agents au travail · continuent écran verrouillé
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0} agents au travail · continuent écran verrouillé
+{0} arquivos#one	{0} fichier
+{0} arquivos#many	{0} fichiers
+{0} arquivos#other	{0} fichiers
+{0} ações#one	{0} action
+{0} ações#many	{0} actions
+{0} ações#other	{0} actions
+{0} conversas#one	{0} conversation
+{0} conversas#many	{0} conversations
+{0} conversas#other	{0} conversations

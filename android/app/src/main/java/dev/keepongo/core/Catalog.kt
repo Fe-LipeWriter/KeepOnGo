@@ -85,10 +85,10 @@ object Catalog {
 
     fun embeddedEffortFor(c: Context, agent: String, modelId: String?): String? = effortInfo(c, agent, modelId).embedded
 
-    /** Rótulo em português preservando o valor exato do agente. */
+    /** Rótulo no idioma da interface preservando o valor exato do agente. */
     fun effortLabel(v: String) = when (v) {
-        "none" -> "Sem raciocínio"; "minimal" -> "Mínimo"; "low" -> "Baixo"; "medium" -> "Médio"; "high" -> "Alto"
-        "xhigh" -> "Muito alto"; "max" -> "Máximo"; "ultra" -> "Ultra"; "persistent" -> "Persistente"
+        "none" -> tr("Sem raciocínio"); "minimal" -> tr("Mínimo"); "low" -> tr("Baixo"); "medium" -> tr("Médio"); "high" -> tr("Alto")
+        "xhigh" -> tr("Muito alto"); "max" -> tr("Máximo"); "ultra" -> tr("Ultra"); "persistent" -> tr("Persistente")
         else -> v.replaceFirstChar { it.uppercase() }
     }
 }

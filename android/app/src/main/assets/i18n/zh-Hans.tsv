@@ -1,0 +1,440 @@
+# KeepOnGo · catálogo zh-Hans · gerado de tools/i18n (fonte pt-BR) · chave<TAB>tradução
+"{0}" não existe neste modelo. Escolha o nível:	此模型没有“{0}”。请选择一个级别：
+5 horas	5 小时
+A OpenAI recusou o código (expirado ou já usado). Tente de novo.	OpenAI 拒绝了该代码（已过期或已使用）。请重试。
+A chave fica salva só neste aparelho, no arquivo de credenciais do próprio OpenCode.	密钥只保存在此设备上，位于 OpenCode 自己的凭据文件中。
+A conversa será movida para a nova pasta.	对话将移到新文件夹。
+A cota do Claude atualiza automaticamente durante as tarefas	Claude 的额度会在任务运行期间自动更新
+A execução, o contexto e o histórico não mudam	运行、上下文和历史记录都不会改变
+A pasta está vazia e será removida. Nenhuma conversa será apagada.	文件夹为空，将被移除。不会删除任何对话。
+A tarefa falhou.	任务失败。
+Abrir	打开
+Abrir ajuste	打开设置
+Abrir ajustes do app	打开应用设置
+Abrir o assistente do OpenCode	打开 OpenCode 助手
+Abrir pasta	打开文件夹
+Abrir página de login	打开登录页面
+Abrir página de novo	重新打开页面
+Acesso às suas pastas	访问你的文件夹
+Adicionar provedor	添加提供商
+Agente	智能体
+Agentes	智能体
+Agentes concluíram	智能体已完成
+Agentes em execução	正在运行的智能体
+Aguardando seu login	等待你登录
+Aguarde a instalação atual	请等待当前安装完成
+Ajustes:	设置：
+Alterar	更改
+Alto	高
+Ambiente: {0}	环境：{0}
+Analise os arquivos anexados.	分析附加的文件。
+Anexar arquivos	附加文件
+Anexo não enviado: {0}. A mensagem não foi enviada.	附件未发送：{0}。消息未发送。
+Anexos: {0}	附件：{0}
+Aplica na hora, inclusive a pedidos pendentes	立即生效，包括待处理的请求
+Aprovado pelo modo de permissões	已由权限模式批准
+Armazenamento	存储
+Armazenamento interno	内部存储
+Armazenamento interno (permitir acesso)	内部存储（允许访问）
+Arquivo	文件
+Arquivo criado	文件已创建
+Arquivo editado	文件已编辑
+Arquivo removido	文件已删除
+Arquivos	文件
+As conversas voltam para a lista principal	对话会回到主列表
+Assinaturas (ChatGPT, Copilot) entram pelo navegador; outros pedem uma chave de API.	订阅（ChatGPT、Copilot）通过浏览器登录；其他提供商需要 API 密钥。
+Ativar	开启
+Ative o login por código de dispositivo nas configurações de segurança do ChatGPT, ou use o login pelo navegador.	请在 ChatGPT 的安全设置中启用设备代码登录，或使用浏览器登录。
+Atualizar agente	更新智能体
+Atualizar cota	刷新额度
+Atualizar lista	刷新列表
+Atualizar níveis de esforço	刷新推理强度级别
+Atualmente: {0}	当前：{0}
+Autonomia	自主
+Autonomia total	完全自主
+Autorize o acesso na página oficial.	请在官方页面上授权访问。
+Avançado	高级
+Baixa a versão mais recente	下载最新版本
+Baixa para {0}	下载到 {0}
+Baixando {0}…	正在下载 {0}…
+Baixo	低
+Bateria sem restrições	电池无限制
+Busca no código	代码搜索
+Buscar (ex.: {0})	搜索（例如：{0}）
+Buscar sessões	搜索会话
+Caminho copiado	路径已复制
+Cancelar	取消
+Chaves de API (opcional)	API 密钥（可选）
+Clonando {0}…	正在克隆 {0}…
+Clonar	克隆
+Clonar repositório Git	克隆 Git 仓库
+Colar	粘贴
+Cole a chave aqui	在此粘贴密钥
+Cole o código aqui	在此粘贴代码
+Cole o código de autorização.	粘贴授权代码。
+Cole o endereço que começa com {0}	粘贴以 {0} 开头的地址
+Cole sua chave de API	粘贴你的 API 密钥
+Comando	命令
+Como entrar?	你想如何登录？
+Compactado	压缩文件
+Conclua o login no navegador e volte ao app	在浏览器中完成登录后返回应用
+Concluir com o endereço colado	使用粘贴的地址完成
+Conclusões e alertas	完成通知和提醒
+Conectado	已连接
+Conectado · pronto para trabalhar	已连接 · 可以开始工作
+Conectar provedor ao {0}	将提供商连接到 {0}
+Conecte um agente para começar	连接一个智能体即可开始
+Configurar	设置
+Configurações	设置
+Confirmar	确认
+Consultando cota	正在查询额度
+Consultando {0}…	正在查询 {0}…
+Conta do Console	Console 账号
+Continuar	继续
+Conversa copiada	对话已复制
+Conversa movida para "{0}"	对话已移至“{0}”
+Conversa movida para a lista principal	对话已移回主列表
+Conversa na lista principal	对话在主列表中
+Copiar	复制
+Copiar conversa inteira	复制整个对话
+Copiar código e abrir página	复制代码并打开页面
+Copiar pasta do projeto	复制项目文件夹
+Copiar última resposta	复制最后一条回复
+Cota consumida: {0}%	已用额度：{0}%
+Cota indisponível	额度不可用
+Cota indisponível para esta chave	此密钥的额度不可用
+Cota · {0}	额度 · {0}
+Criar	创建
+Criar e mover	创建并移动
+Crie um README claro	写一份清晰的 README
+Código	代码
+Delegue uma tarefa e acompanhe daqui	委派任务，并在这里跟进
+Depois de autorizar, copie o código mostrado e volte para cá.	授权后，复制显示的代码并回到这里。
+Depois de autorizar, volte para cá. A conexão termina sozinha.	授权后回到这里，连接会自动完成。
+Depois de autorizar, volte para cá: a conexão termina sozinha.	授权后回到这里：连接会自动完成。
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.	像对同事那样描述任务。智能体会独立工作，即使锁屏也不停止，完成后会通知你。
+Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com o celular no bolso, e avisa quando terminar.	像对同事那样描述任务。智能体会独立工作，即使手机放在口袋里也不停止，完成后会通知你。
+Descreva a tarefa…	描述任务…
+Detalhes	详情
+Digitar chave de API	输入 API 密钥
+Digite e confirme	输入并确认
+Digite este código na página da OpenAI:	在 OpenAI 页面上输入此代码：
+Disponível apenas para assinatura OpenCode Go	仅适用于 OpenCode Go 订阅
+Disponível depois de instalar o primeiro agente.	安装第一个智能体后可用。
+Documento	文档
+Edita arquivos sozinho; pergunta antes de rodar comandos	自行编辑文件；运行命令前会询问
+Edição	编辑
+Edições livres	自由编辑
+Ele aparece na página depois que você autoriza o acesso.	授权访问后，它会显示在页面上。
+Ele vale por 15 minutos. Se a página disser que o login por código está desativado, ative "Autorização por código de dispositivo" nas configurações de segurança do ChatGPT.	有效期 15 分钟。如果页面提示代码登录已停用，请在 ChatGPT 的安全设置中启用“设备代码授权”。
+Encerra a execução; os arquivos do projeto ficam	停止运行；保留项目文件
+Encerra o agente, sem retomada. Os arquivos do projeto ficam	停止智能体且不再恢复。保留项目文件
+Encontre e corrija bugs óbvios	找出并修复明显的错误
+Entrar	登录
+Entrar com código de dispositivo	使用设备代码登录
+Entrar com outra conta	使用其他账号登录
+Entrar no {0}	登录 {0}
+Entre com as contas e assinaturas que você já usa. Os agentes rodam aqui no celular.	使用你已有的账号和订阅登录。智能体就在这部手机上运行。
+Entre com sua conta do Claude, ChatGPT ou Google. Leva um minuto.	使用你的 Claude、ChatGPT 或 Google 账号登录，只需一分钟。
+Entregando ao Codex…	正在交给 Codex…
+Enviar	发送
+Escolha o esforço para este modelo (ou use o padrão):	为此模型选择推理强度（或使用默认值）：
+Escolha o provedor	选择提供商
+Escolha uma pasta ou crie uma nova	选择一个文件夹或新建一个
+Escolher pasta…	选择文件夹…
+Escreva testes para as funções principais	为主要函数编写测试
+Esforço definido pelo modelo	推理强度由模型决定
+Esforço do modelo: {0}. O ajuste separado "{1}" será removido.	模型推理强度：{0}。单独的“{1}”设置将被移除。
+Esforço padrão	默认推理强度
+Esforço · {0}	推理强度 · {0}
+Esforço: {0}	推理强度：{0}
+Esforço: {0} (no modelo)	推理强度：{0}（模型内置）
+Espaço	空格
+Este modelo	此模型
+Este modelo não oferece níveis de esforço	此模型不提供推理强度级别
+Este modelo traz o esforço no próprio identificador	此模型在自身标识符中包含推理强度
+Excluir	删除
+Excluir a pasta "{0}"?	删除文件夹“{0}”？
+Excluir conversa	删除对话
+Excluir esta conversa?	删除此对话？
+Excluir pasta	删除文件夹
+Execução contínua	持续运行
+Expirou (o agente foi encerrado antes da resposta)	已过期（智能体在回复前已停止）
+Explique a estrutura deste projeto	解释这个项目的结构
+Falha ao clonar: {0}	克隆失败：{0}
+Falha ao iniciar agente	无法启动智能体
+Falha ao preparar o ambiente: {0}	无法准备环境：{0}
+Falha de rede ao falar com a OpenAI. Verifique a conexão e tente de novo.	与 OpenAI 通信时网络出错。请检查网络连接后重试。
+Falha: {0}	失败：{0}
+Fechar	关闭
+Ferramentas de desenvolvimento	开发工具
+ID do modelo	模型 ID
+Idioma	语言
+Idioma do sistema	系统语言
+Imagem	图片
+Iniciando…	正在启动…
+Instalado · falta entrar na sua conta	已安装 · 尚未登录你的账号
+Instalado · {0}	已安装 · {0}
+Instalando…	正在安装…
+Instalar	安装
+Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	只安装项目需要的工具。智能体也可以用 {0} 命令自行安装（例如：{1}）。
+Interrompida	已中断
+Leitura	读取
+Lista de conversas	对话列表
+Lista informada pelo próprio agente	由智能体自身提供的列表
+Login cancelado.	登录已取消。
+Mais opções	更多选项
+Mantenha os agentes trabalhando	让智能体持续工作
+Manter o modelo atual	保留当前模型
+Mensal	每月
+Modelo	模型
+Modelo padrão	默认模型
+Modelo padrão do agente	智能体的默认模型
+Modelo · {0}	模型 · {0}
+Modelo: {0}	模型：{0}
+Mostrar detalhes técnicos	显示技术细节
+Mover conversa	移动对话
+Mover esta conversa para uma pasta ou retirar	将此对话移入文件夹或移出
+Mover, retirar ou criar pasta · também: segure e arraste	移动、移出或新建文件夹 · 也可以长按拖动
+Muda agora, sem interromper	立即更改，不会中断
+Muda agora, sem interromper a tarefa	立即更改，不会中断任务
+Muda só o rótulo na lista; execução, contexto e histórico continuam.	只更改列表中的名称；运行、上下文和历史记录继续保留。
+Muda só o rótulo; histórico e execução continuam.	只更改名称；历史记录和运行继续保留。
+Muito alto	很高
+Máximo	最高
+Médio	中
+Mínimo	最低
+Na fila…	排队中…
+Nada encontrado	未找到结果
+Nada é perguntado — use em pastas que você confia	不会询问任何操作——请只在你信任的文件夹中使用
+Negado	已拒绝
+Negar	拒绝
+Nenhum agente trabalhando agora	目前没有智能体在工作
+Nenhum navegador encontrado	未找到浏览器
+Nenhum provedor encontrado.	未找到提供商。
+Nenhum seletor de arquivos disponível neste aparelho	此设备上没有可用的文件选择器
+Nenhuma	无
+Nenhuma conversa corresponde à busca.	没有与搜索匹配的对话。
+Neste aparelho (ColorOS/OxygenOS): em Uso da bateria do app, permita a atividade em segundo plano e a inicialização automática.	在此设备上（ColorOS/OxygenOS）：在应用的“电池使用”中，允许后台活动和自动启动。
+Neste aparelho (Huawei/Honor): em Inicialização de apps, gerencie o {0} manualmente e permita a execução em segundo plano.	在此设备上（华为/荣耀）：在“应用启动管理”中，将 {0} 设为手动管理，并允许后台运行。
+Neste aparelho (Samsung): em Bateria do app, escolha "Sem restrições" e tire o {0} de "Apps em suspensão".	在此设备上（三星）：在应用的“电池”中选择“不受限制”，并将 {0} 从“休眠应用”中移除。
+Neste aparelho (Xiaomi/HyperOS): em Informações do app, ative "Início automático" e escolha "Sem restrições" em Economia de bateria.	在此设备上（小米/HyperOS）：在“应用信息”中开启“自启动”，并在“省电策略”中选择“无限制”。
+Neste aparelho (vivo): em Bateria, permita o uso elevado em segundo plano para o {0}.	在此设备上（vivo）：在“电池”中允许 {0} 后台高耗电。
+Nome	名称
+Nome da conversa	对话名称
+Nome da nova pasta	新文件夹名称
+Nome da pasta	文件夹名称
+Notificações	通知
+Nova	新建
+Nova pasta	新建文件夹
+Nova pasta aqui	在此新建文件夹
+Nova pasta…	新建文件夹…
+Nova tarefa	新任务
+Novo arquivo	新文件
+Não aparece mais na lista do agente · mantido até você trocar	已不在智能体的列表中 · 在你更改前保持不变
+Não foi possível concluir: {0}	无法完成：{0}
+Não foi possível consultar: {0}	无法查询：{0}
+Não foi possível entrar.	无法登录。
+Não foi possível instalar {0}. Verifique a conexão e tente de novo.	无法安装 {0}。请检查网络连接后重试。
+Não foi possível ler os provedores do OpenCode. Verifique a conexão.	无法读取 OpenCode 的提供商。请检查网络连接。
+Níveis de esforço do modelo escolhido	所选模型的推理强度级别
+O Android exige "Acesso a todos os arquivos"	Android 需要“所有文件访问权限”
+O Codex no modo não interativo não pede aprovações: ele sempre age dentro da pasta escolhida.	在非交互模式下，Codex 不会请求批准：它始终只在所选文件夹内操作。
+O Codex não pede aprovações durante a execução: o modo vale a partir da próxima mensagem	Codex 运行期间不会请求批准：该模式从下一条消息开始生效
+O KeepOnGo encontrou um erro	KeepOnGo 遇到错误
+O agente está esperando você permitir ou negar uma ação	智能体正在等待你允许或拒绝一项操作
+O agente está trabalhando…	智能体正在工作…
+O agente será encerrado e não será retomado. O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	智能体将被停止且不会恢复。此对话的历史记录将从应用中删除；项目文件不会被删除。
+O agente será encerrado e não será retomado. Os arquivos do projeto não são apagados.	智能体将被停止且不会恢复。项目文件不会被删除。
+O esforço "{0}" deixaria de valer.	推理强度“{0}”将不再生效。
+O histórico desta conversa será apagado do app; os arquivos do projeto não são apagados.	此对话的历史记录将从应用中删除；项目文件不会被删除。
+O nome muda só na lista do app.	名称只在应用的列表中更改。
+O organizador de pastas de sessões é separado.	会话文件夹整理功能是独立的。
+O processo do app foi encerrado durante a execução.	应用进程在运行期间被终止。
+O que vamos construir?	我们要构建什么？
+O retorno veio de um login anterior. Toque em "Tentar de novo" e use apenas a página aberta agora.	返回结果来自之前的登录。请点按“重试”，并且只使用现在打开的页面。
+O valor exato aceito pelo agente.	智能体接受的确切值。
+Ocultar detalhes técnicos	隐藏技术细节
+Ok	确定
+Onde o agente vai trabalhar?	智能体将在哪里工作？
+OpenAI, Copilot, Anthropic, chave de API…	OpenAI、Copilot、Anthropic、API 密钥…
+Organiza conversas dentro do app; não move arquivos do projeto.	在应用内整理对话；不会移动项目文件。
+Os agentes respondem no idioma em que você escrever; esta opção muda só a interface.	智能体会用你书写的语言回复；此选项只更改界面语言。
+Os agentes seguem com a tela bloqueada	锁屏后智能体仍会继续工作
+Os arquivos do projeto ficam	保留项目文件
+Os arquivos do projeto não são apagados.	项目文件不会被删除。
+Os detalhes foram salvos em {0}. Seus dados e sessões estão preservados.	详细信息已保存到 {0}。你的数据和会话均已保留。
+Outro identificador de modelo	其他模型标识符
+Outro identificador…	其他标识符…
+Padrão do agente	智能体默认
+Padrão do modelo	模型默认
+Padrão · {0}	默认 · {0}
+Para as próximas mensagens	用于后续消息
+Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão "Acesso a todos os arquivos". Os agentes só mexem na pasta que você escolher.	要让智能体在应用外的文件夹（例如：文档、项目）中工作，Android 需要“所有文件访问权限”。智能体只会操作你选择的文件夹。
+Parar	停止
+Parar tudo	全部停止
+Pasta	文件夹
+Pasta "{0}" criada	已创建文件夹“{0}”
+Pasta do projeto	项目文件夹
+Pasta excluída · conversas preservadas	文件夹已删除 · 对话已保留
+Pasta: {0}	文件夹：{0}
+Pedidos de permissão	权限请求
+Pedidos, respostas e ações em Markdown	Markdown 格式的请求、回复和操作
+Pensando	思考中
+Perguntar	询问
+Perguntar antes de agir	操作前询问
+Permissão ({0}): {1}	权限（{0}）：{1}
+Permissão pedida · {0}	请求权限 · {0}
+Permissões	权限
+Permissões desta conversa	此对话的权限
+Permissões dos agentes	智能体权限
+Permissões para novas tarefas	新任务的权限
+Permissões: {0}	权限：{0}
+Permita a execução contínua para que as tarefas não parem com a tela bloqueada.	允许持续运行，这样任务就不会在锁屏时停止。
+Permitido	已允许
+Permitido nesta sessão	本次会话已允许
+Permitir	允许
+Persistente	持久
+Pesquisa web	网页搜索
+Plano	计划
+Preparando o ambiente	正在准备环境
+Preparando o ambiente…	正在准备环境…
+Preparando o login oficial…	正在准备官方登录…
+Preparando {0}	正在准备 {0}
+Preparando…	正在准备…
+Processo encerrado	进程已结束
+Progresso, conclusões e retomadas	进度、完成和恢复
+Projetos do app ou armazenamento interno	应用项目或内部存储
+Projetos do {0}	{0} 项目
+Pronto	就绪
+Próxima mensagem:	下一条消息：
+Página web	网页
+Registro do ambiente	环境日志
+Registro técnico do ambiente	环境技术日志
+Removendo…	正在移除…
+Remover	移除
+Remover "{0}" e usar o padrão	移除“{0}”并使用默认值
+Remover ajuste separado e usar o padrão	移除单独设置并使用默认值
+Remover {0}	移除 {0}
+Renomear	重命名
+Renomear conversa	重命名对话
+Renomear pasta	重命名文件夹
+Responder ou pedir mais…	回复或提出更多要求…
+Resposta copiada	回复已复制
+Resposta inesperada do OpenCode Go	OpenCode Go 返回了意外响应
+Resultado	结果
+Retomada automaticamente após interrupção	中断后已自动恢复
+Retomar tarefas interrompidas	恢复被中断的任务
+Sair da conta	退出账号
+Sair de todos os provedores	退出所有提供商
+Salvando…	正在保存…
+Salvar	保存
+Saída bruta e erros do agente	原始输出和智能体错误
+Se o navegador mostrar "não foi possível acessar localhost", copie o endereço da barra (começa com {0}) e cole abaixo.	如果浏览器显示“无法访问 localhost”，请复制地址栏中的地址（以 {0} 开头）并粘贴到下方。
+Se o sistema encerrar um agente, ele continua sozinho	如果系统停止了智能体，它会自动继续
+Se os agentes pararem com a tela bloqueada, abra os ajustes do app e permita a execução em segundo plano sem restrições de bateria. Alguns fabricantes têm uma economia de energia própria, com nomes diferentes.	如果智能体在锁屏后停止，请打开应用设置，允许不受电池限制的后台运行。部分厂商有自己的省电功能，名称各不相同。
+Sem dados de cota disponíveis	暂无额度数据
+Sem pasta (lista principal)	无文件夹（主列表）
+Sem raciocínio	不推理
+Semanal	每周
+Sempre	始终
+Será exibida após executar uma tarefa	运行任务后显示
+Sessão retomada automaticamente	会话已自动恢复
+Sobre	关于
+Sua assinatura Claude Pro ou Max	你的 Claude Pro 或 Max 订阅
+Sua conta ChatGPT Plus, Pro ou Team	你的 ChatGPT Plus、Pro 或 Team 账号
+Sua conta Google (Google AI Pro, Ultra ou gratuita)	你的 Google 账号（Google AI Pro、Ultra 或免费版）
+Subagente	子智能体
+Só se você não quiser entrar com sua conta. Elas têm prioridade sobre o login.	仅在你不想用账号登录时使用。它们优先于账号登录。
+Tarefas	任务
+Tentar de novo	重试
+Tente novamente.	请重试。
+Texto	文本
+Tipo de conta do GitHub	GitHub 账号类型
+Toque para ver os resultados	点按查看结果
+Troca para a próxima mensagem; histórico e contexto continuam	下一条消息起切换；历史记录和上下文继续保留
+Trocar e usar o modelo como está	切换并按原样使用模型
+Trocar e usar o padrão do modelo	切换并使用模型默认值
+URL do repositório	仓库 URL
+Ultra	极高
+Usar	使用
+Usar código	使用代码
+Usar esta pasta	使用此文件夹
+Use ChatGPT, Copilot, Claude e outros provedores	使用 ChatGPT、Copilot、Claude 和其他提供商
+Vale para as próximas mensagens	适用于后续消息
+Vazio	空
+Ver as conversas guardadas aqui	查看保存在这里的对话
+Verificando…	正在验证…
+Versão {0}	版本 {0}
+Versões anteriores	旧版本
+Você	你
+Você aprova comandos e edições (também pela notificação)	由你批准命令和编辑（也可在通知中批准）
+Volta para a lista principal	回到主列表
+Voltar	返回
+Vídeo	视频
+agora	刚刚
+aguardando você	等待你处理
+arquivo indisponível ou removido	文件不可用或已删除
+atualizado {0}	{0}更新
+atualizando…	正在更新…
+concluída	已完成
+conectado	已连接
+configurar	设置
+confirmado pelo agente	已由智能体确认
+desatualizado · {0}	已过时 · {0}
+erro de leitura	读取错误
+esforço gerenciado pelo {0}	推理强度由 {0} 管理
+esforço no modelo	模型内置推理强度
+esforço padrão do modelo	模型默认推理强度
+esforço {0} (definido pelo modelo)	推理强度 {0}（由模型决定）
+esforço {0} ({1})	推理强度 {0}（{1}）
+falhou	失败
+falhou (código {0})	失败（代码 {0}）
+há {0} d	{0} 天前
+há {0} h	{0} 小时前
+há {0} min	{0} 分钟前
+indisponível	不可用
+interrompida	已中断
+maior que {0}	大于 {0}
+modelo confirmado	模型已确认
+modelo confirmado; esforço solicitado	模型已确认；推理强度已请求
+não foi possível criar a pasta de anexos	无法创建附件文件夹
+o Codex não está mais esperando ({0}). Toque em Tentar de novo.	Codex 已不再等待（{0}）。请点按“重试”。
+o Codex respondeu {0}: {1}	Codex 返回 {0}：{1}
+pendente	待处理
+renova agora	即将重置
+renova em {0} d {1} h	{0} 天 {1} 小时后重置
+renova em {0} h {1} min	{0} 小时 {1} 分钟后重置
+renova em {0} min	{0} 分钟后重置
+retomando	正在恢复
+selecionado	已选择
+sem ajuste de esforço	无推理强度设置
+sem leitura	尚未读取
+sem permissão de leitura (escolha de novo)	没有读取权限（请重新选择）
+solicitado	已请求
+tamanho desconhecido	大小未知
+trabalhando	工作中
+{0} aguardando você	{0} 个等待你处理
+{0} começou a trabalhar	{0} 已开始工作
+{0} já pode trabalhar com a sua conta.	{0} 现在可以使用你的账号工作了。
+{0} não oferece ajuste de esforço	{0} 不提供推理强度设置
+{0} níveis	{0} 个级别
+{0} pede permissão: {1}	{0} 请求权限：{1}
+{0} pronto	{0} 已就绪
+{0} tokens	{0} 个 token
+{0} trabalhando	{0} 个工作中
+{0} usa {1} no próprio identificador; não há nível separado para enviar.	{0} 在自身标识符中使用 {1}；没有可单独发送的级别。
+{0} · Cota	{0} · 额度
+{0} · alterar modo	{0} · 更改模式
+{0} · aplicado agora	{0} · 已立即应用
+{0} · vale a partir da próxima mensagem	{0} · 从下一条消息开始生效
+{0}%	{0}%
+{0}% usado	已用 {0}%
+Áudio	音频
+As {0} conversas voltam para a lista principal. Nenhuma sessão, histórico ou arquivo do projeto será apagado.#other	{0} 个对话会回到主列表。不会删除任何会话、历史记录或项目文件。
+Preparando {0} anexos…#other	正在准备 {0} 个附件…
+{0} agentes trabalhando#other	{0} 个智能体正在工作
+{0} agentes trabalhando · continuam com a tela bloqueada#other	{0} 个智能体正在工作 · 锁屏后仍会继续
+{0} arquivos#other	{0} 个文件
+{0} ações#other	{0} 项操作
+{0} conversas#other	{0} 个对话
