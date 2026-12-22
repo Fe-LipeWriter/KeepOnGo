@@ -19,7 +19,7 @@ import android.widget.TextView
  * respostas e arquivos nunca é alterado.
  */
 enum class Icon { ATTACH, SEND, BACK, MENU, MORE, CLOSE, PLUS, CHEVRON, FOLDER, SEARCH, MODEL, EFFORT, SHIELD,
-    BRANCH, CHECK, ALERT, TERMINAL, EDIT, FILE, READ, GLOBE, AGENT, DOT, RESUME, LOGO, PLAN }
+    BRANCH, CHECK, ALERT, TERMINAL, EDIT, FILE, READ, GLOBE, AGENT, DOT, RESUME, LOGO, PLAN, REFRESH }
 
 /** Desenha um ícone num quadrado (x, y, size) com a cor e o traço padrão. */
 object IconPainter {
@@ -45,6 +45,12 @@ object IconPainter {
             Icon.BACK -> { p.moveTo(15f, 5f); p.lineTo(8f, 12f); p.lineTo(15f, 19f); c.drawPath(p, paint) }
             Icon.CHEVRON -> { p.moveTo(9.5f, 6f); p.lineTo(15.5f, 12f); p.lineTo(9.5f, 18f); c.drawPath(p, paint) }
             Icon.LOGO -> { p.moveTo(5f, 6f); p.lineTo(11f, 12f); p.lineTo(5f, 18f); p.moveTo(12f, 6f); p.lineTo(18f, 12f); p.lineTo(12f, 18f); c.drawPath(p, paint) }
+            Icon.REFRESH -> {
+                oval.set(4.5f, 4.5f, 19.5f, 19.5f)
+                c.drawArc(oval, -45f, 270f, false, paint)
+                p.moveTo(15.5f, 4.5f); p.lineTo(19.5f, 4.5f); p.lineTo(19.5f, 8.5f)
+                c.drawPath(p, paint)
+            }
             Icon.MENU -> { c.drawLine(4f, 7f, 20f, 7f, paint); c.drawLine(4f, 12f, 20f, 12f, paint); c.drawLine(4f, 17f, 20f, 17f, paint) }
             Icon.MORE -> { paint.style = Paint.Style.FILL; for (cx in floatArrayOf(5.5f, 12f, 18.5f)) c.drawCircle(cx, 12f, 1.7f, paint) }
             Icon.CLOSE -> { c.drawLine(6.5f, 6.5f, 17.5f, 17.5f, paint); c.drawLine(17.5f, 6.5f, 6.5f, 17.5f, paint) }

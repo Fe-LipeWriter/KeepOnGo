@@ -33,7 +33,13 @@ object Runtime {
         java.nio.file.Files.isSymbolicLink(f.toPath()) && !f.exists()
     } || !File(PREFIX, "bin/bash").exists()
 
-    fun agentInstalled(agent: String) = File("$PREFIX/bin/$agent").exists()
+    fun agentInstalled(agent: String): Boolean {
+        if (!File("$PREFIX/bin/$agent").exists()) return false
+        if (agent == "codex") {
+            return File("$PREFIX/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex").exists()
+        }
+        return true
+    }
 
     fun path() = "$PREFIX/bin:/system/bin"
 

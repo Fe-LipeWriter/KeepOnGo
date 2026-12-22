@@ -142,3 +142,14 @@ pub extern "system" fn Java_dev_keepongo_core_NativeCore_models(mut env: JNIEnv,
     };
     env.new_string(res).unwrap().into_raw()
 }
+
+/// quota(agent, cwd) -> JSON normalizado de cota ou "error:<msg>" (bloqueante; chamar em thread de fundo)
+#[no_mangle]
+pub extern "system" fn Java_dev_keepongo_core_NativeCore_quota(mut env: JNIEnv, _c: JClass, agent: JString, cwd: JString) -> jstring {
+    let (a, c) = (js(&mut env, &agent), js(&mut env, &cwd));
+    let res = match SUP.get() {
+        Some(s) => s.quota(&a, &c).unwrap_or_else(|e| format!("error:{e}")),
+        None => "error:not initialized".into(),
+    };
+    env.new_string(res).unwrap().into_raw()
+}

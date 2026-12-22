@@ -1,6 +1,6 @@
-# Investigação: widget de consumo de cotas (KOG-011-R)
+# Monitoramento de cotas (KOG-011-R / KOG-012)
 
-Data: 2026-12-22 · Aparelho de desenvolvimento, dentro do KeepOnGo 0.7.4 · **Somente investigação: nada foi implementado.**
+Atualizado em 2026-12-22 · **Implementado na v0.7.5** (`core/src/quotas.rs`, `QuotaModel.kt`, `Quotas.kt`, `QuotaViews.kt`).
 
 **Cota não é consumo de tokens.** "Cota" aqui é o limite da assinatura: percentual usado ou restante, janela de tempo e horário de renovação, *informado pelo provedor*. Contagens de tokens e custos estimados localmente **não** são cota e não devem ser exibidas como se fossem.
 
@@ -14,7 +14,7 @@ Regras seguidas: só fontes oficiais (saída dos CLIs, documentação pública);
 | **Antigravity** | **Restante** (fração) por grupo de modelos ("Gemini Models", "Claude and GPT models"), janelas **semanal** e **5 h**, `reset_time` | Comando oficial `antigravity usage --json` | ✅ com conta real | ~4,3 s, 1 chamada de rede, processo curto | Alta: comando documentado no `--help`, saída JSON estruturada |
 | **OpenCode (Go)** | Percentual e `resetsAt` das janelas **rolling (5 h)**, **weekly**, **monthly** | Endpoint documentado `GET https://opencode.ai/inference/go/v1/usage` com a chave da assinatura | ✅ HTTP 200 em 0,5 s | 1 requisição HTTPS pequena | Alta: endpoint publicado na documentação do OpenCode Go |
 | **OpenCode (outros provedores)** | Nenhum dado de cota | `opencode stats` só soma **tokens/custo locais** | ✅ (não é cota) | — | Não serve para cota |
-| **Codex** | Provável (janelas primária/secundária com percentual e renovação) | A confirmar: o CLI mostra limites em `/status` (interativo); verificar se `codex exec --json` e o `codex app-server` expõem o mesmo dado | ❌ binário ausente neste aparelho; login com problemas | — | **Não verificado: não implementar antes de confirmar com o CLI real** |
+| **Codex** | `usedPercent`, `windowDurationMins`, `resetsAt`, `planType` (janelas `primary`/`secondary` e `rateLimitsByLimitId`) | `codex app-server` → `account/rateLimits/read` | ✅ esquema oficial + `codex app-server` no aparelho | 1 chamada RPC sob demanda | Alta: protocolo JSON-RPC oficial do `codex app-server` |
 
 ## Detalhes por agente
 
@@ -37,8 +37,11 @@ Regras seguidas: só fontes oficiais (saída dos CLIs, documentação pública);
 - **Limitações:** só vale para assinaturas OpenCode Go. Outros provedores configurados no OpenCode (chaves da OpenAI, Anthropic etc.) não têm cota por esse caminho. `opencode stats` é **custo/tokens local estimado** e não deve ser apresentado como cota.
 
 ### Codex
-- **Situação:** não foi possível verificar. O pacote npm está instalado, mas o binário nativo não, e o login do Codex segue com problemas (ver LIMITATIONS).
-- **Próximo passo:** com o Codex instalado e autenticado, verificar se os eventos `exec --json` e o `app-server` (que o KeepOnGo já usa para listar modelos) trazem os limites. Até lá, o widget deve mostrar "indisponível", **sem estimativas**.
+- **Implementado na v0.7.5:** com o binário `@openai/codex-linux-arm64` instalado (`--os=linux --cpu=arm64`), o `codex app-server` expõe oficialmente o método `account/rateLimits/read` (`GetAccountRateLimitsResponse`), retornando `rateLimits` (e `rateLimitsByLimitId` quando houver múltiplos limites), `planType`, `primary`/`secondary` com `usedPercent` já em percentual consumido, `windowDurationMins` e `resetsAt`.
+- **Sem conta ChatGPT conectada:** o servidor responde `-32600 codex account authentication required to read rate limits`, tratado graciosamente como "indisponível".
+
+### OpenCode Go (nota de implementação)
+- O endpoint `GET https://opencode.ai/inference/go/v1/usage` retorna HTTP 403 para o `User-Agent` padrão de clientes genéricos; com `User-Agent: opencode/1.0` e `Authorization: Bearer <chave>` retorna HTTP 200 com `rolling`, `weekly` e `monthly`.
 
 ## Arquitetura proposta (futura, leve)
 

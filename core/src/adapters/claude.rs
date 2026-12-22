@@ -63,6 +63,11 @@ impl Adapter for Claude {
                     }
                 }
             }
+            Some("rate_limit_event") => {
+                if let Some(data) = crate::quotas::parse_claude_rate_limit(v, crate::quotas::now_ms()) {
+                    out.push(E::Quota { agent: "claude".into(), data });
+                }
+            }
             Some("result") => {
                 if let Some(usage) = v.get("usage") {
                     out.push(E::Usage {

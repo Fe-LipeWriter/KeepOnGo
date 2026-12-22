@@ -15,6 +15,9 @@ impl Adapter for Codex {
         a.push("danger-full-access".into());
         if let Some(m) = &t.model { a.push("-m".into()); a.push(m.clone()); }
         if let Some(e) = &t.effort { a.push("-c".into()); a.push(format!("model_reasoning_effort=\"{e}\"")); }
+        for att in &t.attachments {
+            if att.native_image() { a.push("-i".into()); a.push(att.path.clone()); }
+        }
         if let Some(r) = &t.resume { a.push("resume".into()); a.push(r.clone()); }
         a.extend(t.extra_args.iter().cloned());
         a.push(crate::attach::prompt_with_refs(&t.prompt, &t.attachments));

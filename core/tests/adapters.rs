@@ -30,3 +30,18 @@ fn gemini_message_delta() {
 fn non_json_is_raw() {
     assert!(matches!(&run("opencode", "hello")[0], E::Raw { .. }));
 }
+
+#[test]
+fn claude_rate_limit_emits_quota() {
+    let ev = run("claude", r#"{"type":"rate_limit_event","rate_limit_info":{"unifiedWindows":{"five_hour":{"utilization":0.25,"resetsAt":1797850800,"status":"allowed"}}}}"#);
+    assert!(matches!(&ev[0], E::Quota { agent, data } if agent == "claude" && data["groups"][0]["windows"][0]["usedPercent"] == 25.0));
+}
+
+#[test]
+fn codex_command_includes_image_attachment() {
+    let mut spec = keepongo_core::adapters::TaskSpec { prompt: "analise".into(), cwd: "/tmp".into(), ..Default::default() };
+    spec.attachments.push(keepongo_core::attach::Attachment { path: "/tmp/a.png".into(), name: "a.png".into(), mime: "image/png".into(), size: 1234 });
+    let (prog, args) = by_id("codex").unwrap().command(&spec);
+    assert_eq!(prog, "codex");
+    assert!(args.windows(2).any(|w| w == ["-i", "/tmp/a.png"]));
+}

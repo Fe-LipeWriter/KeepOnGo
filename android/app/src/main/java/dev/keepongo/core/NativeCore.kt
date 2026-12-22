@@ -15,6 +15,8 @@ object NativeCore {
     external fun permission(session: String, requestId: String, decision: String): Boolean
     /** Catálogo do próprio CLI: {"agent","effortSupported","models":[{"id","name","efforts",…}]} ou "error:…". Bloqueante. */
     external fun models(agent: String, cwd: String): String
+    /** Cota oficial do agente: {"agent","available","plan","groups":[…]} ou "error:…". Bloqueante. */
+    external fun quota(agent: String, cwd: String): String
     /** Troca o modo de permissões de uma sessão em execução (vale para pedidos pendentes e futuros). */
     external fun setMode(session: String, mode: String): Boolean
     external fun stop(session: String): Boolean

@@ -27,6 +27,8 @@ pub enum AgentEvent {
     /// Resposta (allow | always | deny; "auto" = aprovado pelo modo de permissões): a UI esconde os botões, inclusive no replay.
     PermissionResolved { id: String, decision: String },
     Usage { input_tokens: u64, output_tokens: u64, cost_usd: Option<f64> },
+    /// Cota oficial normalizada (KOG-012), ex.: `rate_limit_event` do Claude Code.
+    Quota { agent: String, data: serde_json::Value },
     /// Linha que o adaptador não reconheceu (exibida em modo "bruto").
     Raw { line: String },
     Stderr { line: String },

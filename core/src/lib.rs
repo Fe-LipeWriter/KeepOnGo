@@ -7,6 +7,7 @@ pub mod pkg;
 pub mod protocol;
 pub mod proxy;
 pub mod pty;
+pub mod quotas;
 pub mod supervisor;
 pub mod toolbox;
 

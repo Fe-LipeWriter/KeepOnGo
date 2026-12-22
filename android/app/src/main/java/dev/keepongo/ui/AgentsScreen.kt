@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.text.InputType
+import android.view.Gravity
 import android.view.View
 import android.widget.*
 import dev.keepongo.core.*
@@ -26,6 +27,10 @@ class AgentsScreen(private val a: MainActivity) : Screen {
     private var advancedShown = false
     private val rows = HashMap<String, Row>()
     private val tools = ToolsPanel(a)
+
+    init {
+        QuotaStore.addListener { if (view.isAttachedToWindow) rows.values.forEach { it.bindQuota() } }
+    }
 
     override val view: View = ScrollView(a).apply {
         isFillViewport = true
@@ -51,6 +56,7 @@ class AgentsScreen(private val a: MainActivity) : Screen {
         for (spec in Agents.ALL) {
             val r = rows.getOrPut(spec.id) { Row(spec).also { agentsBox.addView(it.root, lp().margins(b = a.dp(10))) } }
             r.bind()
+            if (Agents.ready(a, spec.id)) QuotaStore.refresh(a, spec.id, force = false)
         }
         updateBackground()
         tools.bind()
@@ -61,10 +67,17 @@ class AgentsScreen(private val a: MainActivity) : Screen {
 
     private inner class Row(val spec: AgentSpec) {
         val state = a.text("", T.Caption, Ui.p.muted)
-        val actions = a.hbox()
+        val actions = a.hbox().apply { gravity = Gravity.CENTER_VERTICAL }
         val bar = ActivityBar(a)
+        val quotaRing = QuotaRingView(a).apply {
+            background = a.touchable(null, 999f)
+            onTap { quotaExpanded = !quotaExpanded; bindQuota() }
+        }
+        val quotaPanel = QuotaDetailPanel(a)
+        var quotaExpanded = false
         val root = a.card(16, 14).apply {
             addView(a.hbox().apply {
+                gravity = Gravity.CENTER_VERTICAL
                 addView(Avatar(a, spec.color, spec.glyph, 44))
                 addView(a.vbox().apply {
                     addView(a.text(spec.name, T.Headline))
@@ -73,6 +86,19 @@ class AgentsScreen(private val a: MainActivity) : Screen {
                 addView(actions)
             })
             addView(bar, lp().margins(t = a.dp(12)))
+            addView(quotaPanel.root)
+        }
+
+        fun bindQuota() {
+            val connected = Agents.installed(spec.id) && Agents.connected(a, spec.id)
+            if (!connected) {
+                quotaPanel.bind(spec, null, false, false)
+                return
+            }
+            val snap = QuotaStore.cached(a, spec.id)
+            val loading = QuotaStore.isLoading(spec.id)
+            quotaRing.bind(snap?.ringPercent(), loading)
+            quotaPanel.bind(spec, snap, loading, quotaExpanded)
         }
 
         fun bind() {
@@ -103,6 +129,9 @@ class AgentsScreen(private val a: MainActivity) : Screen {
                 }
                 else -> {
                     state.text = "Conectado · pronto para trabalhar"; state.setTextColor(Ui.p.success)
+                    actions.addView(quotaRing, LinearLayout.LayoutParams(a.dp(34), a.dp(34)).apply {
+                        gravity = Gravity.CENTER_VERTICAL; marginEnd = a.dp(4)
+                    })
                     actions.addView(IconView(a, Icon.MORE, Ui.p.muted, 20).apply {
                         background = a.touchable(null, 999f); contentDescription = "Mais opções"
                         onTap { menu(this, spec) }
@@ -113,6 +142,7 @@ class AgentsScreen(private val a: MainActivity) : Screen {
             if (!Bootstrap.running && err != null && !installed && err.contains(spec.name)) {
                 state.text = err; state.setTextColor(Ui.p.danger)
             }
+            bindQuota()
         }
     }
 

@@ -44,7 +44,7 @@ object Bootstrap {
         // Antigravity: build OFICIAL para Android (bionic) indicado pelo manifesto do instalador do Google,
         // com verificação do SHA-512 publicado nele. Instalado em $PREFIX/opt/antigravity.
         "antigravity" to ANTIGRAVITY_INSTALL,
-        "codex" to "npm install -g @openai/codex",
+        "codex" to "npm install -g --os=linux --cpu=arm64 @openai/codex",
         "opencode" to "npm install -g --force opencode-linux-arm64-musl && ln -sf ../lib/node_modules/opencode-linux-arm64-musl/bin/opencode \$PREFIX/bin/opencode",
     )
 

@@ -283,6 +283,7 @@ class AgentService : Service() {
                 env.entries.joinToString("\n") { "${it.key}=${it.value}" }) { json -> SessionStore.onEvent(json) }
             coreReady = true
             SessionStore.init(app, Runtime.sessionsDir(app))
+            QuotaStore.init(app)
             SessionStore.loadFromDisk(Runtime.sessionsDir(app), emptySet())
             // Cópias de anexos enviados há mais de 7 dias (o agente já as leu; evita duplicação permanente)
             Thread { runCatching { dev.keepongo.core.Attachments.prune(java.io.File(Runtime.HOME, "attachments")) } }.start()

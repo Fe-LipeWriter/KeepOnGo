@@ -259,6 +259,13 @@ impl Supervisor {
         Ok(self.rt.block_on(crate::models::list(agent, &env))?.to_string())
     }
 
+    /// Cota oficial do agente lida do CLI (ver quotas.rs). Bloqueante (até 20 s).
+    pub fn quota(&self, agent: &str, cwd: &str) -> Result<String> {
+        let cfg = self.cfg.clone();
+        let env = crate::quotas::Env { path: &cfg.path_env, home: &cfg.home, extra: &cfg.extra_env, cwd };
+        Ok(self.rt.block_on(crate::quotas::fetch(agent, &env))?.to_string())
+    }
+
     /// Resposta do usuário a um pedido de permissão ("allow" | "always" | "deny").
     pub fn permission(&self, session: &str, request_id: &str, decision: &str) -> bool {
         let tx = self.sessions.lock().unwrap().get(session).map(|r| r.ctl.clone());

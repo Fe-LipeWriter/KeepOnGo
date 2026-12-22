@@ -97,6 +97,7 @@ object Agents {
         val spec = get(id) ?: return
         spec.logout?.let { cmd -> runCatching { Runtime.shell(ctx, cmd.joinToString(" ") + " 2>&1") { } } }
         File(Runtime.HOME, spec.credentials).delete()
+        QuotaStore.clear(ctx, id)
     }
 }
 
@@ -157,9 +158,9 @@ class LoginSession(val spec: AgentSpec, private val startedMs: Long = System.cur
         return Prompt(q, opts, sel, secret)
     }
 
-    /** Últimas linhas úteis da saída (para mostrar a causa real de uma falha). */
+    /** Últimas linhas úteis da saída (para mostrar a causa real de uma falha, não só o fim do stack trace). */
     fun errorTail(): String = term.plain.lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("│") }
-        .takeLast(3).joinToString("\n").take(400)
+        .takeLast(8).joinToString("\n").take(500)
 
     /** Credencial nova gravada desde o início do login? */
     fun credentialsWritten() = credFile.isFile && credFile.length() > 2 && credFile.lastModified() > credBefore &&
