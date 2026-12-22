@@ -101,6 +101,7 @@ class AgentService : Service() {
                 val agents = intent.getStringArrayExtra("agents")?.toList() ?: emptyList()
                 Thread({ Bootstrap.run(this, agents); main.post { refresh() } }, "bootstrap").start()
             }
+            ACTION_RECOVER -> resumeInterrupted(intent.getStringExtra("reason") ?: "o processo do app foi reiniciado")
             // null = recriado pelo sistema (START_STICKY) após a morte do processo
             null -> resumeInterrupted("o processo do app foi reiniciado pelo sistema")
         }
@@ -109,20 +110,44 @@ class AgentService : Service() {
     }
 
     /**
-     * Recuperação: sessões KILLED com id de sessão do agente são retomadas automaticamente,
-     * no máximo MAX_CHAIN vezes seguidas e só se interrompidas há menos de 6 h.
+     * Recuperação: sessões KILLED elegíveis são retomadas automaticamente,
+     * respeitando permissões pendentes, id de sessão, limite de tentativas e preferência do usuário.
      */
     private fun resumeInterrupted(reason: String) {
-        if (!getSharedPreferences("prefs", MODE_PRIVATE).getBoolean("auto_resume", true)) return
+        val autoPref = getSharedPreferences("prefs", MODE_PRIVATE).getBoolean("auto_resume", true)
+        if (!autoPref) return
+        if (Runtime.isReady() && Runtime.linksBroken()) runCatching { Runtime.linkNative(this) }
         val now = System.currentTimeMillis()
-        for (s in SessionStore.sessions.values) {
-            if (s.status != Status.KILLED || s.agentSessionId == null) continue
-            if (s.id in userStopped || s.id in autoResumed || SessionStore.wasResumed(s) || SessionStore.isDeleted(s.id)) continue
-            if (now - s.lastEventMs > 6 * 3600_000L || SessionStore.chainLength(s) >= MAX_CHAIN) continue
-            autoResumed.add(s.id)
-            NativeCore.start(s.agent, "A execução anterior foi interrompida ($reason). Verifique o estado atual e continue a tarefa de onde parou.",
-                s.cwd, s.agentSessionId, s.mode ?: modeFor(this), s.model, s.effort, null) // exatamente o que a execução interrompida usava (anexos já estão no contexto)
-            notifyAlert(RESUME_ID, tr("Sessão retomada automaticamente"), s.prompt.take(80))
+        synchronized(autoResumed) {
+            for (s in SessionStore.sessions.values) {
+                val c = candidateFor(s)
+                if (RecoveryPolicy.classify(c, autoPref, now) != RecoveryPolicy.Eligibility.AUTO_RESUME) continue
+                autoResumed.add(s.id)
+                SessionStore.markResuming(s.id)
+                val id = NativeCore.start(
+                    s.agent,
+                    RecoveryPolicy.safeResumePrompt(reason),
+                    s.cwd,
+                    s.agentSessionId,
+                    s.mode ?: modeFor(this),
+                    s.model,
+                    s.effort,
+                    null
+                )
+                if (id.startsWith("error:")) {
+                    val err = id.removePrefix("error:")
+                    SessionStore.markResumeFailed(s.id, err)
+                    notifyAlert(ERR_ID, tr("Falha ao retomar sessão"), err)
+                } else {
+                    notifyAlert(RESUME_ID, tr("Sessão retomada automaticamente"), s.prompt.take(80))
+                    val sid = s.id
+                    main.postDelayed({
+                        if (SessionStore.isResuming(sid) && !SessionStore.wasResumed(s)) {
+                            SessionStore.markResumeFailed(sid, tr("O agente não respondeu a tempo ao retomar."))
+                        }
+                    }, RecoveryPolicy.RESUME_TIMEOUT_MS)
+                }
+            }
         }
     }
 
@@ -258,10 +283,10 @@ class AgentService : Service() {
                 .putExtra("session", session).putExtra("req", req).putExtra("decision", decision))
         }
         const val ACTION_BOOTSTRAP = "dev.keepongo.BOOTSTRAP"
+        const val ACTION_RECOVER = "dev.keepongo.RECOVER"
         private const val CH_RUNNING = "running"
         private const val CH_ALERTS = "alerts"
         private const val NOTIF_ID = 1; private const val DONE_ID = 2; private const val ERR_ID = 3; private const val RESUME_ID = 4
-        private const val MAX_CHAIN = 3
 
         private val main = Handler(Looper.getMainLooper())
         @Volatile private var instance: AgentService? = null
@@ -270,10 +295,25 @@ class AgentService : Service() {
         private val userStopped = HashSet<String>()
         private val autoResumed = HashSet<String>()
 
+        private fun candidateFor(s: Session) = RecoveryPolicy.Candidate(
+            id = s.id,
+            agentSessionId = s.agentSessionId,
+            isKilled = s.status == Status.KILLED,
+            lastEventMs = s.lastEventMs,
+            hasExpiredPermission = s.cards.any { it.kind == "permission" && it.resolved == "expired" },
+            userStopped = s.id in userStopped,
+            deleted = SessionStore.isDeleted(s.id),
+            alreadyResumed = SessionStore.wasResumed(s),
+            inFlight = SessionStore.isResuming(s.id),
+            resumeFailed = SessionStore.resumeError(s.id) != null,
+            chainLength = SessionStore.chainLength(s),
+        )
+
         /** Inicializa o núcleo Rust e recarrega as sessões do disco (idempotente). */
         @Synchronized fun ensureCore(ctx: Context) {
             if (coreReady) return
             val app = ctx.applicationContext
+            userStopped.addAll(app.getSharedPreferences("prefs", Context.MODE_PRIVATE).getStringSet("stopped", emptySet())!!)
             // Religa componentes do APK (o caminho do nativeLibraryDir muda a cada atualização do app)
             if (Runtime.isReady()) {
                 Runtime.linkNative(app); runCatching { Runtime.ensureGitConfig() }
@@ -290,6 +330,49 @@ class AgentService : Service() {
             SessionStore.loadFromDisk(Runtime.sessionsDir(app), emptySet())
             // Cópias de anexos enviados há mais de 7 dias (o agente já as leu; evita duplicação permanente)
             Thread { runCatching { dev.keepongo.core.Attachments.prune(java.io.File(Runtime.HOME, "attachments")) } }.start()
+        }
+
+        fun hasPendingRecovery(ctx: Context): Boolean {
+            val autoPref = ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("auto_resume", true)
+            if (!autoPref) return false
+            val now = System.currentTimeMillis()
+            return SessionStore.sessions.values.any {
+                RecoveryPolicy.classify(candidateFor(it), true, now) == RecoveryPolicy.Eligibility.AUTO_RESUME
+            }
+        }
+
+        fun recoverIfNeeded(ctx: Context, reason: String) {
+            if (!hasPendingRecovery(ctx)) return
+            runCatching {
+                ctx.startForegroundService(Intent(ctx, AgentService::class.java).setAction(ACTION_RECOVER).putExtra("reason", reason))
+            }
+        }
+
+        fun onPackageReplaced(ctx: Context) {
+            val app = ctx.applicationContext
+            ensureCore(app)
+            recoverIfNeeded(app, "o aplicativo foi atualizado")
+        }
+
+        /** Retomada manual acionada pelo usuário quando a automática não ocorreu ou falhou. */
+        fun manualResume(ctx: Context, s: Session) {
+            synchronized(autoResumed) {
+                userStopped.remove(s.id)
+                autoResumed.remove(s.id)
+            }
+            val p = ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE)
+            p.edit().putStringSet("stopped", (p.getStringSet("stopped", emptySet())!! - s.id).toSet()).apply()
+            if (s.agentSessionId != null) {
+                SessionStore.markResuming(s.id)
+                val sid = s.id
+                main.postDelayed({
+                    if (SessionStore.isResuming(sid) && !SessionStore.wasResumed(s)) {
+                        SessionStore.markResumeFailed(sid, tr("O agente não respondeu a tempo ao retomar."))
+                    }
+                }, RecoveryPolicy.RESUME_TIMEOUT_MS)
+            }
+            val prompt = if (s.agentSessionId != null) RecoveryPolicy.safeResumePrompt("retomada manual após interrupção") else s.prompt
+            start(ctx, s.agent, prompt, s.cwd, s.agentSessionId, s.model, s.effort, s.mode ?: modeFor(ctx), null)
         }
 
         /** Modelo/esforço explícitos (null = padrão do agente/modelo); por padrão, os escolhidos para novas tarefas. */

@@ -322,12 +322,20 @@ impl Protocol for Acp {
                 self.image_cap = result.pointer("/agentCapabilities/promptCapabilities/image").and_then(Value::as_bool).unwrap_or(false);
                 let can_load = result.pointer("/agentCapabilities/loadSession").and_then(Value::as_bool).unwrap_or(false);
                 let cwd = self.cwd.clone();
-                let line = match self.resume.clone() {
-                    Some(sid) if can_load => { self.loading = true; self.session_id = Some(sid.clone());
-                        self.req("session/load", json!({ "sessionId": sid, "cwd": cwd, "mcpServers": [] })).1 }
-                    _ => self.req("session/new", json!({ "cwd": cwd, "mcpServers": [] })).1,
-                };
-                out.replies.push(line);
+                match self.resume.clone() {
+                    Some(sid) if can_load => {
+                        self.loading = true;
+                        self.session_id = Some(sid.clone());
+                        out.replies.push(self.req("session/load", json!({ "sessionId": sid, "cwd": cwd, "mcpServers": [] })).1);
+                    }
+                    Some(_) => {
+                        out.events.push(E::Finished { ok: false, summary: Some("O agente não suporta retomar esta sessão (loadSession=false).".into()) });
+                        out.close_stdin = true;
+                    }
+                    None => {
+                        out.replies.push(self.req("session/new", json!({ "cwd": cwd, "mcpServers": [] })).1);
+                    }
+                }
             }
             2 => {
                 self.loading = false;

@@ -135,6 +135,12 @@ object SessionStore {
         val before = sessions[id]
         val oldKey = before?.let { convKey(it) }
         synchronized(this) { sessions = apply(sessions, o) }
+        if (o.optString("kind") == "created") {
+            val resumeOf = o.optString("resume_of").takeIf { it.isNotEmpty() && it != "null" }
+            if (resumeOf != null) {
+                sessions.values.filter { it.agentSessionId == resumeOf }.forEach { clearResuming(it.id) }
+            }
+        }
         // O id de sessão do agente pode mudar a chave da conversa: preserva a pasta atribuída.
         val after = sessions[id]
         if (before != null && after != null) {
@@ -196,9 +202,41 @@ object SessionStore {
         sessions.values.groupBy { convKey(it) }.map { (k, v) -> k to v.sortedBy { it.createdMs } }
             .sortedByDescending { it.second.last().lastEventMs }
 
-    /** A sessão já foi retomada por outra (evita retomar duas vezes)? */
+    /** Controle de retomadas ativas em andamento (sessionId -> início em ms) e falhas de retomada. */
+    private val resumingIds = java.util.Collections.synchronizedMap(HashMap<String, Long>())
+    private val resumeFailed = java.util.Collections.synchronizedMap(HashMap<String, String>())
+
+    fun isResuming(id: String, nowMs: Long = System.currentTimeMillis()): Boolean {
+        val started = resumingIds[id] ?: return false
+        if (nowMs - started > RecoveryPolicy.RESUME_TIMEOUT_MS) {
+            resumingIds.remove(id)
+            resumeFailed.putIfAbsent(id, "Tempo limite esgotado ao tentar retomar a sessão.")
+            return false
+        }
+        return true
+    }
+
+    fun markResuming(id: String) {
+        resumeFailed.remove(id)
+        resumingIds[id] = System.currentTimeMillis()
+        notifyListeners()
+    }
+
+    fun clearResuming(id: String) {
+        if (resumingIds.remove(id) != null) notifyListeners()
+    }
+
+    fun markResumeFailed(id: String, reason: String) {
+        resumingIds.remove(id)
+        resumeFailed[id] = reason
+        notifyListeners()
+    }
+
+    fun resumeError(id: String): String? = resumeFailed[id]
+
+    /** A sessão já foi retomada por outra (exclui a própria sessão para não bloquear retomadas em cadeia)? */
     fun wasResumed(s: Session) = s.agentSessionId != null &&
-        sessions.values.any { it.resumeOf == s.agentSessionId && it.createdMs >= s.createdMs }
+        sessions.values.any { it.id != s.id && it.resumeOf == s.agentSessionId && it.createdMs >= s.createdMs }
 
     /** Tamanho da cadeia de retomadas que termina em `s` (limita a recuperação automática). */
     fun chainLength(s: Session): Int {

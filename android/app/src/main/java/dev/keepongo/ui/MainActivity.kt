@@ -114,6 +114,7 @@ class MainActivity : Activity() {
     private fun start(saved: UiState = UiState()) {
         Ui.init(this)
         AgentService.ensureCore(this)
+        AgentService.recoverIfNeeded(this, "o aplicativo foi reaberto após interrupção")
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
 

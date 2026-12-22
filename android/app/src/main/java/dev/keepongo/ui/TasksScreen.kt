@@ -22,7 +22,11 @@ fun statusOf(s: Session): Pair<String, Int> = when (s.status) {
     Status.WAITING_YOU -> tr("aguardando você") to Ui.p.warn
     Status.DONE -> tr("concluída") to Ui.p.success
     Status.FAILED -> tr("falhou") to Ui.p.danger
-    Status.KILLED -> (if (SessionStore.wasResumed(s)) tr("retomando") else tr("interrompida")) to Ui.p.warn
+    Status.KILLED -> when {
+        SessionStore.isResuming(s.id) -> tr("retomando") to Ui.p.accent
+        SessionStore.resumeError(s.id) != null -> tr("falha na retomada") to Ui.p.danger
+        else -> tr("interrompida") to Ui.p.warn
+    }
 }
 
 /** Tempo relativo no idioma da interface (mesmas regras do painel de cotas). */

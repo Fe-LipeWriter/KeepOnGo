@@ -47,5 +47,11 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Execução contínua de agentes de programação iniciados pelo usuário; interromper o processo corrompe a tarefa em andamento." />
         </service>
+
+        <receiver android:name="dev.keepongo.service.UpdateReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

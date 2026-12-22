@@ -145,6 +145,13 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         action.removeAllViews()
         if (last.status == Status.RUNNING || last.status == Status.WAITING_YOU)
             action.addView(a.button(tr("Parar"), Btn.Danger) { AgentService.stop(a, last.id) })
+        else if (last.status == Status.KILLED && !SessionStore.isResuming(last.id))
+            action.addView(a.button(tr("Retomar"), Btn.Primary) {
+                if (last.agentSessionId != null) AgentService.manualResume(a, last)
+                else a.menu(action, tr("A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?"), listOf(
+                    MenuItem(tr("Retomar")) { AgentService.manualResume(a, last) },
+                    MenuItem(tr("Cancelar")) {}))
+            })
         val running = last.status == Status.RUNNING
         input.isEnabled = !running
         input.hint = if (running) tr("O agente está trabalhando…") else tr("Responder ou pedir mais…")
@@ -306,6 +313,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                 "stderr", "raw" -> if (showDetails) out += Item.Raw(c.body, c.kind == "stderr")
             }
             if (s.status == Status.FAILED && s.cards.none { it.kind == "summary" }) out += Item.Note(tr("A tarefa falhou."), Ui.p.danger)
+            SessionStore.resumeError(s.id)?.let { err -> out += Item.Note(tr("Falha na retomada: {0}", err), Ui.p.danger) }
         }
         return out
     }

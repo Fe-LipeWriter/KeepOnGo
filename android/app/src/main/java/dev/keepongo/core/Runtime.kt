@@ -28,7 +28,7 @@ object Runtime {
     fun isReady() = File("$PREFIX/bin/node").exists()
 
     /** Algum link para o APK quebrado (ex.: logo após atualizar o app)? */
-    fun linksBroken(): Boolean = listOf("bin/bash", "bin/pkg", "bin/kogtool").any { rel ->
+    fun linksBroken(): Boolean = listOf("bin/bash", "bin/pkg", "bin/kogtool", "musl/lib/libstdc++.so.6", "musl/lib/libgcc_s.so.1").any { rel ->
         val f = File(PREFIX, rel)
         java.nio.file.Files.isSymbolicLink(f.toPath()) && !f.exists()
     } || !File(PREFIX, "bin/bash").exists()

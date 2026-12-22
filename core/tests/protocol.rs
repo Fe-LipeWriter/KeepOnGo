@@ -63,3 +63,13 @@ fn configurable_effort_model_applies_selected_level() {
     assert!(out3.replies.iter().any(|r| r.contains("session/prompt")));
     assert!(out3.events.iter().any(|e| matches!(e, E::Config { effort: Some(x), confirmed: true, .. } if x == "high")));
 }
+
+#[test]
+fn acp_refuses_silent_new_session_when_load_session_unsupported() {
+    let mut p = Acp::new(&TaskSpec { prompt: "continua".into(), cwd: "/tmp".into(), resume: Some("sid-123".into()), ..Default::default() });
+    let _ = p.start();
+    let out = p.on_line(&line(json!({"jsonrpc":"2.0","id":1,"result":{"agentCapabilities":{"loadSession":false}}})));
+    assert!(out.close_stdin);
+    assert!(out.replies.is_empty());
+    assert!(out.events.iter().any(|e| matches!(e, E::Finished { ok: false, summary: Some(s) } if s.contains("loadSession=false"))));
+}
