@@ -47,11 +47,14 @@ object Lang {
     }
 
     /** Context com a localidade do app (textos do sistema, direção RTL e formatos coerentes com a interface). */
-    fun wrap(base: Context): Context {
+    /**
+     * Sobreposição de configuração só com idioma e direção (delta). NÃO copia a configuração inteira:
+     * uma cópia congelaria screenWidthDp/HeightDp/orientation do momento da criação e a Activity, que trata
+     * rotação e multijanela em onConfigurationChanged, nunca mais veria as dimensões reais (regressão 0.7.6).
+     */
+    fun overrides(base: Context): Configuration {
         if (!ready) init(base)
-        val conf = Configuration(base.resources.configuration)
         val loc = I18n.locale()
-        conf.setLocale(loc); conf.setLayoutDirection(loc)
-        return base.createConfigurationContext(conf)
+        return Configuration().apply { setLocale(loc); setLayoutDirection(loc) }
     }
 }

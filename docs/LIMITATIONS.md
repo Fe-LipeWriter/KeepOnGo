@@ -105,3 +105,7 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
 - Traduções geradas por IA, sem revisão nativa; podem soar pouco naturais.
 - RTL, scripts não latinos e textos longos foram validados por testes e auditoria de código, **não vistos rodando**.
 - O prompt de retomada automática enviado ao agente permanece em português (é entrada do agente, não interface).
+
+### Interface adaptativa 0.7.6r
+- A hierarquia real de Views não pode ser inspecionada dentro do KeepOnGo (`uiautomator` exige shell/adb). A correção foi validada por testes de lógica e auditoria de código, não visualmente.
+- Após trocar de idioma, a direção de layout dos recursos do Android segue a da abertura até reiniciar o app; a interface não depende dela (a direção é aplicada explicitamente nas raízes das telas).

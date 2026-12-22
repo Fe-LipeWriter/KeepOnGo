@@ -635,3 +635,25 @@ APK 7.586.676 bytes, versionCode 179794375, SHA-256 `38ffb1c26f9b6bd8f04e46b10e4
 ## Aguardando homologação manual
 - Revisão das traduções por falantes nativos (geradas por IA).
 - Visual de RTL, textos longos (hi, bn), chips e compositor em retrato, paisagem, tablet e multijanela; troca de idioma com agente em execução.
+
+# Fase 13-R — restauração da interface adaptativa (v0.7.6r, KOG-013-R)
+
+## Causa raiz
+Na 0.7.6, `MainActivity.attachBaseContext` passou a usar `Lang.wrap`, que criava o contexto com `createConfigurationContext(Configuration(base.resources.configuration))` — uma cópia **integral** da configuração do momento da abertura, incluindo `screenWidthDp`, `screenHeightDp` e `orientation`. Como o manifesto declara `configChanges` para rotação e multijanela, a Activity não é recriada; em `onConfigurationChanged`, `applyLayout` lia `resources.configuration`, cuja sobreposição congelada devolvia sempre as dimensões iniciais (vertical). Resultado: layout compacto esticado, barra inferior, sem painel lateral. `applyLanguage` agravava com `resources.updateConfiguration` sobre a mesma cópia. A i18n em si (catálogos, `tr`) não estava envolvida; o problema era o mecanismo de aplicação do locale.
+
+## Correção
+- `Lang.overrides()` devolve só um delta (locale + direção); a Activity aplica com `applyOverrideConfiguration`, que o Android recombina a cada mudança de configuração.
+- `applyLayout` usa o `newConfig` recebido em `onConfigurationChanged`.
+- Removido `updateConfiguration` da troca de idioma (textos vêm do catálogo; direção é aplicada na raiz em `show()`).
+
+## Testes
+Novo `AdaptiveTransitionTest` (17 verificações): sequência início amplo → vertical → horizontal → vertical → multijanela → tablet, independência do idioma (RTL), ausência de cópia integral de configuração, uso de `newConfig`, e auditoria da composição montada por decisão (compacto: conteúdo + barra inferior; amplo: painel lateral + centro, sem barra). Todos os demais testes passando. **São testes de lógica e de código-fonte, não comprovação visual.**
+
+## Validação da hierarquia real
+Investigada: `uiautomator dump` existe no sistema mas não executa a partir do app (sem uid de shell/adb: `app_process` não liga). Instrumentação exigiria APK de teste e adb. Validação visual permanece indisponível no ambiente do KeepOnGo.
+
+## Entrega
+APK 7.586.764 bytes, versionCode 179794521, SHA-256 `d6e163d8f57f97f123750b630890d6205e81b2f8d3dc2e204ededdaf9b147136`, chave original (`b65f4252…`).
+
+## Aguardando homologação manual
+Abrir já na horizontal; girar ida e volta; trocar idioma (inclusive ar/ur) e girar; voltar das configurações; girar com tarefa em execução, rascunho e anexos; redimensionar em multijanela; tablet.

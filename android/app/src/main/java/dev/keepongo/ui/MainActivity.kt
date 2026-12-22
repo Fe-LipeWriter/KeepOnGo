@@ -60,7 +60,10 @@ class MainActivity : Activity() {
     /** Configurações do KeepOnGo (engrenagem): sobrepõe a lista no celular e ocupa o painel central em telas largas. */
     private var settings: SettingsScreen? = null
 
-    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(dev.keepongo.Lang.wrap(base))
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(base)
+        applyOverrideConfiguration(dev.keepongo.Lang.overrides(base))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -182,8 +185,8 @@ class MainActivity : Activity() {
      * janelas livres e dobráveis), não pela orientação nem pelo modelo do aparelho. As Views são
      * reaproveitadas: textos em composição, rolagem e conversa aberta continuam; nenhum agente é tocado.
      */
-    private fun applyLayout(force: Boolean = false) {
-        val c = resources.configuration
+    private fun applyLayout(force: Boolean = false, conf: Configuration? = null) {
+        val c = conf ?: resources.configuration
         val next = Adaptive.select(c.screenWidthDp, c.screenHeightDp)
         if (!force && next == spec) { show(); return }
         spec = next
@@ -272,11 +275,8 @@ class MainActivity : Activity() {
     fun applyLanguage(tag: String) {
         val st = snapshot()
         dev.keepongo.Lang.choose(this, tag)
-        @Suppress("DEPRECATION") run {
-            val conf = Configuration(resources.configuration)
-            conf.setLocale(I18n.locale()); conf.setLayoutDirection(I18n.locale())
-            resources.updateConfiguration(conf, resources.displayMetrics)
-        }
+        // Sem resources.updateConfiguration: os textos vêm do catálogo e a direção é aplicada na raiz em show();
+        // regravar uma cópia da configuração congelava as dimensões da janela (regressão 0.7.6).
         AgentService.channels(this) // nomes dos canais de notificação no novo idioma
         login?.dismiss(); login = null
         session = null; settings = null
@@ -349,7 +349,7 @@ class MainActivity : Activity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        if (!safeMode && ::tasks.isInitialized) applyLayout()
+        if (!safeMode && ::tasks.isInitialized) applyLayout(conf = newConfig)
     }
 
     override fun onSaveInstanceState(out: Bundle) {
