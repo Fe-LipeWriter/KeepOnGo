@@ -1,8 +1,8 @@
 # KeepOnGo
 
-**Versão 0.7.5** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.5r** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
-> **Situação:** em desenvolvimento na ramificação `_dev` (KOG-012: correção da instalação/execução do Codex e monitoramento de cotas).
+> **Situação:** em desenvolvimento na ramificação `_dev` (KOG-012-R: suporte completo a `codex-code-mode-host` via `kogload` e monitoramento de cotas).
 > Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
 
 ## Finalidade

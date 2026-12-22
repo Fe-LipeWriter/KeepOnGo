@@ -11,7 +11,7 @@ INAPP=0; [ "$KOG_PREFIX" = /data/data/dev.keepongo.app/usr ] && INAPP=1
 K=${KOG_PREFIX:-/data/data/com.vscodroid/kogusr}
 SDK=${KOG_SDK:-$( [ $INAPP = 1 ] && echo "$HOME/.kogsdk" || echo /data/data/com.vscodroid/kogsdk)}
 NATIVE=$(dirname "${KOG_MUSL_LDSO:-/nenhum/libldmusl.so}")
-PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.5
+PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.5r
 mkdir -p "$OUT"; rm -rf "$OUT/classes" "$OUT/dex" "$OUT/lib"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/lib/arm64-v8a"
 
 echo "== 1/6 runtime nativo (hooks, loaders, bash)"

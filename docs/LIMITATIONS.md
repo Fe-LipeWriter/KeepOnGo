@@ -28,8 +28,7 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
    isso, o plano B é empacotar todos os binários no APK (ADR 7) ou usar `targetSdk 28` (sideload).
 6. `/proc/self/exe` só é falsificado para chamadas via libc. Programas que usam syscalls diretas (Bun/Zig, Go) veem o loader.
    O Codex se reexecuta assim para o sandbox Landlock, por isso roda com `--sandbox danger-full-access` (o sandbox do Android é a fronteira).
-7. Processos sem hook (Codex estático) não executam binários do prefixo, só os do APK (`bash` está no APK). Ferramentas como
-   `git` chamadas pelo Codex podem falhar: comandos dentro de `bash` funcionam, porque o bash carrega o hook.
+7. Processos estáticos carregados pelo `kogload` (Codex, `codex-code-mode-host`) agora rodam sob filtro `seccomp + ptrace` mínimo (`readlinkat("/proc/self/exe")` + `execve`/`execveat`), permitindo localizar binários irmãos (`codex-code-mode-host`) e executar ferramentas do prefixo (`git`, `rg`, `python3`) via `linker64`/`kogload`.
 8. DNS em musl depende do proxy (só HTTP/HTTPS). Outros protocolos em processos musl (ex.: `ssh` musl) não resolvem nomes.
    Alternativa futura: compilar o musl com `resolv.conf` dentro do prefixo.
 9. O applicationId precisa ter 16 caracteres (`dev.keepongo.app`), por causa da relocação de mesmo tamanho.
