@@ -1,6 +1,6 @@
 # Limitações e estado atual
 
-Atualizado em 2026-12-22 (fase 11, v0.7.4r). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
+Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
 
 ## Estado
 - **Implementado e testado no aparelho:** núcleo Rust (supervisor, adaptadores, log/replay, proxy DNS, instalador de .deb),
@@ -10,6 +10,10 @@ Atualizado em 2026-12-22 (fase 11, v0.7.4r). Os resultados detalhados e os teste
   retomada automática (até 3 seguidas, janela de 6 h), bootstrap do runtime dentro do app.
 
 ## Limitações conhecidas
+
+### Validação visual (0.7.4r2)
+- O sandbox do app não renderiza layouts (`app_process64`/`dalvikvm64` abortam). Por isso, os compositores, a lista lateral na horizontal e os ícones foram verificados por geometria e por auditoria do código (`LayoutTest`), não por captura de tela, e **dependem de homologação manual**. Ver RESULTS, fase 12.
+- Restam glifos que são texto, não ícones de controle: rótulos de teclas no login (↑ ↓ ⌫), "conectado ✓" e "⚠" em textos de estado, e o "▰" do nome da pasta nos resultados de busca.
 
 ### Execução em segundo plano
 1. **Phantom process killer (Android 12+)**: o sistema pode matar processos filhos mesmo com o FGS ativo. O app não consegue impedir isso,

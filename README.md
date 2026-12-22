@@ -1,6 +1,6 @@
 # KeepOnGo
 
-**Versão 0.7.4r** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.4r2** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
 > **Situação:** pré-aprovado pela Direção, aguardando **testes de usabilidade em tarefas reais**.
 > Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
@@ -70,7 +70,8 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
   - Barra lateral compacta: identidade e "＋ Nova" numa linha, Tarefas/Agentes lado a lado. Em janelas baixas, tudo isso numa única linha, priorizando a lista de pastas e sessões.
   - O compositor se ajusta à altura disponível, inclusive com o teclado aberto: os agentes viram um seletor único e o campo mostra menos linhas. O botão de envio fica na linha do campo, sem invadir os controles. Em telas largas, todos os agentes ficam visíveis (com quebra de linha).
   - O painel Atividade da 0.7.4 foi **removido** por decisão da Direção: as operações já aparecem na conversa.
-- **Anexos (0.7.4r):** botão 📎 no compositor da nova tarefa e na resposta da conversa; seletor nativo de documentos com vários arquivos; cartões com nome, tipo e tamanho, removíveis um a um, preservados ao girar a tela.
+- **Iconografia (0.7.4r2):** ícones vetoriais próprios em Canvas (`ui/Icons.kt`), sem emojis como ícones de controles (ADR 38). Compositores com geometria explícita (`ComposerRow`): anexo, campo e envio em espaços independentes.
+- **Anexos (0.7.4r):** botão de anexo (clipe vetorial) no compositor da nova tarefa e na resposta da conversa; seletor nativo de documentos com vários arquivos; cartões com nome, tipo e tamanho, removíveis um a um, preservados ao girar a tela.
   - No envio, os arquivos são copiados em streaming para `~/attachments/<envio>/` (cópias com mais de 7 dias são apagadas) e referenciados explicitamente na mensagem para todos os agentes.
   - Entrega nativa: Claude, com bloco de imagem e `--add-dir`; OpenCode e Antigravity (ACP), com `resource_link` e bloco de imagem quando o agente declara suporte.
   - Codex: só a referência por caminho.

@@ -555,3 +555,65 @@ Em [QUOTAS.md](QUOTAS.md). Verificado: Claude (`rate_limit_event` nos logs reais
 - Instalação por cima da 0.7.4.
 
 Nada foi publicado; `_dev` não foi integrada a `master`.
+
+
+# Fase 12 — refinamento visual e correções de layout (v0.7.4r2)
+Reprovada na homologação visual da 0.7.4r; revisão corretiva, sem novas funções. Mantidos anexos, pastas, dois painéis, execução contínua, dados, credenciais e histórico. A Atividade continua removida; widget de cotas e autenticação do Codex fora do escopo.
+
+## Causas identificadas
+1. **Botão de envio invadido pelo campo (os dois compositores).** As linhas [anexo][campo][enviar] eram `LinearLayout` horizontais com `baselineAligned=true` (padrão) e `gravity=BOTTOM`. Os botões eram `TextView` com glifos (📎/↑), cuja linha de base difere da do `EditText`. Com o campo em várias linhas, o LinearLayout deslocava os botões pela diferença de descendentes: o envio saía de sua faixa e ficava parcialmente sob o campo. Margens de ajuste não resolviam isso.
+2. **Lista lateral no fundo do painel (horizontal).** O `ListView` **mede e posiciona cabeçalhos mesmo com `visibility = GONE`**. O convite "O que vamos construir?" (título, texto e 4 sugestões) é ocultado em telas largas, mas continuava reservando a sua altura acima das conversas. Os cartões iam para a região inferior e parte ficava inacessível. No modo vertical o convite também era um cabeçalho, mas a lista em geral rolava sob ele sem deixar isso tão evidente.
+3. **Iconografia.** Os controles usavam emojis e símbolos de fonte (📎 ↑ ⋯ ☰ ‹ › ✕ ✓ ! ＋ » ● ▾ ▸ ◆ ⚡ ◎ ⎇ $ ✎ ◧ ⌕ ◍ •). A aparência variava conforme a fonte do fabricante, e a espessura, o alinhamento e a cor eram inconsistentes.
+
+## Correções
+- **`ComposerRow`** (ViewGroup próprio) com a geometria pura `RowGeometry`:
+  - botões de tamanho fixo e quadrados (`EXACTLY b×b`);
+  - o campo recebe **exatamente** a largura restante;
+  - os três ficam ancorados à base da linha, sem baseline.
+  - Usado na nova tarefa (botões de 44 dp) e na resposta da sessão (40 dp).
+  - O botão de envio mantém o círculo com o gradiente da marca, agora com seta vetorial.
+- **Estado vazio fora do fluxo de GONE:**
+  - O cabeçalho agora é um contêiner (`emptyHost`) do qual o convite é inserido ou removido. Vazio, ele mede 0, então o primeiro cartão começa logo abaixo da busca e de "Pasta".
+  - A lista ocupa todo o espaço restante, com rolagem própria (`weight=1`).
+  - Ordem, expansão, arraste, menus e animações não foram alterados.
+  - A regra de exibição ficou em `Lists.showEmpty`.
+- **Ícones vetoriais próprios** (`ui/Icons.kt`): Canvas numa grade de 24, traço 2 com pontas arredondadas, cores da paleta.
+  - Clipe, enviar, voltar, menu, mais, fechar, mais/adicionar, chevron, pasta, busca, modelo, agente, esforço, modo (escudo), ramificação, ok/alerta, terminal, edição, arquivo/leitura, web, plano, ponto e logotipo.
+  - Aplicados em: compositores, cabeçalho da sessão, lista e pastas, barra lateral, chips, linhas de ferramentas, verificações da tela Agentes, menus (`Popover`), escolhas (`Modal`) e seletor de pastas.
+  - Mantidos: `FolderIcon` e `Avatar` (já vetoriais).
+  - O texto das mensagens, das respostas e dos arquivos não é alterado. A lista de anexos no balão do usuário é um indicador da interface e passou a usar o clipe vetorial; o texto digitado continua intacto.
+
+## Testes
+| Teste | Resultado |
+|---|---|
+| JVM `LayoutTest` (novo) | ✅ **24/24**. **Compositor:** sem sobreposição nem recorte em 240–1400 dp, nas densidades 1×/2×/2,75×/3×/3,5×; campo = espaço restante; botões 1:1; larguras degeneradas. **Lista:** regra do estado vazio e topo do 1º cartão. **Auditoria do código:** os dois compositores usam `ComposerRow`, nenhum cabeçalho com GONE, nenhum glifo como ícone de controle nas telas principais, nenhum 📎 na interface. |
+| JVM `FoldersTest` / `AdaptiveTest` / `AttachmentsTest` / `ModelSelectionTest` / `RepliesTest` | ✅ 38/38 · 31/31 · 21/21 · 18/18 · 7/7 |
+| `cargo test --release` | ✅ 15/15 (núcleo Rust sem alterações) |
+| Build no KeepOnGo | ✅ 6/6; 11 símbolos JNI |
+| Assinatura | ✅ certificado `b65f4252…669971` (chave original) |
+| Versão | 0.7.4r2, versionCode **179792290** (> 179792118) |
+| Tamanho | **7.397.970 bytes** (0.7.4r: 7.373.854 → +24 KB, principalmente o código dos ícones) |
+| SHA-256 (build = Download) | `bd8b423432f6c89ca7c82ecf46e6ad0557bb75da3e22e374a36a6697e1bf4e2f` |
+
+**Limite desta validação.** A compilação e os testes acima comprovam a geometria calculada e o código, não os pixels. Não foi possível renderizar telas dentro do sandbox do app: `app_process64` e `dalvikvm64` abortam.
+
+## Aguardando homologação manual (obrigatória)
+- **Compositores** (nova tarefa e sessão), na vertical e na horizontal:
+  - mensagem longa e várias linhas, até o limite de linhas;
+  - com cartões de anexos;
+  - com o teclado aberto.
+  - Conferir o envio inteiro, circular e com gradiente, e o clipe inteiro.
+- **Lista lateral na horizontal:**
+  - o 1º cartão logo abaixo da busca, com 0, 1 e muitas conversas;
+  - pastas abertas e fechadas;
+  - rolagem até o último cartão;
+  - alternar Tarefas ⇄ Agentes;
+  - arrastar e soltar, e os menus ⋯.
+- **Ícones:**
+  - nitidez nas densidades do aparelho;
+  - alinhamento dos ícones nos chips e menus;
+  - contraste no tema claro e no escuro.
+- **Modo vertical:** confirmar que nada mudou além dos ícones.
+- Instalação por cima da 0.7.4r.
+
+Nada foi publicado; `_dev` não foi integrada a `master`.

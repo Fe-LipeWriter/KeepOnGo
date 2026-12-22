@@ -16,13 +16,13 @@ import dev.keepongo.service.AgentService
  */
 class SessionScreen(private val a: MainActivity, private val key: String) : Screen {
     private sealed class Item {
-        data class User(val text: String) : Item()
+        data class User(val text: String, val files: String? = null) : Item()
         data class Note(val text: String, val color: Int) : Item()
         data class Msg(val text: String) : Item()
         /** Pedido de permissão: session = sessão que espera a resposta; live = o processo ainda aguarda. */
         data class Perm(val session: String, val reqId: String, val tool: String, val body: String, val resolved: String?, val live: Boolean) : Item()
         data class Thought(val text: String) : Item()
-        data class Tool(val title: String, val body: String, val ok: Boolean, val icon: String) : Item()
+        data class Tool(val title: String, val body: String, val ok: Boolean, val icon: Icon) : Item()
         data class Raw(val text: String, val err: Boolean) : Item()
     }
 
@@ -64,8 +64,8 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         set(v) { input.setText(v); input.setSelection(v.length) }
 
     /** "‹" volta à lista (celular); "☰" mostra/oculta a lista lateral (telas médias); oculto com três painéis. */
-    private val navBtn = a.text("‹", T.Display).apply {
-        gravity = Gravity.CENTER; background = a.touchable(null, 999f); contentDescription = "Voltar"
+    private val navBtn = IconView(a, Icon.BACK, Ui.p.text, 24).apply {
+        background = a.touchable(null, 999f); contentDescription = "Voltar"
     }
     /** Pasta do projeto e ramificação Git (lida do .git/HEAD; só aparece se existir). */
     private val place = a.text("", T.Caption, Ui.p.muted, lines = 1).apply { ellipsize = TextUtils.TruncateAt.MIDDLE }
@@ -78,8 +78,8 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
 
     fun setChrome(spec: PaneSpec) {
         when (spec.pane) {
-            Pane.COMPACT -> { navBtn.visibility = View.VISIBLE; navBtn.text = "‹"; navBtn.textSize = 28f; navBtn.contentDescription = "Voltar"; navBtn.onTap { a.closeConversation() } }
-            Pane.MEDIUM -> { navBtn.visibility = View.VISIBLE; navBtn.text = "☰"; navBtn.textSize = 20f; navBtn.contentDescription = "Lista de conversas"; navBtn.onTap { a.toggleSidebar() } }
+            Pane.COMPACT -> { navBtn.visibility = View.VISIBLE; navBtn.icon = Icon.BACK; navBtn.contentDescription = "Voltar"; navBtn.onTap { a.closeConversation() } }
+            Pane.MEDIUM -> { navBtn.visibility = View.VISIBLE; navBtn.icon = Icon.MENU; navBtn.contentDescription = "Lista de conversas"; navBtn.onTap { a.toggleSidebar() } }
             Pane.EXPANDED -> navBtn.visibility = View.GONE
         }
     }
@@ -104,8 +104,8 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             addView(navBtn, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
             addView(avatarBox, lp(WRAP).margins(l = a.dp(2), r = a.dp(10)))
             addView(a.vbox().apply { addView(name); addView(status, lp().margins(t = a.dp(2))); addView(place, lp().margins(t = a.dp(2))) }, lp(0, WRAP, 1f))
-            addView(a.text("⋯", T.Title, Ui.p.muted).apply {
-                gravity = Gravity.CENTER; background = a.touchable(null, 999f)
+            addView(IconView(a, Icon.MORE, Ui.p.muted, 20).apply {
+                background = a.touchable(null, 999f); contentDescription = "Mais opções"
                 onTap { moreMenu(this) }
             }, LinearLayout.LayoutParams(a.dp(40), a.dp(40)))
             addView(action, lp(WRAP).margins(l = a.dp(4)))
@@ -137,7 +137,8 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         config.text = configLine(last)
         val now = System.currentTimeMillis()
         if (now - branchAt > 5000) { branchAt = now; branch = runCatching { GitInfo.branch(last.cwd) }.getOrNull() }
-        place.text = "▸ " + last.cwd.replace(Runtime.HOME, "~") + (branch?.let { "  ·  ⎇ $it" } ?: "")
+        if (place.compoundDrawablesRelative[0] == null) place.leadingIcon(Icon.FOLDER, Ui.p.muted, 12, 4)
+        place.text = android.text.TextUtils.concat(last.cwd.replace(Runtime.HOME, "~"), *(branch?.let { arrayOf("  ·  ", place.iconSpan(Icon.BRANCH, Ui.p.muted), " $it") } ?: emptyArray<CharSequence>()))
         status.text = label + " · " + ago(last.lastEventMs) + (if (chain.sumOf { it.tokens } > 0) " · ${fmtTokens(chain.sumOf { it.tokens })} tokens" else "")
         status.setTextColor(color)
         bar.visibility = if (last.status == Status.RUNNING) View.VISIBLE else View.INVISIBLE
@@ -220,15 +221,17 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             nextEffort.onTap { target?.let { Pickers.pickEffort(a, nextEffort, it, done = { update() }) } }
             nextMode.onTap { modeMenu(nextMode) }
         }
-        nextModel.text = "◆ " + Pickers.modelLabel(a, t)
-        nextMode.text = "◎ " + Pickers.modeLabel(Pickers.convMode(a, key, last))
-        nextMode.setTextColor(if (Pickers.convMode(a, key, last) == "auto") Ui.p.warn else Ui.p.muted)
+        nextModel.text = Pickers.modelLabel(a, t)
+        nextMode.text = Pickers.modeLabel(Pickers.convMode(a, key, last))
+        val mcol = if (Pickers.convMode(a, key, last) == "auto") Ui.p.warn else Ui.p.muted
+        nextMode.setTextColor(mcol); nextMode.leadingIcon(Icon.SHIELD, mcol, 14, 5)
         val ec = Pickers.effortChip(a, t)
         nextEffort.visibility = if (ec == null) View.GONE else View.VISIBLE
-        nextEffort.text = "⚡ " + (ec ?: "")
+        nextEffort.text = ec ?: ""
         val changed = t.changed(a)
         val col = if (changed) Ui.p.accent else Ui.p.muted
         nextModel.setTextColor(col); nextEffort.setTextColor(col)
+        nextModel.leadingIcon(Icon.MODEL, col, 14, 5); nextEffort.leadingIcon(Icon.EFFORT, col, 14, 5)
         val running = last.status == Status.RUNNING || last.status == Status.WAITING_YOU
         nextLabel.text = if (running) "Ajustes:" else "Próxima mensagem:"
         // Sempre acessíveis (roláveis); com a tarefa em execução, modelo/esforço valem na próxima mensagem e o modo ao vivo.
@@ -244,7 +247,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     /** Conversa em texto (Markdown simples): pedidos, respostas completas e ações. */
     private fun transcript(): String = buildString {
         for (i in buildItems()) when (i) {
-            is Item.User -> append("## Você\n").append(i.text).append("\n\n")
+            is Item.User -> append("## Você\n").append(i.text).append(i.files?.let { "\n\nAnexos: $it" } ?: "").append("\n\n")
             is Item.Msg -> append("## ").append(Agents.name(chain.lastOrNull()?.agent ?: "")).append("\n").append(i.text).append("\n\n")
             is Item.Tool -> append("- ").append(i.title).append(": `").append(i.body.replace('\n', ' ')).append("`\n")
             is Item.Perm -> append("- Permissão (").append(i.resolved ?: "pendente").append("): ").append(i.body).append("\n")
@@ -287,7 +290,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         for ((i, s) in chain.withIndex()) {
             val auto = s.prompt.startsWith("A execução anterior foi interrompida")
             if (auto) out += Item.Note("↻ Retomada automaticamente após interrupção", Ui.p.warn)
-            else out += Item.User(s.prompt + if (s.attachments.isEmpty()) "" else "\n\n📎 " + s.attachments.joinToString(" · "))
+            else out += Item.User(s.prompt, s.attachments.takeIf { it.isNotEmpty() }?.joinToString(" · "))
             var lastMsg: String? = null
             for (c in s.cards) when (c.kind) {
                 "message" -> if (c.body.isNotBlank()) { out += Item.Msg(c.body.trim()); lastMsg = c.body.trim() }
@@ -295,7 +298,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                 "summary" -> if (c.body.isNotBlank() && !Replies.isEcho(c.body, lastMsg)) out += Item.Msg(c.body.trim())
                 "thinking" -> if (c.body.isNotBlank()) out += Item.Thought(c.body.trim())
                 "tool" -> out += Item.Tool(toolTitle(c.title), c.body, c.ok, toolIcon(c.title))
-                "file" -> out += Item.Tool("Arquivo ${verb(c.title)}", c.body.substringAfterLast('/'), true, "✎")
+                "file" -> out += Item.Tool("Arquivo ${verb(c.title)}", c.body.substringAfterLast('/'), true, Icon.EDIT)
                 "mode" -> out += Item.Note("◎ Permissões: ${Pickers.modeLabel(c.body)}", Ui.p.muted)
                 "permission" -> out += Item.Perm(s.id, c.reqId ?: "", c.title, c.body, c.resolved,
                     s.status == Status.RUNNING || s.status == Status.WAITING_YOU)
@@ -312,13 +315,14 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     }
 
     private fun toolIcon(t: String) = when (t.lowercase()) {
-        "bash", "shell", "command" -> "$"
-        "edit", "write", "multiedit", "patch", "replace", "write_file" -> "✎"
-        "read", "read_file", "view" -> "◧"
-        "grep", "glob", "search", "find", "list", "ls", "codebase_search", "search_file_content" -> "⌕"
-        "webfetch", "websearch", "fetch", "web_fetch", "google_web_search" -> "◍"
-        "task", "agent" -> "◆"
-        else -> "•"
+        "bash", "shell", "command" -> Icon.TERMINAL
+        "edit", "write", "multiedit", "patch", "replace", "write_file" -> Icon.EDIT
+        "read", "read_file", "view" -> Icon.READ
+        "grep", "glob", "search", "find", "list", "ls", "codebase_search", "search_file_content" -> Icon.SEARCH
+        "webfetch", "websearch", "fetch", "web_fetch", "google_web_search" -> Icon.GLOBE
+        "task", "agent" -> Icon.AGENT
+        "todowrite", "plan", "update_plan" -> Icon.PLAN
+        else -> Icon.DOT
     }
 
     private fun toolTitle(t: String) = when (t.lowercase()) {
@@ -335,21 +339,17 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         else -> t
     }
 
-    private fun replyBar() = a.hbox(6, 6).apply {
-        background = a.shape(Ui.p.surface, 26f, Ui.p.outline)
-        gravity = Gravity.BOTTOM
-        addView(attach.button(40), LinearLayout.LayoutParams(a.dp(40), a.dp(40)))
+    private fun replyBar(): View {
         input.apply {
             setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text); textSize = 15f; background = null
             setPadding(a.dp(6), a.dp(10), a.dp(6), a.dp(10)); maxLines = 5
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         }
-        addView(input, lp(0, WRAP, 1f))
-        sendBtn = a.text("↑", T.Title, Ui.p.onAccent).apply {
-            gravity = Gravity.CENTER; background = a.touchable(a.gradient(), 999f); contentDescription = "Enviar"
-            onTap(haptic = true) { reply() }
+        sendBtn = a.sendButton { reply() }
+        return ComposerRow(a, attach.button(40), input, sendBtn, 40, 6).apply {
+            background = a.shape(Ui.p.surface, 26f, Ui.p.outline)
+            setPadding(a.dp(6), a.dp(6), a.dp(6), a.dp(6))
         }
-        addView(sendBtn, LinearLayout.LayoutParams(a.dp(40), a.dp(40)).margins(l = a.dp(4)))
     }
 
     /** Continua a mesma sessão do agente (contexto preservado). */
@@ -390,7 +390,11 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                     background = a.shape(Ui.p.tint(Ui.p.accent, 0x2A), 18f)
                     setTextIsSelectable(true)
                 }, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.END))
-            }).also { v -> (v.getChildAt(0) as TextView).text = it.text }
+            }).also { v ->
+                // O texto do usuário é exibido intacto; a lista de anexos é um indicador da interface (ícone vetorial)
+                val tv = v.getChildAt(0) as TextView
+                tv.text = if (it.files == null) it.text else android.text.TextUtils.concat(it.text, "\n\n", tv.iconSpan(Icon.ATTACH, Ui.p.muted, 14), " ", it.files)
+            }
 
             is Item.Note -> (convert as? TextView ?: a.text("", T.Caption).apply {
                 gravity = Gravity.CENTER; setPadding(a.dp(8), a.dp(10), a.dp(8), a.dp(10))
@@ -451,7 +455,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                 val row = convert as? FrameLayout ?: a.hbox(12, 9).apply {
                     background = a.shape(Ui.p.surface, 14f, if (Ui.p.dark) null else Ui.p.outline)
                     gravity = Gravity.TOP
-                    addView(a.text("", T.Label).apply { gravity = Gravity.CENTER; typeface = Ui.mono }, LinearLayout.LayoutParams(a.dp(22), WRAP))
+                    addView(IconView(a, Icon.DOT, Ui.p.accent, 16), LinearLayout.LayoutParams(a.dp(22), a.dp(20)))
                     addView(a.vbox().apply {
                         addView(a.text("", T.Caption, Ui.p.muted))
                         addView(a.text("", T.Code, Ui.p.text, lines = 3), lp().margins(t = a.dp(2)))
@@ -459,7 +463,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
                     addView(View(a).apply { background = a.shape(Ui.p.success, 999f) }, LinearLayout.LayoutParams(a.dp(7), a.dp(7)).margins(t = a.dp(5)))
                 }.let { r -> FrameLayout(a).apply { setPadding(0, a.dp(3), 0, a.dp(3)); addView(r) } }
                 val inner = row.getChildAt(0) as LinearLayout
-                (inner.getChildAt(0) as TextView).apply { text = it.icon; setTextColor(if (it.ok) Ui.p.accent else Ui.p.danger) }
+                (inner.getChildAt(0) as IconView).apply { icon = it.icon; color = if (it.ok) Ui.p.accent else Ui.p.danger }
                 val col = inner.getChildAt(1) as LinearLayout
                 (col.getChildAt(0) as TextView).text = it.title
                 (col.getChildAt(1) as TextView).text = it.body

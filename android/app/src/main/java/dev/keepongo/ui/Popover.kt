@@ -42,17 +42,17 @@ class Popover(private val a: MainActivity, private val anchor: View) {
      * Toque: fecha com animação e só então executa a ação.
      */
     fun item(title: String, sub: String? = null, selected: Boolean = false, tone: Int = Ui.p.text,
-             trailing: String? = null, enabled: Boolean = true, f: () -> Unit) = apply {
+             trailing: String? = null, enabled: Boolean = true, icon: Icon? = null, f: () -> Unit) = apply {
         list.addView(a.hbox(12, 9).apply {
             background = a.touchable(if (selected) a.shape(Ui.p.tint(Ui.p.accent, 0x1C), 12f) else null, 12f)
             minimumHeight = a.dp(44)
             addView(a.vbox().apply {
-                addView(a.text(title, T.Body, if (enabled) tone else Ui.p.muted).apply { if (selected) typeface = Ui.medium })
+                addView(a.text(title, T.Body, if (enabled) tone else Ui.p.muted).apply { if (selected) typeface = Ui.medium; icon?.let { leadingIcon(it, tone, 16, 10) } })
                 if (sub != null) addView(a.text(sub, T.Caption, Ui.p.muted, lines = 3), lp().margins(t = a.dp(2)))
             }, lp(0, WRAP, 1f))
             if (trailing != null) addView(a.text(trailing, T.Caption, Ui.p.muted), lp(WRAP).margins(l = a.dp(8)))
-            addView(a.text(if (selected) "✓" else "", T.Label, Ui.p.accent).apply { gravity = Gravity.END },
-                LinearLayout.LayoutParams(a.dp(20), WRAP).margins(l = a.dp(6)))
+            addView(IconView(a, Icon.CHECK, Ui.p.accent, 16).apply { visibility = if (selected) View.VISIBLE else View.INVISIBLE },
+                LinearLayout.LayoutParams(a.dp(20), a.dp(20)).margins(l = a.dp(6)))
             if (enabled) onTap(haptic = true) { close(f) } else alpha = 0.6f
         })
     }

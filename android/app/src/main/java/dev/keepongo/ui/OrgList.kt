@@ -156,14 +156,14 @@ class OrgList(private val a: MainActivity, private val onConvMenu: (View, String
     }
 
     /** Botão ⋯ no canto direito (o pressionar e segurar agora é reservado ao arraste). */
-    private fun dots(f: (View) -> Unit) = a.text("⋯", T.Title, Ui.p.muted).apply {
-        gravity = Gravity.CENTER; background = a.touchable(null, 999f)
+    private fun dots(f: (View) -> Unit) = IconView(a, Icon.MORE, Ui.p.muted, 18).apply {
+        background = a.touchable(null, 999f)
         contentDescription = "Mais opções"
         setOnClickListener { v -> f(v) }
     }
 
     private inner class FoldHolder {
-        val chevron = a.text("›", T.Title, Ui.p.muted).apply { gravity = Gravity.CENTER }
+        val chevron = IconView(a, Icon.CHEVRON, Ui.p.muted, 16)
         val icon = FolderIcon(a, 34)
         val name = a.text("", T.Body, lines = 1).apply { typeface = Ui.medium }
         val meta = a.text("", T.Caption, Ui.p.muted, lines = 1)
@@ -173,7 +173,7 @@ class OrgList(private val a: MainActivity, private val onConvMenu: (View, String
         val card = a.hbox(12, 12).apply {
             gravity = Gravity.CENTER_VERTICAL
             background = a.touchable(a.shape(Ui.p.surface, 20f, if (Ui.p.dark) null else Ui.p.outline))
-            addView(chevron, LinearLayout.LayoutParams(a.dp(18), WRAP))
+            addView(chevron, LinearLayout.LayoutParams(a.dp(18), a.dp(18)))
             addView(icon, lp(WRAP).margins(l = a.dp(4)))
             addView(a.vbox().apply { addView(name); addView(meta, lp().margins(t = a.dp(3))) }, lp(0, WRAP, 1f).margins(l = a.dp(12), r = a.dp(4)))
             addView(more, LinearLayout.LayoutParams(a.dp(36), a.dp(36)))

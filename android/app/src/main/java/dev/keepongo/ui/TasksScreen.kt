@@ -49,6 +49,13 @@ class TasksScreen(private val a: MainActivity) : Screen {
     /** Anexos da nova tarefa. */
     val attach = AttachBar(a, "task")
     private val bannerHost = FrameLayout(a)
+    /**
+     * Contêiner do estado vazio (0.7.4r2). O ListView mede e posiciona cabeçalhos mesmo com visibility=GONE:
+     * o convite oculto (título + 4 sugestões) reservava centenas de dp acima das conversas e, na lista lateral
+     * do modo horizontal, empurrava os cartões para a parte inferior. Agora o conteúdo é inserido/removido
+     * deste contêiner, que fica com altura 0 quando vazio.
+     */
+    private val emptyHost = FrameLayout(a)
     private var tight = false
     private val fitListener = View.OnLayoutChangeListener { v, _, top, _, bottom, _, oTop, _, oBottom ->
         if (bottom - top != oBottom - oTop) v.post { fitTo(v.height) }
@@ -99,7 +106,8 @@ class TasksScreen(private val a: MainActivity) : Screen {
                     override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
                 })
             }, lp(0, WRAP, 1f))
-            addView(a.text("＋ Pasta", T.Label, Ui.p.accent).apply {
+            addView(a.text("Pasta", T.Label, Ui.p.accent).apply {
+                leadingIcon(Icon.PLUS, Ui.p.accent, 14, 4)
                 gravity = Gravity.CENTER; setPadding(a.dp(12), a.dp(9), a.dp(12), a.dp(9))
                 background = a.touchable(a.shape(Ui.p.tint(Ui.p.accent, 0x16), 999f, Ui.p.tint(Ui.p.accent, 0x44)), 999f)
                 contentDescription = "Nova pasta"
@@ -108,7 +116,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
         }
         bannerHost.addView(banners)
         org.addHeader(bannerHost)
-        org.addHeader(empty)
+        org.addHeader(emptyHost)
     }
 
     /** Celular (uma coluna): cabeçalho, busca, lista e compositor. */
@@ -178,7 +186,9 @@ class TasksScreen(private val a: MainActivity) : Screen {
     private fun updateEmptyState() {
         val none = org.isEmpty
         // Em telas largas o convite "O que vamos construir?" fica na área central (newTaskPane)
-        empty.visibility = if (none && !(wide && search.text.isEmpty())) View.VISIBLE else View.GONE
+        val show = Lists.showEmpty(none, wide, search.text.isEmpty())
+        if (show && empty.parent == null) emptyHost.addView(empty)
+        else if (!show && empty.parent != null) emptyHost.removeView(empty)
         when {
             search.text.isNotBlank() -> { emptyTitle.text = "Nada encontrado"; emptyBody.text = "Nenhuma conversa corresponde à busca."; emptySuggestions.visibility = View.GONE }
             else -> {
@@ -285,7 +295,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
     // ───────────── compositor ─────────────
 
     /**
-     * Compositor: agentes; anexos; [📎][campo][↑] numa linha (o envio nunca invade os controles);
+     * Compositor: agentes; anexos; [anexo][campo][enviar] numa linha (o envio nunca invade os controles);
      * pasta, modelo, esforço e permissões numa faixa rolável própria abaixo.
      */
     private fun composer() = a.vbox(12, 8).apply {
@@ -300,17 +310,8 @@ class TasksScreen(private val a: MainActivity) : Screen {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
         }
-        addView(a.hbox().apply {
-            gravity = Gravity.BOTTOM
-            addView(attach.button(40), LinearLayout.LayoutParams(a.dp(40), a.dp(44)))
-            addView(input, lp(0, WRAP, 1f).margins(l = a.dp(2), r = a.dp(6)))
-            sendBtn = a.text("↑", T.Title, Ui.p.onAccent).apply {
-                gravity = Gravity.CENTER; contentDescription = "Enviar"
-                background = a.touchable(a.gradient(), 999f)
-                onTap(haptic = true) { send() }
-            }
-            addView(sendBtn, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
-        }, lp().margins(t = a.dp(4)))
+        sendBtn = a.sendButton { send() }
+        addView(ComposerRow(a, attach.button(44), input, sendBtn, 44, 6), lp().margins(t = a.dp(4)))
         addView(HorizontalScrollView(a).apply {
             isHorizontalScrollBarEnabled = false
             addView(a.hbox().apply {
@@ -352,7 +353,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
         val chips: ViewGroup = if (wide) chipsFlow else chipsLine
         chipsLine.removeAllViews(); chipsFlow.removeAllViews()
         val sel = selectedAgent()
-        agentChip.text = "● " + (sel?.let { Agents.name(it) } ?: "Agente") + " ▾"
+        agentChip.text = sel?.let { Agents.name(it) } ?: "Agente"; agentChip.leadingIcon(Icon.AGENT, Ui.p.accent, 14, 5)
         sel?.let { Agents.get(it) }?.let { agentChip.setTextColor(it.color) }
         for (spec in Agents.ALL) {
             val ready = Agents.ready(a, spec.id)
@@ -367,20 +368,21 @@ class TasksScreen(private val a: MainActivity) : Screen {
             }, if (wide) ViewGroup.MarginLayoutParams(WRAP, WRAP) else lp(WRAP).margins(r = a.dp(6)))
         }
         val repo = prefs.getString("cwd", Runtime.projectsDir().path)!!
-        folder.text = "▸ " + (if (repo == Runtime.projectsDir().path) "projects" else File(repo).name)
-        modelChip.text = "◆ " + (sel?.let { Pickers.modelLabel(a, it) } ?: "Modelo")
+        folder.leadingIcon(Icon.FOLDER, Ui.p.muted, 14, 5); folder.text = (if (repo == Runtime.projectsDir().path) "projects" else File(repo).name)
+        modelChip.leadingIcon(Icon.MODEL, Ui.p.muted, 14, 5); modelChip.text = (sel?.let { Pickers.modelLabel(a, it) } ?: "Modelo")
         // Esforço só aparece se o modelo escolhido declara níveis ou tem esforço no id
         val ec = sel?.let { Pickers.effortChip(a, it) }
         effortChip.visibility = if (ec == null) View.GONE else View.VISIBLE
-        effortChip.text = "⚡ " + (ec ?: "")
+        effortChip.leadingIcon(Icon.EFFORT, Ui.p.muted, 14, 5); effortChip.text = ec ?: ""
         // Catálogo vencido: atualiza em segundo plano, sem travar a interface
         if (sel != null && Catalog.stale(a, sel) && refreshing.add(sel)) Thread {
             Catalog.refresh(a, sel)
             a.runOnUiThread { refreshing.remove(sel); updateComposer() }
         }.start()
         val m = Pickers.mode(a)
-        modeChip.text = when (m) { "ask" -> "◎ Perguntar"; "edits" -> "◎ Edições livres"; else -> "◎ Autonomia" }
-        modeChip.setTextColor(if (m == "auto") Ui.p.warn else Ui.p.muted)
+        modeChip.text = when (m) { "ask" -> "Perguntar"; "edits" -> "Edições livres"; else -> "Autonomia" }
+        val mc = if (m == "auto") Ui.p.warn else Ui.p.muted
+        modeChip.setTextColor(mc); modeChip.leadingIcon(Icon.SHIELD, mc, 14, 5)
     }
 
     private fun send() {

@@ -25,7 +25,7 @@ import android.widget.TextView
  * Substituem os diálogos legados de renomear/criar pastas e campos de texto do app.
  */
 object Modal {
-    data class Choice(val label: String, val sub: String? = null, val selected: Boolean = false, val tone: Int? = null)
+    data class Choice(val label: String, val sub: String? = null, val selected: Boolean = false, val tone: Int? = null, val icon: Icon? = null)
 
     private fun base(a: MainActivity, card: View): Dialog {
         val d = Dialog(a)
@@ -156,7 +156,7 @@ object Modal {
             val row = a.vbox(12, 10).apply {
                 minimumHeight = a.dp(44)
                 background = a.touchable(if (c.selected) a.shape(Ui.p.tint(Ui.p.accent, 0x1C), 14f) else null, 14f)
-                addView(a.text(c.label, T.Body, c.tone ?: Ui.p.text).apply { if (c.selected) typeface = Ui.medium })
+                addView(a.text(c.label, T.Body, c.tone ?: Ui.p.text).apply { if (c.selected) typeface = Ui.medium; c.icon?.let { leadingIcon(it, c.tone ?: Ui.p.muted, 16, 10) } })
                 if (!c.sub.isNullOrBlank()) addView(a.text(c.sub, T.Caption, Ui.p.muted, lines = 2), lp().margins(t = a.dp(2)))
                 onTap(haptic = true) { dismissThen { onPick(i) } }
             }

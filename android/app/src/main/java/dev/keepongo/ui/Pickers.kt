@@ -263,11 +263,11 @@ object Pickers {
         }
         val subs = start.listFiles { f -> f.isDirectory && !f.name.startsWith(".") }?.sortedBy { it.name.lowercase() } ?: emptyList()
         val choices = mutableListOf(
-            Modal.Choice("✓ Usar esta pasta", start.path.replace(Runtime.HOME, "~").replace(Runtime.SHARED, "Armazenamento")),
-            Modal.Choice("↑ Voltar"),
-            Modal.Choice("＋ Nova pasta aqui"),
+            Modal.Choice("Usar esta pasta", icon = Icon.CHECK, tone = null, sub = start.path.replace(Runtime.HOME, "~").replace(Runtime.SHARED, "Armazenamento")),
+            Modal.Choice("Voltar", icon = Icon.BACK),
+            Modal.Choice("Nova pasta aqui", icon = Icon.PLUS),
         )
-        subs.forEach { choices += Modal.Choice("▸ ${it.name}") }
+        subs.forEach { choices += Modal.Choice(it.name, icon = Icon.FOLDER) }
         Modal.choose(a, start.path.replace(Runtime.HOME, "~").replace(Runtime.SHARED, "Armazenamento"),
             "Escolha uma pasta ou crie uma nova", choices) { i ->
             when (i) {

@@ -220,23 +220,24 @@ class MainActivity : Activity() {
                 addView(t, lp(0, WRAP, 1f))
             }
         }
-        val newTask = text(if (low) "＋" else "＋ Nova", T.Label, Ui.p.onAccent).apply {
+        val newTask = text(if (low) "" else "Nova", T.Label, Ui.p.onAccent).apply {
+            leadingIcon(Icon.PLUS, Ui.p.onAccent, 16, if (low) 0 else 6)
             gravity = Gravity.CENTER; minHeight = dp(40); minWidth = dp(40)
-            setPadding(dp(if (low) 0 else 14), 0, dp(if (low) 0 else 14), 0)
+            setPadding(dp(if (low) 12 else 14), 0, dp(if (low) 12 else 14), 0)
             background = touchable(gradient(999f), 999f); contentDescription = "Nova tarefa"
             onTap(haptic = true) { session = null; tab = 0; show(); tasks.input.requestFocus() }
         }
         if (low) {
             sidebar.addView(hbox(10, 6).apply {
                 gravity = Gravity.CENTER_VERTICAL
-                addView(text("»", T.Title, Ui.p.accent).apply { contentDescription = "KeepOnGo" }, lp(WRAP).margins(r = dp(8)))
+                addView(IconView(this@MainActivity, Icon.LOGO, Ui.p.accent, 22).apply { contentDescription = "KeepOnGo" }, LinearLayout.LayoutParams(dp(28), dp(28)).margins(r = dp(8)))
                 addView(segmented, lp(0, WRAP, 1f))
                 addView(newTask, lp(WRAP).margins(l = dp(8)))
             })
         } else {
             sidebar.addView(hbox(14, 8).apply {
                 gravity = Gravity.CENTER_VERTICAL
-                addView(text("»", T.Title, Ui.p.accent))
+                addView(IconView(this@MainActivity, Icon.LOGO, Ui.p.accent, 22), LinearLayout.LayoutParams(dp(28), dp(28)))
                 addView(text("KeepOnGo", T.Headline), lp(0, WRAP, 1f).margins(l = dp(6)))
                 addView(newTask, lp(WRAP))
             })

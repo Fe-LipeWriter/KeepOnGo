@@ -66,7 +66,7 @@ object FoldersUI {
             }
         }
         pop.divider()
-        pop.item("＋ Nova pasta…", tone = Ui.p.accent) {
+        pop.item("Nova pasta…", icon = Icon.PLUS, tone = Ui.p.accent) {
             a.window.decorView.postDelayed({
                 Modal.input(a, "Nova pasta", "A conversa será movida para a nova pasta.",
                     hint = "Nome da pasta", confirmLabel = "Criar e mover") { name ->

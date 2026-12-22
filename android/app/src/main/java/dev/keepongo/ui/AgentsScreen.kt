@@ -103,10 +103,10 @@ class AgentsScreen(private val a: MainActivity) : Screen {
                 }
                 else -> {
                     state.text = "Conectado · pronto para trabalhar"; state.setTextColor(Ui.p.success)
-                    actions.addView(a.text("⋯", T.Title, Ui.p.muted).apply {
-                        setPadding(a.dp(12), a.dp(4), a.dp(12), a.dp(4)); background = a.touchable(null, 999f)
+                    actions.addView(IconView(a, Icon.MORE, Ui.p.muted, 20).apply {
+                        background = a.touchable(null, 999f); contentDescription = "Mais opções"
                         onTap { menu(this, spec) }
-                    })
+                    }, LinearLayout.LayoutParams(a.dp(44), a.dp(36)))
                 }
             }
             val err = Bootstrap.lastError
@@ -156,8 +156,7 @@ class AgentsScreen(private val a: MainActivity) : Screen {
 
     private fun check(title: String, sub: String, ok: Boolean, action: String?, toggle: ((Boolean) -> Unit)? = null, f: () -> Unit = {}) =
         a.hbox().apply {
-            addView(a.text(if (ok) "✓" else "!", T.Headline, if (ok) Ui.p.success else Ui.p.warn).apply {
-                gravity = android.view.Gravity.CENTER
+            addView(IconView(a, if (ok) Icon.CHECK else Icon.ALERT, if (ok) Ui.p.success else Ui.p.warn, 18).apply {
                 background = a.shape(Ui.p.tint(if (ok) Ui.p.success else Ui.p.warn, 0x22), 999f)
             }, LinearLayout.LayoutParams(a.dp(32), a.dp(32)))
             addView(a.vbox().apply {

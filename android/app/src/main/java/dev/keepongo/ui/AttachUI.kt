@@ -15,7 +15,7 @@ import dev.keepongo.core.Runtime
 import java.io.File
 
 /**
- * Anexos do compositor (0.7.4r): botão 📎 discreto + cartões com nome, tipo, tamanho e ✕.
+ * Anexos do compositor (0.7.4r): botão de clipe (vetorial) + cartões com nome, tipo, tamanho e remover.
  * Antes do envio só existem URIs com permissão de leitura; nada é copiado nem enviado.
  */
 class AttachBar(private val a: MainActivity, private val target: String) {
@@ -27,12 +27,11 @@ class AttachBar(private val a: MainActivity, private val target: String) {
         addView(row); visibility = View.GONE
     }
 
-    /** Botão 📎 (abre o seletor de documentos do Android, várias seleções). */
-    fun button(sizeDp: Int = 40) = a.text("📎", T.Title, Ui.p.muted).apply {
-        gravity = Gravity.CENTER; contentDescription = "Anexar arquivos"
+    /** Botão de anexo (abre o seletor de documentos do Android, várias seleções). */
+    fun button(sizeDp: Int = 40): View = IconView(a, Icon.ATTACH, Ui.p.muted, 22).apply {
+        contentDescription = "Anexar arquivos"
         background = a.touchable(null, 999f)
         onTap { a.pickFiles(target) }
-        layoutParams = LinearLayout.LayoutParams(a.dp(sizeDp), a.dp(sizeDp))
     }
 
     fun add(list: List<Attachment>) {
@@ -58,8 +57,8 @@ class AttachBar(private val a: MainActivity, private val target: String) {
                 addView(a.text(x.name, T.Label, lines = 1).apply { maxWidth = a.dp(180); ellipsize = android.text.TextUtils.TruncateAt.MIDDLE })
                 addView(a.text(Attachments.kind(x.mime, x.name) + " · " + Attachments.human(x.size), T.Caption, Ui.p.muted, lines = 1))
             })
-            addView(a.text("✕", T.Label, Ui.p.muted).apply {
-                gravity = Gravity.CENTER; contentDescription = "Remover ${x.name}"
+            addView(IconView(a, Icon.CLOSE, Ui.p.muted, 14).apply {
+                contentDescription = "Remover ${x.name}"
                 background = a.touchable(null, 999f)
                 onTap { FileStage.release(a, listOf(x)); items.remove(x); render(); onChange() }
             }, LinearLayout.LayoutParams(a.dp(32), a.dp(32)).margins(l = a.dp(4)))
