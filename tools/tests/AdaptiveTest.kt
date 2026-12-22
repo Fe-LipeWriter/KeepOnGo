@@ -1,5 +1,5 @@
 // Testes da interface adaptativa (0.7.4), na JVM, sem Android.
-// uso: kotlinc tools/tests/AdaptiveTest.kt android/app/src/main/java/dev/keepongo/core/{Adaptive,Model}.kt -include-runtime -d /tmp/ad.jar
+// uso: kotlinc tools/tests/AdaptiveTest.kt android/app/src/main/java/dev/keepongo/core/{Adaptive,Model,Attachments}.kt -include-runtime -d /tmp/ad.jar
 import dev.keepongo.core.*
 
 var fails = 0
@@ -18,10 +18,17 @@ fun main() {
     check("dobrável aberto (841x900) → médio", Adaptive.select(841, 900).pane == Pane.MEDIUM)
     for (w in 600..2000 step 7) {
         val s = Adaptive.select(w, 800)
-        val center = w - s.sidebarDp - (if (s.activityInline) s.activityDp else 0)
-        if (center < 340) { check("conversa >= 340 dp em $w", false); break }
+        if (w - s.sidebarDp < 340) { check("conversa >= 340 dp em $w", false); break }
     }
-    check("conversa sempre >= 340 dp (600..2000 dp)", true)
+    check("conversa sempre >= 340 dp (600..2000 dp), dois painéis", true)
+    // Janelas baixas (celular deitado, teclado aberto): cabeçalhos condensados e compositor ajustado
+    check("celular deitado é janela baixa", Adaptive.select(891, 411).lowHeight && Adaptive.select(640, 360).lowHeight)
+    check("tablet não é janela baixa", !Adaptive.select(1280, 800).lowHeight && !Adaptive.select(800, 1280).lowHeight)
+    check("celular em pé não é janela baixa", !Adaptive.select(411, 891).lowHeight)
+    check("lista lateral cabe com folga em 600 dp", Adaptive.select(600, 360).sidebarDp in 220..260)
+    check("compositor condensado com teclado (deitado: ~160 dp livres)", Adaptive.tightComposer(160) && Adaptive.inputLines(160) == 2)
+    check("compositor completo com altura folgada", !Adaptive.tightComposer(700) && Adaptive.inputLines(700) == 6)
+    check("linhas do campo nunca diminuem com mais altura", (100..1200 step 10).zipWithNext().all { (x, y) -> Adaptive.inputLines(x) <= Adaptive.inputLines(y) })
 
     // Fabricantes: instrução específica só para o aparelho identificado
     check("Xiaomi recebe instrução Xiaomi", VendorTips.forDevice("Xiaomi").vendor == "Xiaomi")
@@ -35,34 +42,23 @@ fun main() {
     check("nenhum outro fabricante vê instruções da Xiaomi", true)
     check("genérica não cita fabricante", listOf("Xiaomi", "Samsung", "Huawei", "MIUI").none { VendorTips.GENERIC.contains(it) })
 
-    // Atividade: só eventos reais, mais recentes primeiro
-    val s = Session("s1", "claude", "p", "/x", 1000, status = Status.WAITING_YOU, cards = listOf(
-        Card("tool", "Bash", "cargo test", ts = 2000), Card("file", "edit", "/x/a/SessionScreen.kt", ts = 3000),
-        Card("file", "edit", "/x/a/SessionScreen.kt", ts = 3500), Card("permission", "bash", "rm -rf build", reqId = "1", ts = 4000),
-        Card("message", "", "oi", ts = 4100)))
-    val t = ActivityLog.timeline(listOf(s))
-    check("linha do tempo com eventos reais", t.map { it.title } == listOf("Permissão solicitada", "Arquivo editado", "Arquivo editado", "Comando executado", "Agente iniciado"))
-    check("permissão pendente marcada", t.first().state == ActivityEntry.State.PENDING)
-    check("mensagens não entram na atividade", t.none { it.detail == "oi" })
-    check("arquivos alterados sem repetição", ActivityLog.changedFiles(listOf(s)) == listOf("/x/a/SessionScreen.kt"))
-    check("sem eventos → só o início", ActivityLog.timeline(listOf(Session("s2", "codex", "p", "/x", 5))).size == 1)
-
     // Branch Git real (lido do .git/HEAD), inclusive em subpastas e worktrees
     val tmp = kotlin.io.path.createTempDirectory("kogtest").toFile()
     java.io.File(tmp, "repo/.git").mkdirs(); java.io.File(tmp, "repo/.git/HEAD").writeText("ref: refs/heads/_dev\n")
     java.io.File(tmp, "repo/sub/dir").mkdirs()
-    check("branch da pasta", ActivityLog.gitBranch(java.io.File(tmp, "repo").path) == "_dev")
-    check("branch a partir de subpasta", ActivityLog.gitBranch(java.io.File(tmp, "repo/sub/dir").path) == "_dev")
+    check("branch da pasta", GitInfo.branch(java.io.File(tmp, "repo").path) == "_dev")
+    check("branch a partir de subpasta", GitInfo.branch(java.io.File(tmp, "repo/sub/dir").path) == "_dev")
     java.io.File(tmp, "wt").mkdirs(); java.io.File(tmp, "wt/.git").writeText("gitdir: ${tmp.path}/gd\n")
     java.io.File(tmp, "gd").mkdirs(); java.io.File(tmp, "gd/HEAD").writeText("0123456789abcdef\n")
-    check("worktree com HEAD destacado", ActivityLog.gitBranch(java.io.File(tmp, "wt").path) == "(0123456)")
-    check("sem Git → nada (não inventa)", ActivityLog.gitBranch(java.io.File(tmp, "nada").path) == null)
+    check("worktree com HEAD destacado", GitInfo.branch(java.io.File(tmp, "wt").path) == "(0123456)")
+    check("sem Git → nada (não inventa)", GitInfo.branch(java.io.File(tmp, "nada").path) == null)
     tmp.deleteRecursively()
 
-    // Estado da interface preservado na recriação
-    val st = UiState(2, "claude-1", "tarefa\ncom linhas", "resposta em composição", false, true, "busca")
-    check("estado sobrevive a encode/decode", UiState.decode(st.encode()) == st)
-    check("estado vazio/corrompido → padrão", UiState.decode(null) == UiState() && UiState.decode("x") == UiState())
+    // Estado da interface preservado na recriação (inclui anexos ainda não enviados)
+    val files = listOf(Attachment("content://x/1", "main.rs", "text/x-rust", 2048), Attachment("content://y/foto%201", "foto 1.png", "image/png", -1))
+    val st = UiState(1, "claude-1", "tarefa\ncom linhas", "resposta em composição", false, "busca", files, files.take(1))
+    check("estado sobrevive a encode/decode (com anexos)", UiState.decode(st.encode()) == st)
+    check("estado vazio/corrompido/antigo → padrão", UiState.decode(null) == UiState() && UiState.decode("x") == UiState() && UiState.decode("0\u0000k\u0000a\u0000b\u00001\u00001\u0000s") == UiState())
 
     println(if (fails == 0) "TUDO OK" else "$fails FALHA(S)")
     if (fails > 0) kotlin.system.exitProcess(1)

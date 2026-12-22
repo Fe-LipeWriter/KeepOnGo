@@ -54,6 +54,7 @@ impl Protocol for Stateless {
 
 pub struct ClaudeStdio {
     prompt: String,
+    attachments: Vec<crate::attach::Attachment>,
     /// request_id → (input original, sugestões de regra para "sempre permitir")
     pending: HashMap<String, (Value, Value, String)>,
     /// Ferramentas liberadas pelo usuário nesta sessão ("Sempre").
@@ -61,7 +62,7 @@ pub struct ClaudeStdio {
 }
 
 impl ClaudeStdio {
-    pub fn new(t: &TaskSpec) -> Self { Self { prompt: t.prompt.clone(), pending: HashMap::new(), always: HashSet::new() } }
+    pub fn new(t: &TaskSpec) -> Self { Self { prompt: t.prompt.clone(), attachments: t.attachments.clone(), pending: HashMap::new(), always: HashSet::new() } }
 
     fn allow(id: &str, input: &Value, perms: Option<&Value>) -> String {
         let mut resp = json!({ "behavior": "allow", "updatedInput": input });
@@ -75,7 +76,7 @@ impl ClaudeStdio {
 impl Protocol for ClaudeStdio {
     fn start(&mut self) -> Option<Vec<String>> {
         Some(vec![json!({ "type": "user", "message": { "role": "user",
-            "content": [{ "type": "text", "text": self.prompt }] } }).to_string()])
+            "content": crate::attach::claude_content(&self.prompt, &self.attachments) } }).to_string()])
     }
 
     fn on_line(&mut self, line: &str) -> Out {
@@ -148,6 +149,9 @@ pub fn friendly_error(raw: &str) -> String {
 
 pub struct Acp {
     prompt: String,
+    attachments: Vec<crate::attach::Attachment>,
+    /// `promptCapabilities.image` declarado pelo agente no initialize.
+    image_cap: bool,
     cwd: String,
     resume: Option<String>,
     model: Option<String>,
@@ -172,7 +176,7 @@ impl Acp {
         // esforço separado: ele seria redundante/incompatível e poderia bloquear a execução.
         let embedded = t.model.as_deref().and_then(crate::models::embedded_effort);
         let effort = t.effort.clone().filter(|_| embedded.is_none());
-        Self { prompt: t.prompt.clone(), cwd: t.cwd.clone(), resume: t.resume.clone(), model: t.model.clone(),
+        Self { prompt: t.prompt.clone(), attachments: t.attachments.clone(), image_cap: false, cwd: t.cwd.clone(), resume: t.resume.clone(), model: t.model.clone(),
             next_id: 1, session_id: None, loading: false, pending: HashMap::new(), thought: String::new(),
             tools_seen: HashSet::new(), set_model_id: None, effort, set_effort_id: None, applied_model: None }
     }
@@ -195,8 +199,8 @@ impl Acp {
 
     fn prompt_line(&mut self) -> String {
         let sid = self.session_id.clone().unwrap_or_default();
-        let text = self.prompt.clone();
-        self.req("session/prompt", json!({ "sessionId": sid, "prompt": [{ "type": "text", "text": text }] })).1
+        let blocks = crate::attach::acp_prompt(&self.prompt, &self.attachments, self.image_cap);
+        self.req("session/prompt", json!({ "sessionId": sid, "prompt": blocks })).1
     }
 
     fn tool_name(kind: &str, title: &str) -> String {
@@ -315,6 +319,7 @@ impl Protocol for Acp {
         let result = v.get("result").cloned().unwrap_or(Value::Null);
         match rid {
             1 => {
+                self.image_cap = result.pointer("/agentCapabilities/promptCapabilities/image").and_then(Value::as_bool).unwrap_or(false);
                 let can_load = result.pointer("/agentCapabilities/loadSession").and_then(Value::as_bool).unwrap_or(false);
                 let cwd = self.cwd.clone();
                 let line = match self.resume.clone() {

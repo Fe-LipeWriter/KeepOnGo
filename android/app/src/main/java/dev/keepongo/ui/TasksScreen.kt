@@ -38,7 +38,22 @@ class TasksScreen(private val a: MainActivity) : Screen {
     private val emptyBody = a.text("", T.Body, Ui.p.muted)
     private val emptySuggestions = a.vbox()
     private val empty = buildEmpty()
-    private val chips = a.hbox()
+    /** Agentes: linha rolável (celular) ou com quebra (telas largas: todos visíveis). */
+    private val chipsLine = a.hbox()
+    private val chipsFlow = FlowRow(a)
+    private val chipsScroll = HorizontalScrollView(a).apply { isHorizontalScrollBarEnabled = false; addView(chipsLine) }
+    private val agentsHolder = FrameLayout(a)
+    /** Seletor de agente condensado (pouca altura): um chip que abre a lista de todos os agentes. */
+    private val agentChip = a.text("", T.Caption, Ui.p.text).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = a.dp(170); visibility = View.GONE }
+    private lateinit var sendBtn: View
+    /** Anexos da nova tarefa. */
+    val attach = AttachBar(a, "task")
+    private val bannerHost = FrameLayout(a)
+    private var tight = false
+    private val fitListener = View.OnLayoutChangeListener { v, _, top, _, bottom, _, oTop, _, oBottom ->
+        if (bottom - top != oBottom - oTop) v.post { fitTo(v.height) }
+    }
+
     private val folder = a.text("", T.Caption, Ui.p.muted).apply {
         maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = a.dp(120)
     }
@@ -91,35 +106,59 @@ class TasksScreen(private val a: MainActivity) : Screen {
                 onTap(haptic = true) { FoldersUI.create(a) { org.update() } }
             }, lp(WRAP).margins(l = a.dp(8)))
         }
-        org.addHeader(banners)
+        bannerHost.addView(banners)
+        org.addHeader(bannerHost)
         org.addHeader(empty)
     }
 
     /** Celular (uma coluna): cabeçalho, busca, lista e compositor. */
-    override val view: View = a.vbox()
+    override val view: View = a.vbox().apply { addOnLayoutChangeListener(fitListener) }
 
     var searchText: String
         get() = search.text.toString()
         set(v) { if (v != search.text.toString()) search.setText(v) }
 
-    /** Remonta as partes para a composição atual (sem recriar Views: estado, textos e rolagem continuam). */
-    fun useWide(isWide: Boolean, sidebar: LinearLayout? = null) {
+    /** Remonta as partes para a composição atual (sem recriar Views: estado, textos, anexos e rolagem continuam). */
+    fun useWide(isWide: Boolean, low: Boolean = false, sidebar: LinearLayout? = null) {
         wide = isWide
-        for (v in listOf(header, searchRow, org.view, composerBox)) (v.parent as? ViewGroup)?.removeView(v)
+        for (v in listOf(header, searchRow, org.view, composerBox, banners)) (v.parent as? ViewGroup)?.removeView(v)
         (view as LinearLayout).removeAllViews()
         org.dense = isWide
+        // Agentes: no celular, linha rolável (como antes); em telas largas, todos visíveis com quebra de linha
+        agentsHolder.removeAllViews(); (chipsScroll.parent as? ViewGroup)?.removeView(chipsScroll); (chipsFlow.parent as? ViewGroup)?.removeView(chipsFlow)
+        agentsHolder.addView(if (isWide) chipsFlow else chipsScroll)
+        composerBox.elevation = if (isWide) 0f else a.dpf(6f)
         if (!isWide) {
+            bannerHost.addView(banners)
             org.setPadding(a.dp(14), a.dp(12))
+            header.setPadding(a.dp(20), a.dp(if (low) 8 else 18), a.dp(20), a.dp(if (low) 2 else 6))
             view.addView(header)
-            view.addView(searchRow, lp().margins(a.dp(14), a.dp(2), a.dp(14), a.dp(10)))
+            view.addView(searchRow, lp().margins(a.dp(14), a.dp(2), a.dp(14), a.dp(if (low) 6 else 10)))
             view.addView(org.view, lp(h = 0, weight = 1f))
-            view.addView(composerBox, lp().margins(a.dp(12), a.dp(4), a.dp(12), a.dp(10)))
+            view.addView(composerBox, lp().margins(a.dp(12), a.dp(4), a.dp(12), a.dp(if (low) 6 else 10)))
         } else if (sidebar != null) {
             org.setPadding(a.dp(10), a.dp(12))
-            sidebar.addView(searchRow, lp().margins(a.dp(12), a.dp(4), a.dp(12), a.dp(10)))
+            sidebar.addView(searchRow, lp().margins(a.dp(12), a.dp(2), a.dp(12), a.dp(8)))
             sidebar.addView(org.view, lp(h = 0, weight = 1f))
         }
+        updateComposer()
         org.update()
+    }
+
+    /**
+     * Ajusta o compositor à altura realmente disponível (muda com o teclado, multijanela e rotação):
+     * com pouco espaço os agentes viram um seletor único e o campo mostra menos linhas, sem esconder controles.
+     */
+    private fun fitTo(heightPx: Int) {
+        val hDp = (heightPx / a.resources.displayMetrics.density).toInt()
+        if (hDp <= 0) return
+        val t = Adaptive.tightComposer(hDp)
+        val lines = Adaptive.inputLines(hDp)
+        if (t == tight && input.maxLines == lines) return
+        tight = t
+        input.maxLines = lines
+        agentsHolder.visibility = if (t) View.GONE else View.VISIBLE
+        agentChip.visibility = if (t) View.VISIBLE else View.GONE
     }
 
     override fun update() {
@@ -153,12 +192,17 @@ class TasksScreen(private val a: MainActivity) : Screen {
     /** Área central "Nova tarefa" (telas largas): convite + sugestões + compositor. */
     fun newTaskPane(): View {
         (composerBox.parent as? ViewGroup)?.removeView(composerBox)
+        (banners.parent as? ViewGroup)?.removeView(banners)
+        val low = a.resources.configuration.screenHeightDp < Adaptive.LOW_HEIGHT
+        val side = if (low) 16 else 28
         return a.vbox().apply {
+            addOnLayoutChangeListener(fitListener)
             addView(ScrollView(a).apply {
                 isVerticalScrollBarEnabled = false
-                addView(a.vbox(32, 28).apply {
-                    addView(a.text("Nova tarefa", T.Display))
-                    addView(a.text(subtitle.text, T.Caption, Ui.p.muted), lp().margins(t = a.dp(4), b = a.dp(18)))
+                addView(a.vbox(side, if (low) 12 else 24).apply {
+                    addView(banners)
+                    addView(a.text("Nova tarefa", if (low) T.Title else T.Display))
+                    addView(a.text(subtitle.text, T.Caption, Ui.p.muted), lp().margins(t = a.dp(4), b = a.dp(if (low) 8 else 18)))
                     addView(a.text("Descreva a tarefa como falaria com alguém do time. O agente trabalha sozinho, mesmo com a tela bloqueada, e avisa quando terminar.", T.Body, Ui.p.muted))
                     for (s in suggestions) addView(a.text(s, T.Body).apply {
                         setPadding(a.dp(14), a.dp(12), a.dp(14), a.dp(12))
@@ -167,7 +211,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
                     }, lp().margins(t = a.dp(8)))
                 })
             }, lp(h = 0, weight = 1f))
-            addView(composerBox, lp().margins(a.dp(24), a.dp(4), a.dp(24), a.dp(14)))
+            addView(composerBox, lp().margins(a.dp(side - 6), a.dp(4), a.dp(side - 6), a.dp(if (low) 6 else 14)))
         }
     }
 
@@ -240,10 +284,15 @@ class TasksScreen(private val a: MainActivity) : Screen {
 
     // ───────────── compositor ─────────────
 
-    private fun composer() = a.vbox(12, 10).apply {
+    /**
+     * Compositor: agentes; anexos; [📎][campo][↑] numa linha (o envio nunca invade os controles);
+     * pasta, modelo, esforço e permissões numa faixa rolável própria abaixo.
+     */
+    private fun composer() = a.vbox(12, 8).apply {
         background = a.shape(Ui.p.surface, 26f, Ui.p.outline)
         elevation = a.dpf(6f)
-        addView(HorizontalScrollView(a).apply { isHorizontalScrollBarEnabled = false; addView(chips) })
+        addView(agentsHolder, lp())
+        addView(attach.view, lp().margins(t = a.dp(6)))
         input = EditText(a).apply {
             hint = "Descreva a tarefa…"; setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text)
             textSize = 16f; typeface = Ui.regular; background = null
@@ -251,30 +300,46 @@ class TasksScreen(private val a: MainActivity) : Screen {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
         }
-        addView(input, lp())
         addView(a.hbox().apply {
-            // Pasta do projeto, modelo, esforço e permissões: um toque cada, sempre visíveis/roláveis
-            addView(HorizontalScrollView(a).apply {
-                isHorizontalScrollBarEnabled = false
-                addView(a.hbox().apply {
-                    for ((chip, act) in listOf<Pair<TextView, () -> Unit>>(folder to { pickFolder() },
-                            modelChip to { selectedAgent()?.let { ag -> Pickers.pickModel(a, modelChip, Pickers.Defaults(ag)) { updateComposer() } } },
-                            effortChip to { selectedAgent()?.let { ag -> Pickers.pickEffort(a, effortChip, Pickers.Defaults(ag), done = { updateComposer() }) } },
-                            modeChip to { Pickers.pickMode(a, modeChip) { updateComposer() } })) {
-                        addView(chip.apply {
-                            setPadding(a.dp(10), a.dp(6), a.dp(10), a.dp(6)); maxLines = 1
-                            background = a.touchable(a.shape(Ui.p.surface2, 999f), 999f)
-                            onTap { act() }
-                        }, lp(WRAP).margins(r = a.dp(6)))
-                    }
-                })
-            }, lp(0, WRAP, 1f))
-            addView(a.text("↑", T.Title, Ui.p.onAccent).apply {
-                gravity = Gravity.CENTER
+            gravity = Gravity.BOTTOM
+            addView(attach.button(40), LinearLayout.LayoutParams(a.dp(40), a.dp(44)))
+            addView(input, lp(0, WRAP, 1f).margins(l = a.dp(2), r = a.dp(6)))
+            sendBtn = a.text("↑", T.Title, Ui.p.onAccent).apply {
+                gravity = Gravity.CENTER; contentDescription = "Enviar"
                 background = a.touchable(a.gradient(), 999f)
                 onTap(haptic = true) { send() }
-            }, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
+            }
+            addView(sendBtn, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
         }, lp().margins(t = a.dp(4)))
+        addView(HorizontalScrollView(a).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(a.hbox().apply {
+                for ((chip, act) in listOf<Pair<TextView, () -> Unit>>(agentChip to { pickAgent() }, folder to { pickFolder() },
+                        modelChip to { selectedAgent()?.let { ag -> Pickers.pickModel(a, modelChip, Pickers.Defaults(ag)) { updateComposer() } } },
+                        effortChip to { selectedAgent()?.let { ag -> Pickers.pickEffort(a, effortChip, Pickers.Defaults(ag), done = { updateComposer() }) } },
+                        modeChip to { Pickers.pickMode(a, modeChip) { updateComposer() } })) {
+                    addView(chip.apply {
+                        setPadding(a.dp(10), a.dp(7), a.dp(10), a.dp(7)); maxLines = 1; minHeight = a.dp(34)
+                        background = a.touchable(a.shape(Ui.p.surface2, 999f), 999f)
+                        onTap { act() }
+                    }, lp(WRAP).margins(r = a.dp(6)))
+                }
+            })
+        }, lp().margins(t = a.dp(4)))
+    }
+
+    /** Seletor condensado: todos os agentes num popover (acesso garantido mesmo com pouca altura). */
+    private fun pickAgent() {
+        val pop = Popover(a, agentChip)
+        pop.header("Agente")
+        val sel = selectedAgent()
+        for (spec in Agents.ALL) {
+            val ready = Agents.ready(a, spec.id)
+            pop.item(spec.name, if (ready) null else "configurar", selected = spec.id == sel) {
+                if (ready) { prefs.edit().putString("agent", spec.id).apply(); updateComposer() } else a.goToAgents()
+            }
+        }
+        pop.show()
     }
 
     private fun selectedAgent(): String? {
@@ -284,8 +349,11 @@ class TasksScreen(private val a: MainActivity) : Screen {
     }
 
     private fun updateComposer() {
-        chips.removeAllViews()
+        val chips: ViewGroup = if (wide) chipsFlow else chipsLine
+        chipsLine.removeAllViews(); chipsFlow.removeAllViews()
         val sel = selectedAgent()
+        agentChip.text = "● " + (sel?.let { Agents.name(it) } ?: "Agente") + " ▾"
+        sel?.let { Agents.get(it) }?.let { agentChip.setTextColor(it.color) }
         for (spec in Agents.ALL) {
             val ready = Agents.ready(a, spec.id)
             val on = spec.id == sel
@@ -296,7 +364,7 @@ class TasksScreen(private val a: MainActivity) : Screen {
                 addView(a.text(spec.name, T.Label, if (ready) Ui.p.text else Ui.p.muted), lp(WRAP).margins(l = a.dp(6)))
                 if (!ready) addView(a.text("  configurar", T.Caption, Ui.p.accent))
                 onTap { if (ready) { prefs.edit().putString("agent", spec.id).apply(); updateComposer() } else a.goToAgents() }
-            }, lp(WRAP).margins(r = a.dp(6)))
+            }, if (wide) ViewGroup.MarginLayoutParams(WRAP, WRAP) else lp(WRAP).margins(r = a.dp(6)))
         }
         val repo = prefs.getString("cwd", Runtime.projectsDir().path)!!
         folder.text = "▸ " + (if (repo == Runtime.projectsDir().path) "projects" else File(repo).name)
@@ -316,14 +384,20 @@ class TasksScreen(private val a: MainActivity) : Screen {
     }
 
     private fun send() {
-        val p = input.text.toString().trim()
-        if (p.isEmpty()) { input.requestFocus(); return }
+        val typed = input.text.toString().trim()
+        if (typed.isEmpty() && attach.items.isEmpty()) { input.requestFocus(); return }
         val agent = selectedAgent() ?: run { a.goToAgents(); return }
         val repo = prefs.getString("cwd", Runtime.projectsDir().path)!!
         File(repo).mkdirs()
-        AgentService.start(a, agent, p, repo)
-        input.setText("")
-        Toast.makeText(a, "${Agents.name(agent)} começou a trabalhar", Toast.LENGTH_SHORT).show()
+        val p = typed.ifEmpty { "Analise os arquivos anexados." }
+        sendBtn.isEnabled = false
+        // Os arquivos só são lidos/copiados agora, no envio efetivo; se algum falhar, nada é enviado
+        FileStage.sendWith(a, attach) { lines ->
+            AgentService.start(a, agent, p, repo, attachments = lines.ifEmpty { null })
+            input.setText("")
+            Toast.makeText(a, "${Agents.name(agent)} começou a trabalhar", Toast.LENGTH_SHORT).show()
+        }
+        sendBtn.isEnabled = true
     }
 
     /** Pasta de trabalho: projetos do app, armazenamento interno (com permissão) ou clonar um repositório. */

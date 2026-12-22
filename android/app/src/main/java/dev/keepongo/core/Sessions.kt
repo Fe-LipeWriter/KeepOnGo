@@ -216,14 +216,12 @@ object SessionStore {
                 resumeOf = o.optString("resume_of").takeIf { it.isNotEmpty() && it != "null" },
                 model = o.optString("model").takeIf { it.isNotEmpty() && it != "null" },
                 effort = o.optString("effort").takeIf { it.isNotEmpty() && it != "null" },
-                mode = o.optString("mode").takeIf { it.isNotEmpty() && it != "null" })
+                mode = o.optString("mode").takeIf { it.isNotEmpty() && it != "null" },
+                attachments = o.optJSONArray("attachments")?.let { arr -> (0 until arr.length()).map { arr.optString(it) } } ?: emptyList())
             return map + (id to (map[id] ?: s))
         }
         val s = map[id] ?: return map
-        val r = reduce(s, o)
-        // Cartões novos recebem o instante do evento (linha do tempo do painel Atividade)
-        val stamped = if (r.cards.size > s.cards.size) r.copy(cards = r.cards.mapIndexed { i, c -> if (i >= s.cards.size && c.ts == 0L) c.copy(ts = ts) else c }) else r
-        return map + (id to stamped.copy(lastEventMs = ts))
+        return map + (id to reduce(s, o).copy(lastEventMs = ts))
     }
 
     private fun reduce(s: Session, o: JSONObject): Session = when (o.optString("kind")) {

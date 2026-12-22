@@ -126,6 +126,7 @@ impl Supervisor {
         let sid = session.clone();
         let (agent_id, prompt_txt, cwd_txt, resume_of) = (agent.to_string(), task.prompt.clone(), task.cwd.clone(), task.resume.clone());
         let (req_model, req_effort) = (task.model.clone(), task.effort.clone());
+        let att_names: Vec<String> = task.attachments.iter().map(|a| a.name.clone()).collect();
         let mut mode = task.mode().to_string();
 
         self.rt.spawn(async move {
@@ -158,7 +159,7 @@ impl Supervisor {
             // Primeiro evento: torna o log autossuficiente (replay e retomada)
             {
                 let line = emit(AgentEvent::Created { agent: agent_id, prompt: prompt_txt, cwd: cwd_txt, resume_of,
-                    model: req_model, effort: req_effort, mode: Some(mode.clone()) });
+                    model: req_model, effort: req_effort, mode: Some(mode.clone()), attachments: att_names });
                 persist(&mut log, &line).await;
                 if let Some(f) = log.as_mut() { let _ = f.sync_data().await; }
             }

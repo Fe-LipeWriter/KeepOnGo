@@ -69,21 +69,34 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     }
     /** Pasta do projeto e ramificação Git (lida do .git/HEAD; só aparece se existir). */
     private val place = a.text("", T.Caption, Ui.p.muted, lines = 1).apply { ellipsize = TextUtils.TruncateAt.MIDDLE }
-    private val actBtn = a.text("◷", T.Title, Ui.p.muted).apply {
-        gravity = Gravity.CENTER; background = a.touchable(null, 999f); contentDescription = "Atividade"
-        onTap { a.toggleActivity() }
-    }
     private var branchAt = 0L
     private var branch: String? = null
 
-    fun setChrome(pane: Pane, activityShown: Boolean) {
-        when (pane) {
-            Pane.COMPACT -> { navBtn.visibility = View.VISIBLE; navBtn.text = "‹"; navBtn.textSize = 28f; navBtn.onTap { a.closeConversation() } }
+    /** Anexos da próxima resposta. */
+    val attach = AttachBar(a, "reply")
+    private lateinit var sendBtn: View
+
+    fun setChrome(spec: PaneSpec) {
+        when (spec.pane) {
+            Pane.COMPACT -> { navBtn.visibility = View.VISIBLE; navBtn.text = "‹"; navBtn.textSize = 28f; navBtn.contentDescription = "Voltar"; navBtn.onTap { a.closeConversation() } }
             Pane.MEDIUM -> { navBtn.visibility = View.VISIBLE; navBtn.text = "☰"; navBtn.textSize = 20f; navBtn.contentDescription = "Lista de conversas"; navBtn.onTap { a.toggleSidebar() } }
             Pane.EXPANDED -> navBtn.visibility = View.GONE
         }
-        actBtn.setTextColor(if (activityShown) Ui.p.accent else Ui.p.muted)
-        actBtn.background = a.touchable(if (activityShown) a.shape(Ui.p.tint(Ui.p.accent, 0x22), 999f) else null, 999f)
+    }
+
+    /**
+     * Altura disponível (muda com teclado, rotação e multijanela): com pouco espaço, a linha de configuração
+     * e a faixa "Próxima mensagem" saem (continuam no menu ⋯), priorizando a conversa e o campo de resposta.
+     */
+    private var roomDp = 0
+    private fun fitTo(hPx: Int) {
+        val h = (hPx / a.resources.displayMetrics.density).toInt()
+        if (h <= 0 || h == roomDp) return
+        roomDp = h
+        config.visibility = if (h < 520) View.GONE else View.VISIBLE
+        place.visibility = if (h < 300) View.GONE else View.VISIBLE
+        nextRow.visibility = if (h < 340) View.GONE else View.VISIBLE
+        input.maxLines = Adaptive.inputLines(h)
     }
 
     override val view: View = a.vbox().apply {
@@ -91,7 +104,6 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             addView(navBtn, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
             addView(avatarBox, lp(WRAP).margins(l = a.dp(2), r = a.dp(10)))
             addView(a.vbox().apply { addView(name); addView(status, lp().margins(t = a.dp(2))); addView(place, lp().margins(t = a.dp(2))) }, lp(0, WRAP, 1f))
-            addView(actBtn, LinearLayout.LayoutParams(a.dp(40), a.dp(40)))
             addView(a.text("⋯", T.Title, Ui.p.muted).apply {
                 gravity = Gravity.CENTER; background = a.touchable(null, 999f)
                 onTap { moreMenu(this) }
@@ -109,7 +121,9 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         addView(list, lp(h = 0, weight = 1f))
         nextRow.addView(nextChips)
         addView(nextRow, lp().margins(a.dp(14), a.dp(2), a.dp(14), 0))
+        addView(attach.view, lp().margins(a.dp(14), a.dp(4), a.dp(14), 0))
         addView(replyBar(), lp().margins(a.dp(12), a.dp(4), a.dp(12), a.dp(10)))
+        addOnLayoutChangeListener { v, _, t, _, b, _, ot, _, ob -> if (b - t != ob - ot) v.post { fitTo(v.height) } }
     }
 
     override fun update() {
@@ -122,7 +136,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         val (label, color) = statusOf(last)
         config.text = configLine(last)
         val now = System.currentTimeMillis()
-        if (now - branchAt > 5000) { branchAt = now; branch = runCatching { ActivityLog.gitBranch(last.cwd) }.getOrNull() }
+        if (now - branchAt > 5000) { branchAt = now; branch = runCatching { GitInfo.branch(last.cwd) }.getOrNull() }
         place.text = "▸ " + last.cwd.replace(Runtime.HOME, "~") + (branch?.let { "  ·  ⎇ $it" } ?: "")
         status.text = label + " · " + ago(last.lastEventMs) + (if (chain.sumOf { it.tokens } > 0) " · ${fmtTokens(chain.sumOf { it.tokens })} tokens" else "")
         status.setTextColor(color)
@@ -273,7 +287,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         for ((i, s) in chain.withIndex()) {
             val auto = s.prompt.startsWith("A execução anterior foi interrompida")
             if (auto) out += Item.Note("↻ Retomada automaticamente após interrupção", Ui.p.warn)
-            else out += Item.User(s.prompt)
+            else out += Item.User(s.prompt + if (s.attachments.isEmpty()) "" else "\n\n📎 " + s.attachments.joinToString(" · "))
             var lastMsg: String? = null
             for (c in s.cards) when (c.kind) {
                 "message" -> if (c.body.isNotBlank()) { out += Item.Msg(c.body.trim()); lastMsg = c.body.trim() }
@@ -321,31 +335,39 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         else -> t
     }
 
-    private fun replyBar() = a.hbox(12, 6).apply {
+    private fun replyBar() = a.hbox(6, 6).apply {
         background = a.shape(Ui.p.surface, 26f, Ui.p.outline)
+        gravity = Gravity.BOTTOM
+        addView(attach.button(40), LinearLayout.LayoutParams(a.dp(40), a.dp(40)))
         input.apply {
             setHintTextColor(Ui.p.muted); setTextColor(Ui.p.text); textSize = 15f; background = null
             setPadding(a.dp(6), a.dp(10), a.dp(6), a.dp(10)); maxLines = 5
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         }
         addView(input, lp(0, WRAP, 1f))
-        addView(a.text("↑", T.Title, Ui.p.onAccent).apply {
-            gravity = Gravity.CENTER; background = a.touchable(a.gradient(), 999f)
+        sendBtn = a.text("↑", T.Title, Ui.p.onAccent).apply {
+            gravity = Gravity.CENTER; background = a.touchable(a.gradient(), 999f); contentDescription = "Enviar"
             onTap(haptic = true) { reply() }
-        }, LinearLayout.LayoutParams(a.dp(40), a.dp(40)))
+        }
+        addView(sendBtn, LinearLayout.LayoutParams(a.dp(40), a.dp(40)).margins(l = a.dp(4)))
     }
 
     /** Continua a mesma sessão do agente (contexto preservado). */
     private fun reply() {
-        val text = input.text.toString().trim()
+        val typed = input.text.toString().trim()
         val last = chain.lastOrNull() ?: return
-        if (text.isEmpty() || last.status == Status.RUNNING) return
+        if ((typed.isEmpty() && attach.items.isEmpty()) || last.status == Status.RUNNING) return
+        val text = typed.ifEmpty { "Analise os arquivos anexados." }
         val resume = chain.lastOrNull { it.agentSessionId != null }?.agentSessionId
         val t = target
         val mode = Pickers.convMode(a, key, last)
-        if (t != null) AgentService.start(a, last.agent, text, last.cwd, resume, t.model(a), t.effort(a), mode)
-        else AgentService.start(a, last.agent, text, last.cwd, resume, last.modelUsed ?: last.model, last.effortUsed ?: last.effort, mode)
-        input.setText("")
+        // Os anexos só são lidos/copiados agora; se algum falhar, a mensagem não é enviada
+        FileStage.sendWith(a, attach) { lines ->
+            val att = lines.ifEmpty { null }
+            if (t != null) AgentService.start(a, last.agent, text, last.cwd, resume, t.model(a), t.effort(a), mode, att)
+            else AgentService.start(a, last.agent, text, last.cwd, resume, last.modelUsed ?: last.model, last.effortUsed ?: last.effort, mode, att)
+            input.setText("")
+        }
     }
 
     // ───────────── itens ─────────────

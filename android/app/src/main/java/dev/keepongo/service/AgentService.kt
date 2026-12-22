@@ -82,7 +82,8 @@ class AgentService : Service() {
                 val agent = intent.getStringExtra("agent")!!
                 val id = NativeCore.start(agent, intent.getStringExtra("prompt")!!,
                     intent.getStringExtra("cwd")!!, intent.getStringExtra("resume"),
-                    intent.getStringExtra("mode") ?: modeFor(this), intent.getStringExtra("model"), intent.getStringExtra("effort"))
+                    intent.getStringExtra("mode") ?: modeFor(this), intent.getStringExtra("model"), intent.getStringExtra("effort"),
+                    intent.getStringExtra("attachments"))
                 if (id.startsWith("error:")) notifyAlert(ERR_ID, "Falha ao iniciar agente", id.removePrefix("error:"))
             }
             ACTION_STOP -> intent.getStringExtra("session")?.let { markStopped(it); NativeCore.stop(it) }
@@ -120,7 +121,7 @@ class AgentService : Service() {
             if (now - s.lastEventMs > 6 * 3600_000L || SessionStore.chainLength(s) >= MAX_CHAIN) continue
             autoResumed.add(s.id)
             NativeCore.start(s.agent, "A execução anterior foi interrompida ($reason). Verifique o estado atual e continue a tarefa de onde parou.",
-                s.cwd, s.agentSessionId, s.mode ?: modeFor(this), s.model, s.effort) // exatamente o que a execução interrompida usava
+                s.cwd, s.agentSessionId, s.mode ?: modeFor(this), s.model, s.effort, null) // exatamente o que a execução interrompida usava (anexos já estão no contexto)
             notifyAlert(RESUME_ID, "Sessão retomada automaticamente", s.prompt.take(80))
         }
     }
@@ -283,15 +284,18 @@ class AgentService : Service() {
             coreReady = true
             SessionStore.init(app, Runtime.sessionsDir(app))
             SessionStore.loadFromDisk(Runtime.sessionsDir(app), emptySet())
+            // Cópias de anexos enviados há mais de 7 dias (o agente já as leu; evita duplicação permanente)
+            Thread { runCatching { dev.keepongo.core.Attachments.prune(java.io.File(Runtime.HOME, "attachments")) } }.start()
         }
 
         /** Modelo/esforço explícitos (null = padrão do agente/modelo); por padrão, os escolhidos para novas tarefas. */
         fun start(ctx: Context, agent: String, prompt: String, cwd: String, resume: String? = null,
-                  model: String? = modelFor(ctx, agent), effort: String? = effortFor(ctx, agent), mode: String = modeFor(ctx)) {
+                  model: String? = modelFor(ctx, agent), effort: String? = effortFor(ctx, agent), mode: String = modeFor(ctx),
+                  attachments: String? = null) {
             ctx.startForegroundService(Intent(ctx, AgentService::class.java).setAction(ACTION_START)
                 .putExtra("agent", agent).putExtra("prompt", prompt).putExtra("cwd", cwd)
                 .putExtra("mode", mode).putExtra("model", model)
-                .putExtra("effort", effort).putExtra("resume", resume))
+                .putExtra("effort", effort).putExtra("resume", resume).putExtra("attachments", attachments))
         }
 
         /** Mantém o serviço em primeiro plano enquanto houver um login aberto. */

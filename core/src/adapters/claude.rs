@@ -17,6 +17,8 @@ impl Adapter for Claude {
         if let Some(r) = &t.resume { a.push("--resume".into()); a.push(r.clone()); }
         if let Some(m) = &t.model { a.push("--model".into()); a.push(m.clone()); }
         if let Some(e) = &t.effort { a.push("--effort".into()); a.push(e.clone()); }
+        // Anexos: a pasta do app onde foram copiados fica legível sem pedir permissão a cada arquivo
+        for d in crate::attach::dirs(&t.attachments) { a.push("--add-dir".into()); a.push(d); }
         a.extend(t.extra_args.iter().cloned());
         ("claude".into(), a)
     }

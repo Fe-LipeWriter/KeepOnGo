@@ -17,7 +17,7 @@ impl Adapter for Codex {
         if let Some(e) = &t.effort { a.push("-c".into()); a.push(format!("model_reasoning_effort=\"{e}\"")); }
         if let Some(r) = &t.resume { a.push("resume".into()); a.push(r.clone()); }
         a.extend(t.extra_args.iter().cloned());
-        a.push(t.prompt.clone());
+        a.push(crate::attach::prompt_with_refs(&t.prompt, &t.attachments));
         ("codex".into(), a)
     }
 

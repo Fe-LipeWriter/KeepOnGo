@@ -509,3 +509,49 @@ Data: 2026-12-22 · Compilado e testado **dentro do KeepOnGo** · APK: `/sdcard/
 - Instalação por cima da 0.7.3, preservando dados, pastas e a nova ordem migrada.
 
 Nada foi publicado e a ramificação `_dev` não foi integrada a `master`.
+
+# Fase 11 — correções de usabilidade, anexos e investigação de cotas (v0.7.4r)
+
+Data: 2026-12-22 · Compilado e testado **dentro do KeepOnGo** · APK: `/sdcard/Download/KeepOnGo.apk` (`dev.keepongo.app`, versionName **0.7.4r**, versionCode `179792118` > `179791746` da 0.7.4)
+
+## Implementado
+- **Interface adaptativa corrigida** (dois painéis):
+  - barra lateral compacta (identidade + "＋ Nova" numa linha, Tarefas/Agentes em controle segmentado; janela baixa → uma linha só);
+  - avisos (bateria/agentes) saem da barra lateral e vão para a área "Nova tarefa";
+  - compositor reorganizado: [📎][campo][↑] numa linha e controles numa faixa própria. O envio não invade mais os controles;
+  - agentes: todos visíveis com quebra de linha nas telas largas; com pouca altura (teclado), um seletor único com todos os agentes;
+  - campo com 2, 3 ou 6 linhas conforme a altura real;
+  - conversa: linha de configuração e faixa "Próxima mensagem" saem em janelas baixas (continuam no ⋯).
+- **Painel Atividade removido:** `ActivityPanel`, botão ◷, sobreposição, `ActivityLog`, horário nos cartões e campos de layout dedicados. A branch Git continua no cabeçalho (`GitInfo`).
+- **Anexos:**
+  - Kotlin: `core/Attachments.kt` (puro) e `ui/AttachUI.kt` (seletor `ACTION_OPEN_DOCUMENT` com várias seleções, permissão persistente, cópia em streaming de 64 KB);
+  - núcleo: `core/src/attach.rs` + `TaskSpec.attachments` + JNI `start(…, attachments)`;
+  - log: o evento `created` registra só os nomes; a bolha do pedido mostra "📎 nomes".
+
+## Testes
+| Verificação | Resultado |
+|---|---|
+| `cargo test --release` | ✅ **15/15** (+3: base64 RFC 4648, formato e referências, blocos nativos só com suporte/limite, arquivo indisponível) |
+| JVM `AttachmentsTest` (novo) | ✅ **21/21**: nomes especiais (`../`, `\`, controles, reservados, acentos, emoji, ocultos, longos), nomes únicos, tipos, linhas JNI, persistência, limpeza |
+| JVM `AdaptiveTest` | ✅ **31/31**: dois painéis com conversa ≥ 340 dp, **janelas baixas**, **teclado aberto** (compositor condensado e linhas), fabricantes, branch Git, **estado com anexos** e rejeição do formato antigo |
+| JVM `FoldersTest` / `ModelSelectionTest` / `RepliesTest` | ✅ 38/38 · 18/18 · 7/7 |
+| **Claude real com anexos** (texto + PNG) | ✅ leu os dois, respondeu "KOG-7319-ANEXO; vermelho", **sem pedido de permissão** (`--add-dir`) |
+| **Imagem nativa no Claude** (ferramentas de leitura bloqueadas) | ✅ "Vermelha": o bloco de imagem foi aceito e usado |
+| **Anexo em sessão existente** (Claude `--resume`) | ✅ leu o novo anexo e lembrou o código do primeiro |
+| **OpenCode real com anexos** (ACP `resource_link` + imagem) | ✅ "KOG-7319-ANEXO; vermelho" (modelo `big-pickle`: leu o PNG pelo caminho; bloco de imagem não causou erro) |
+| Regressão sem anexos (Claude, OpenCode) | ✅ concluídos normalmente |
+| Build no KeepOnGo | ✅ 6/6; biblioteca nativa com o código novo; 11 símbolos JNI; nenhuma classe da Atividade no dex |
+| Assinatura | ✅ certificado `b65f4252…669971` (mesmo da 0.7.3/0.7.4) |
+| Tamanho | **7.373.854 bytes** (0.7.4: 7.365.439 → +8,4 KB) |
+| SHA-256 (build = Download) | `5fab55221e35b99c53662c68150c36a9afa016ceeaafc4581350c9c1998464f6` |
+
+## Investigação de cotas
+Em [QUOTAS.md](QUOTAS.md). Verificado: Claude (`rate_limit_event` nos logs reais), Antigravity (`antigravity usage --json`) e OpenCode Go (endpoint documentado, HTTP 200). Codex não verificado. Nada foi implementado.
+
+## Aguardando homologação manual
+- Celular deitado (baixa altura) com e sem teclado: barra lateral, compositor, conversa; tablet; multijanela.
+- Seletor de documentos, cartões de anexos, ✕, girar a tela com anexos selecionados, envio pela interface.
+- Antigravity com anexos numa tarefa real; Codex.
+- Instalação por cima da 0.7.4.
+
+Nada foi publicado; `_dev` não foi integrada a `master`.

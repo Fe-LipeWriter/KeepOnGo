@@ -1,6 +1,6 @@
 # Limitações e estado atual
 
-Atualizado em 2026-12-22 (fase 10, v0.7.4). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
+Atualizado em 2026-12-22 (fase 11, v0.7.4r). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
 
 ## Estado
 - **Implementado e testado no aparelho:** núcleo Rust (supervisor, adaptadores, log/replay, proxy DNS, instalador de .deb),
@@ -85,3 +85,15 @@ Atualizado em 2026-12-22 (fase 10, v0.7.4). Os resultados detalhados e os testes
 - Uma mudança de tema claro/escuro com o app aberto só atualiza as cores ao reabrir o app, como antes.
 - A verificação de classes no ART (`dalvikvm64`) não executa dentro do sandbox do KeepOnGo; nesta versão, a validação do dex se limitou a d8, aapt2 e assinatura.
 - Somente arm64-v8a: o APK não instala em aparelhos de 32 bits ou x86, uma limitação técnica dos binários nativos, não do aparelho de desenvolvimento.
+
+### Anexos (0.7.4r)
+- **Imagem nativa ≠ visão garantida:** o bloco de imagem vai ao OpenCode e ao Antigravity porque o *agente* declara suporte, mas o *modelo* escolhido pode não ter visão. No teste, o `big-pickle` do OpenCode não usou o bloco e leu o PNG pelo caminho com Python. O arquivo sempre fica acessível pelo caminho.
+- **OpenCode e Antigravity** podem pedir permissão para ler fora da pasta do projeto (`~/attachments`); o pedido aparece como cartão normal. O Claude não pede (`--add-dir`).
+- **Codex:** só a referência por caminho; não verificado (binário ausente e login com problemas).
+- **Antigravity:** a entrega de anexos não foi testada numa tarefa real.
+- As cópias ficam 7 dias em `~/attachments` (para o agente reler em respostas seguintes) e depois são apagadas na abertura do app. Excluir a conversa não apaga as cópias na hora.
+- Limite de 200 MB por arquivo. Se algum anexo não puder ser lido, **nada** é enviado e o motivo aparece.
+- A seleção e a remoção na interface, o seletor do sistema e a preservação ao girar a tela não foram vistos rodando; a parte pura e a entrega aos agentes foram testadas.
+
+### Interface 0.7.4r
+- A barra lateral compacta, o compositor adaptado ao teclado e a remoção da Atividade **não foram vistos rodando**: precisam de homologação em celular deitado, tablet e multijanela.

@@ -1,6 +1,6 @@
 # KeepOnGo
 
-**Versão 0.7.4** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.4r** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
 > **Situação:** pré-aprovado pela Direção, aguardando **testes de usabilidade em tarefas reais**.
 > Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
@@ -63,28 +63,18 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
   - Botão **⋯** no canto direito de cada cartão (o submenu saiu do pressionar e segurar). **Deslizar** uma conversa para o lado continua abrindo "Mover para pasta".
   - A ordem e as pastas abertas são salvas; os dados da 0.7.3 migram sozinhos. Excluir uma pasta devolve as conversas à lista principal, no lugar dela.
   - Busca de sessões no topo da lista.
-- **Interface adaptativa (0.7.4):** a composição é escolhida pelas dimensões da janela (inclusive multijanela e redimensionamento):
+- **Interface adaptativa (0.7.4, revisada na 0.7.4r):** dois painéis, navegação e conversa, escolhidos pelas dimensões da janela (inclusive multijanela):
   - estreita (celular em pé): a experiência atual;
-  - média (celular deitado, tablet em pé): lista lateral compacta e recolhível (☰) + conversa; Atividade sobreposta (◷);
-  - ampla (tablet deitado, telas grandes): três painéis, com navegação, conversa e **Atividade** fixa e recolhível.
-  - O painel **Atividade** mostra a linha do tempo de operações, os arquivos alterados, as permissões e seus estados, o agente, a pasta e a ramificação Git (lida de `.git/HEAD`). Exibe só eventos reais do log.
-  - Girar a tela ou redimensionar a janela não recria a Activity: agentes, rascunhos, rolagem e a conversa aberta continuam. Se o sistema recriá-la, o estado é restaurado.
-- Popovers compactos e animados para modelo, esforço e permissões, e menus ⋯ das conversas e dos agentes.
-- Chips "Próxima mensagem: modelo · esforço" na conversa em faixa rolável (sem compressão), sempre acessíveis também pelo menu ⋯, inclusive durante a execução; chip de permissões sempre disponível.
-- **Pastas de sessões (organizador interno):** criar, renomear e excluir pastas; abrir uma pasta; adicionar/mover/retirar conversas pelo submenu ⋯; pressionar e arrastar um cartão para uma pasta (com alvo destacado e animação), sem conflito com o pressionar-e-segurar do submenu. Excluir pasta devolve as conversas à lista principal e não apaga sessões nem arquivos. Persistência e movimentação testadas na JVM (sem tocar em sessão/log/processo); gesto e interface ainda **não vistos rodando no aparelho**.
-- Modais compactos e personalizados (cantos arredondados, campo estilizado, animação e teclado) para renomear/criar/confirmar conversas e pastas, substituindo os diálogos legados; compilam, mas ainda não foram vistos rodando.
-- Atualização dinâmica dos níveis de esforço e proteção contra esforço obsoleto/incompatível ao trocar de modelo, com confirmação explícita quando o novo modelo tem esforço embutido ou não aceita o nível anterior.
-- Permissões no menu ⋯ da conversa, no cartão de permissão e na lista; renomear e excluir conversas (menu ⋯ e pressionar e segurar o cartão).
-- Login nativo do OpenCode. O envio da chave pela linha de comando e a leitura das perguntas reais foram validados.
-- Seção **Ferramentas de desenvolvimento** (instalar e remover conjuntos com o tamanho do download).
-- Reforços no login do Codex:
-  - abertura no navegador padrão;
-  - colar o endereço de retorno `localhost:1455`;
-  - mensagem de erro real do Codex;
-  - instalação automática do que faltar no ambiente.
-- Integração com o Antigravity (ACP, instalador oficial com verificação SHA-512, confirmação do login por `login --status`).
-- Compilar o próprio KeepOnGo dentro do app (scripts preparados, não executados lá).
-
+  - média (celular deitado, tablet em pé): lista lateral compacta e recolhível (☰) + conversa;
+  - ampla: lista lateral fixa e mais larga + conversa.
+  - Barra lateral compacta: identidade e "＋ Nova" numa linha, Tarefas/Agentes lado a lado. Em janelas baixas, tudo isso numa única linha, priorizando a lista de pastas e sessões.
+  - O compositor se ajusta à altura disponível, inclusive com o teclado aberto: os agentes viram um seletor único e o campo mostra menos linhas. O botão de envio fica na linha do campo, sem invadir os controles. Em telas largas, todos os agentes ficam visíveis (com quebra de linha).
+  - O painel Atividade da 0.7.4 foi **removido** por decisão da Direção: as operações já aparecem na conversa.
+- **Anexos (0.7.4r):** botão 📎 no compositor da nova tarefa e na resposta da conversa; seletor nativo de documentos com vários arquivos; cartões com nome, tipo e tamanho, removíveis um a um, preservados ao girar a tela.
+  - No envio, os arquivos são copiados em streaming para `~/attachments/<envio>/` (cópias com mais de 7 dias são apagadas) e referenciados explicitamente na mensagem para todos os agentes.
+  - Entrega nativa: Claude, com bloco de imagem e `--add-dir`; OpenCode e Antigravity (ACP), com `resource_link` e bloco de imagem quando o agente declara suporte.
+  - Codex: só a referência por caminho.
+  - Detalhes em [docs/RESULTS.md](docs/RESULTS.md) (fase 11).
 ### ⏳ Pendentes
 - **Testes de usabilidade em tarefas reais**, principal pendência para a aprovação final.
 - Validar manualmente no aparelho as pastas de sessões (criar/mover/arrastar/excluir), os novos modais e os seletores roláveis da conversa; a lógica, persistência e protocolo já passam nos testes automáticos.
@@ -119,7 +109,7 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 | `runtime/kogexec/` | Hooks de exec (bionic/musl) e `kogload` (carregador de ELF estático) |
 | `android/` | App Kotlin: serviço, telas, login, catálogo, ferramentas |
 | `tools/` | `build-apk.sh`, `kog` (ambiente limpo), `kogpkg.py`, `apkzip.py` |
-| `docs/` | [Arquitetura](docs/ARCHITECTURE.md) · [Decisões (ADRs 1–25)](docs/DECISIONS.md) · [Resultados por fase](docs/RESULTS.md) · [Limitações](docs/LIMITATIONS.md) |
+| `docs/` | [Cotas (investigação)](docs/QUOTAS.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Decisões (ADRs 1–25)](docs/DECISIONS.md) · [Resultados por fase](docs/RESULTS.md) · [Limitações](docs/LIMITATIONS.md) |
 
 Decisões-chave: o prefixo tem 31 bytes, como o do Termux, o que permite relocar binários trocando bytes no lugar; por isso o pacote é `dev.keepongo.app`. Os agentes são lançados pelo `sh` do sistema para herdar o hook. Há um proxy DNS no supervisor porque o musl não encontra `resolv.conf` no Android. O login sempre usa os fluxos oficiais dos CLIs, rodando num PTY.
 

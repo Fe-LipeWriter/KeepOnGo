@@ -9,7 +9,8 @@ object NativeCore {
     /** extraEnv: linhas "CHAVE=valor". */
     external fun init(dataDir: String, path: String, home: String, extraEnv: String, listener: Listener)
     /** mode: "ask" | "edits" | "auto". Retorna o id da sessão ou "error:<mensagem>". */
-    external fun start(agent: String, prompt: String, cwd: String, resume: String?, mode: String, model: String?, effort: String?): String
+    /** attachments: linhas "caminho\tnome\ttipo\ttamanho" de arquivos já copiados para a pasta de envio (ou null). */
+    external fun start(agent: String, prompt: String, cwd: String, resume: String?, mode: String, model: String?, effort: String?, attachments: String?): String
     /** Resposta a um pedido de permissão: decision = "allow" | "always" | "deny". */
     external fun permission(session: String, requestId: String, decision: String): Boolean
     /** Catálogo do próprio CLI: {"agent","effortSupported","models":[{"id","name","efforts",…}]} ou "error:…". Bloqueante. */

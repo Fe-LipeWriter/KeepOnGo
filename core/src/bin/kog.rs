@@ -68,7 +68,9 @@ fn main() -> anyhow::Result<()> {
     let model = std::env::var("KOG_MODEL").ok();
     let effort = std::env::var("KOG_EFFORT").ok();
     let sup = Arc::new(sup);
-    let session = sup.start(agent, TaskSpec { prompt: rest.join(" "), cwd: cwd.clone(), extra_args: extra, resume, permission, model, effort, ..Default::default() })?;
+    let session = sup.start(agent, TaskSpec { prompt: rest.join(" "), cwd: cwd.clone(), extra_args: extra, resume, permission, model, effort,
+        // Teste de anexos pela linha de comando: KOG_ATTACH="caminho\tnome\ttipo\ttamanho" (uma linha por arquivo)
+        attachments: std::env::var("KOG_ATTACH").map(|s| keepongo_core::attach::parse(&s)).unwrap_or_default(), ..Default::default() })?;
     // Decisões de permissão pelo stdin: "<allow|always|deny> <id>" (ou "auto-allow"/"auto-deny" para todas)
     let auto = std::env::var("KOG_AUTO_DECISION").ok();
     let (s2, sid2) = (sup.clone(), session.clone());

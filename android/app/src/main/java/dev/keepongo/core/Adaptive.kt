@@ -7,13 +7,14 @@ package dev.keepongo.core
 enum class Pane {
     /** Uma coluna (celular em pé, janelas estreitas): experiência original. */
     COMPACT,
-    /** Lista lateral compacta + conversa; Atividade como painel sobreposto recolhível (celular deitado, tablet em pé). */
+    /** Lista lateral compacta e recolhível + conversa (celular deitado, tablet em pé). */
     MEDIUM,
-    /** Três painéis: navegação, conversa e Atividade (tablets deitados, telas amplas). */
+    /** Navegação fixa e mais larga + conversa (tablets deitados, telas amplas). */
     EXPANDED,
 }
 
-data class PaneSpec(val pane: Pane, val sidebarDp: Int, val activityDp: Int, val activityInline: Boolean)
+/** `lowHeight`: janela baixa (celular deitado, teclado): cabeçalhos em uma linha e controles condensados. */
+data class PaneSpec(val pane: Pane, val sidebarDp: Int, val lowHeight: Boolean)
 
 object Adaptive {
     /** Larguras mínimas (dp) para cada composição; a conversa nunca fica com menos de ~340 dp. */
@@ -21,13 +22,22 @@ object Adaptive {
     const val EXPANDED_MIN_W = 1000
     const val EXPANDED_MIN_H = 520
 
-    fun select(widthDp: Int, heightDp: Int): PaneSpec = when {
-        widthDp >= EXPANDED_MIN_W && heightDp >= EXPANDED_MIN_H ->
-            PaneSpec(Pane.EXPANDED, sidebarDp = if (widthDp >= 1280) 300 else 272, activityDp = if (widthDp >= 1280) 320 else 288, activityInline = true)
-        widthDp >= MEDIUM_MIN_W ->
-            PaneSpec(Pane.MEDIUM, sidebarDp = (widthDp * 0.34f).toInt().coerceIn(220, 300), activityDp = 300.coerceAtMost(widthDp - 280), activityInline = false)
-        else -> PaneSpec(Pane.COMPACT, 0, 0, false)
+    const val LOW_HEIGHT = 480
+
+    fun select(widthDp: Int, heightDp: Int): PaneSpec {
+        val low = heightDp < LOW_HEIGHT
+        return when {
+            widthDp >= EXPANDED_MIN_W && heightDp >= EXPANDED_MIN_H -> PaneSpec(Pane.EXPANDED, if (widthDp >= 1280) 320 else 296, low)
+            widthDp >= MEDIUM_MIN_W -> PaneSpec(Pane.MEDIUM, (widthDp * 0.36f).toInt().coerceIn(240, 320), low)
+            else -> PaneSpec(Pane.COMPACT, 0, low)
+        }
     }
+
+    /** Linhas visíveis do campo de texto conforme a altura disponível para o compositor (dp). */
+    fun inputLines(availableDp: Int) = when { availableDp < 260 -> 2; availableDp < 420 -> 3; else -> 6 }
+
+    /** Compositor condensado (agentes num único seletor) quando sobra pouca altura, p.ex. com teclado aberto. */
+    fun tightComposer(availableDp: Int) = availableDp < 380
 }
 
 /**
@@ -59,56 +69,10 @@ object VendorTips {
     }
 }
 
-/** Entrada da linha do tempo de Atividade, derivada só de eventos reais registrados no log. */
-data class ActivityEntry(val ts: Long, val title: String, val detail: String, val state: State) {
-    enum class State { OK, FAILED, PENDING, INFO }
-}
-
-object ActivityLog {
-    fun timeline(chain: List<Session>): List<ActivityEntry> {
-        val out = ArrayList<ActivityEntry>()
-        for (s in chain) {
-            out += ActivityEntry(s.createdMs, "Agente iniciado", s.agent + (s.modelUsed ?: s.model)?.let { " · $it" }.orEmpty(), ActivityEntry.State.INFO)
-            for (c in s.cards) when (c.kind) {
-                "tool" -> out += ActivityEntry(c.ts, toolTitle(c.title), c.body, if (c.ok) ActivityEntry.State.OK else ActivityEntry.State.FAILED)
-                "file" -> out += ActivityEntry(c.ts, when (c.title.lowercase()) {
-                    "write", "add", "create" -> "Arquivo criado"; "delete", "remove" -> "Arquivo removido"; else -> "Arquivo editado"
-                }, c.body.substringAfterLast('/'), ActivityEntry.State.OK)
-                "permission" -> out += ActivityEntry(c.ts, "Permissão solicitada", c.body, when (c.resolved) {
-                    null -> ActivityEntry.State.PENDING; "deny", "expired" -> ActivityEntry.State.FAILED; else -> ActivityEntry.State.OK
-                })
-                "error" -> out += ActivityEntry(c.ts, "Interrupção", c.body, ActivityEntry.State.FAILED)
-            }
-            when (s.status) {
-                Status.DONE -> out += ActivityEntry(s.lastEventMs, "Concluída", "", ActivityEntry.State.OK)
-                Status.FAILED -> out += ActivityEntry(s.lastEventMs, "Falhou", "", ActivityEntry.State.FAILED)
-                else -> {}
-            }
-        }
-        // Estável: mantém a ordem dos eventos quando o instante é desconhecido (ts = 0, logs antigos)
-        return out.reversed()
-    }
-
-    /** Arquivos alterados (caminho completo), sem repetição, na ordem da primeira alteração. */
-    fun changedFiles(chain: List<Session>): List<String> =
-        chain.flatMap { s -> s.cards.filter { it.kind == "file" && it.body.isNotBlank() }.map { it.body } }.distinct()
-
-    fun permissions(chain: List<Session>): List<Card> = chain.flatMap { s -> s.cards.filter { it.kind == "permission" } }
-
-    fun toolTitle(t: String) = when (t.lowercase()) {
-        "bash", "shell", "command" -> "Comando executado"
-        "edit", "multiedit", "replace" -> "Edição"
-        "write", "write_file" -> "Novo arquivo"
-        "read", "read_file", "view" -> "Leitura de arquivo"
-        "grep", "search_file_content", "glob", "find", "list", "ls" -> "Busca no projeto"
-        "webfetch", "web_fetch", "websearch", "google_web_search" -> "Acesso à web"
-        "todowrite" -> "Plano atualizado"
-        "task", "agent" -> "Subagente"
-        else -> t
-    }
-
+/** Informações do repositório Git da pasta da conversa (cabeçalho da conversa). */
+object GitInfo {
     /** Ramificação Git da pasta (lê .git/HEAD subindo diretórios; aceita worktrees). null = sem Git ou HEAD destacado sem nome. */
-    fun gitBranch(cwd: String): String? {
+    fun branch(cwd: String): String? {
         var dir: java.io.File? = java.io.File(cwd)
         var hops = 0
         while (dir != null && hops++ < 12) {
@@ -133,17 +97,20 @@ object ActivityLog {
 /**
  * Estado da interface que sobrevive à recriação da Activity (salvo no Bundle). As mudanças de
  * orientação/tamanho não recriam a Activity (configChanges no manifesto); isto cobre as demais.
+ * Anexos: URIs com permissão persistente (o conteúdo não é copiado antes do envio).
  */
 data class UiState(val tab: Int = 0, val openKey: String? = null, val draftTask: String = "", val draftReply: String = "",
-                   val activityOpen: Boolean = true, val sidebarOpen: Boolean = true, val search: String = "") {
-    fun encode(): String = listOf(tab.toString(), openKey.orEmpty(), draftTask, draftReply, if (activityOpen) "1" else "0",
-        if (sidebarOpen) "1" else "0", search).joinToString("\u0000")
+                   val sidebarOpen: Boolean = true, val search: String = "",
+                   val taskFiles: List<Attachment> = emptyList(), val replyFiles: List<Attachment> = emptyList()) {
+    fun encode(): String = listOf("v2", tab.toString(), openKey.orEmpty(), draftTask, draftReply,
+        if (sidebarOpen) "1" else "0", search, Attachments.encode(taskFiles), Attachments.encode(replyFiles)).joinToString("\u0000")
 
     companion object {
         fun decode(s: String?): UiState {
             val p = s?.split("\u0000") ?: return UiState()
-            if (p.size < 7) return UiState()
-            return UiState(p[0].toIntOrNull() ?: 0, p[1].ifEmpty { null }, p[2], p[3], p[4] == "1", p[5] == "1", p[6])
+            if (p.size < 9 || p[0] != "v2") return UiState()
+            return UiState(p[1].toIntOrNull() ?: 0, p[2].ifEmpty { null }, p[3], p[4], p[5] == "1", p[6],
+                Attachments.decode(p[7]), Attachments.decode(p[8]))
         }
     }
 }

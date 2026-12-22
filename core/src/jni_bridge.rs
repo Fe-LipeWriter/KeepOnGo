@@ -40,10 +40,12 @@ pub extern "system" fn Java_dev_keepongo_core_NativeCore_init(
     let _ = SUP.set(Supervisor::new(cfg, sink).expect("supervisor"));
 }
 
-/// start(agent, prompt, cwd, resume?, mode "ask|edits|auto", model?, effort?) -> sessionId ou "error:<msg>"
+/// start(agent, prompt, cwd, resume?, mode "ask|edits|auto", model?, effort?, attachments?) -> sessionId ou "error:<msg>"
+/// attachments: linhas "caminho\tnome\ttipo\ttamanho".
 #[no_mangle]
 pub extern "system" fn Java_dev_keepongo_core_NativeCore_start(
     mut env: JNIEnv, _c: JClass, agent: JString, prompt: JString, cwd: JString, resume: JString, mode: JString, model: JString, effort: JString,
+    attachments: JString,
 ) -> jstring {
     let opt = |env: &mut JNIEnv, s: &JString| if s.is_null() { None } else { Some(js(env, s)).filter(|x| !x.is_empty()) };
     let resume = opt(&mut env, &resume);
@@ -51,7 +53,8 @@ pub extern "system" fn Java_dev_keepongo_core_NativeCore_start(
     let effort = opt(&mut env, &effort);
     let mode = js(&mut env, &mode);
     let task = TaskSpec { prompt: js(&mut env, &prompt), cwd: js(&mut env, &cwd), resume,
-        auto_approve_edits: mode != "ask", permission: mode, model, effort, extra_args: vec![] };
+        auto_approve_edits: mode != "ask", permission: mode, model, effort, extra_args: vec![],
+        attachments: opt(&mut env, &attachments).map(|s| crate::attach::parse(&s)).unwrap_or_default() };
     let agent = js(&mut env, &agent);
     let res = match SUP.get() {
         Some(s) => s.start(&agent, task).unwrap_or_else(|e| format!("error:{e}")),

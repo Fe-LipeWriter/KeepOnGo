@@ -8,7 +8,9 @@ pub enum AgentEvent {
     /// Primeiro evento de todo log: torna o JSONL autossuficiente para replay/retomada.
     Created { agent: String, prompt: String, cwd: String, resume_of: Option<String>,
         #[serde(default)] model: Option<String>, #[serde(default)] effort: Option<String>,
-        #[serde(default)] mode: Option<String> },
+        #[serde(default)] mode: Option<String>,
+        /// Nomes dos arquivos anexados (o conteúdo não vai para o log).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")] attachments: Vec<String> },
     /// Modo de permissões em vigor (inicial ou alterado durante a sessão): ask | edits | auto.
     Mode { mode: String },
     /// Configuração efetiva da sessão. `confirmed`: o próprio agente ecoou o valor (não só o que pedimos).

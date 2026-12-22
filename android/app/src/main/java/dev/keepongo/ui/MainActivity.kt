@@ -2,6 +2,7 @@ package dev.keepongo.ui
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
@@ -33,18 +34,16 @@ interface Screen {
 class MainActivity : Activity() {
     private lateinit var root: FrameLayout
     private lateinit var body: FrameLayout
-    private lateinit var scrim: FrameLayout
-    private lateinit var activity: ActivityPanel
     private val sidebar by lazy { LinearLayout(this) }
     private val center by lazy { FrameLayout(this) }
-    private val activitySlot by lazy { FrameLayout(this) }
-    private val sideTabs = ArrayList<LinearLayout>()
+    private val sideTabs = ArrayList<TextView>()
     private var spec: PaneSpec? = null
-    private var activityOpen = true
-    private var overlayRequested = false
     private var sidebarOpen = true
-    /** Rascunhos de resposta por conversa (trocar de conversa não descarta o que foi digitado). */
+    /** Rascunhos de resposta e anexos por conversa (trocar de conversa não descarta nada). */
     private val drafts = HashMap<String, String>()
+    private val draftFiles = HashMap<String, List<Attachment>>()
+    /** Compositor que pediu o seletor de arquivos ("task" | "reply"): sobrevive à recriação. */
+    private var pickTarget = "task"
     private lateinit var content: FrameLayout
     private lateinit var nav: LinearLayout
     private val tabs = ArrayList<TextView>()
@@ -64,6 +63,7 @@ class MainActivity : Activity() {
         // Uma falha anterior foi registrada: mostra antes de tentar de novo (evita loop de crash)
         CrashLog.pending(this)?.let { showDiagnostic(it, retry = true); return }
         try {
+            savedInstanceState?.getString("pickTarget")?.let { pickTarget = it }
             start(UiState.decode(savedInstanceState?.getString("ui")))
         } catch (t: Throwable) {
             CrashLog.record(this, t, "MainActivity.onCreate")
@@ -111,19 +111,12 @@ class MainActivity : Activity() {
 
         tasks = TasksScreen(this)
         agents = AgentsScreen(this)
-        activity = ActivityPanel(this) { toggleActivity() }
         content = FrameLayout(this)
         nav = buildNav()
         body = FrameLayout(this)
-        scrim = FrameLayout(this).apply {
-            visibility = View.GONE
-            setBackgroundColor(Ui.p.tint(0xFF000000.toInt(), 0x88))
-            setOnClickListener { toggleActivity() } // toque fora recolhe
-        }
         root = FrameLayout(this).apply {
             setBackgroundColor(Ui.p.bg)
             addView(body, FrameLayout.LayoutParams(MATCH, MATCH))
-            addView(scrim, FrameLayout.LayoutParams(MATCH, MATCH))
         }
         root.setOnApplyWindowInsetsListener { v, insets ->
             val (top, bottom) = if (Build.VERSION.SDK_INT >= 30) {
@@ -141,11 +134,12 @@ class MainActivity : Activity() {
         // Sem nenhum agente pronto, a primeira coisa a fazer é configurar um
         tab = saved.tab
         if (Agents.ALL.none { Agents.ready(this, it.id) }) tab = 1
-        activityOpen = saved.activityOpen; sidebarOpen = saved.sidebarOpen
+        sidebarOpen = saved.sidebarOpen
         tasks.input.setText(saved.draftTask)
+        tasks.attach.set(saved.taskFiles)
         tasks.searchText = saved.search
         saved.openKey?.takeIf { SessionStore.conversation(it).isNotEmpty() }?.let { k ->
-            session = SessionScreen(this, k).also { if (saved.draftReply.isNotEmpty()) it.draft = saved.draftReply }
+            session = SessionScreen(this, k).also { if (saved.draftReply.isNotEmpty()) it.draft = saved.draftReply; it.attach.set(saved.replyFiles) }
         }
         applyLayout(force = true)
     }
@@ -188,51 +182,66 @@ class MainActivity : Activity() {
         val next = Adaptive.select(c.screenWidthDp, c.screenHeightDp)
         if (!force && next == spec) { show(); return }
         spec = next
-        for (v in listOf(content, nav, sidebar, center, activity.view, tasks.view)) (v.parent as? ViewGroup)?.removeView(v)
+        for (v in listOf(content, nav, sidebar, center, tasks.view)) (v.parent as? ViewGroup)?.removeView(v)
         session?.view?.let { (it.parent as? ViewGroup)?.removeView(it) }
         agents.view.let { (it.parent as? ViewGroup)?.removeView(it) }
-        body.removeAllViews(); content.removeAllViews(); center.removeAllViews(); sidebar.removeAllViews(); scrim.removeAllViews()
+        body.removeAllViews(); content.removeAllViews(); center.removeAllViews(); sidebar.removeAllViews()
         if (next.pane == Pane.COMPACT) {
-            tasks.useWide(false)
+            tasks.useWide(false, low = next.lowHeight)
             body.addView(vbox().apply { addView(content, lp(h = 0, weight = 1f)); addView(nav, lp()) }, FrameLayout.LayoutParams(MATCH, MATCH))
         } else {
-            buildSidebar()
-            tasks.useWide(true, sidebar)
+            buildSidebar(next.lowHeight)
+            tasks.useWide(true, low = next.lowHeight, sidebar = sidebar)
             body.addView(hbox().apply {
                 addView(sidebar, LinearLayout.LayoutParams(dp(next.sidebarDp), MATCH))
                 addView(View(this@MainActivity).apply { setBackgroundColor(Ui.p.outline) }, LinearLayout.LayoutParams(1, MATCH))
                 addView(center, lp(0, MATCH, 1f))
-                if (next.activityInline) addView(activitySlot, LinearLayout.LayoutParams(dp(next.activityDp), MATCH))
             }, FrameLayout.LayoutParams(MATCH, MATCH))
         }
         show()
     }
 
-    /** Painel esquerdo: identidade, navegação, Nova tarefa (gradiente), busca e lista hierárquica. */
-    private fun buildSidebar() {
+    /**
+     * Painel esquerdo compacto: identidade + "Nova tarefa" numa linha e Tarefas/Agentes lado a lado
+     * (em janelas baixas, tudo numa única linha). O espaço restante fica para a lista de pastas e sessões.
+     */
+    private fun buildSidebar(low: Boolean) {
         sidebar.orientation = LinearLayout.VERTICAL
         sidebar.setBackgroundColor(Ui.p.bg)
-        sidebar.addView(hbox(18, 14).apply {
-            gravity = Gravity.CENTER_VERTICAL
-            addView(text("»", T.Display, Ui.p.accent))
-            addView(text("KeepOnGo", T.Title), lp(WRAP).margins(l = dp(8)))
-        })
         sideTabs.clear()
-        listOf("Tarefas" to "☑", "Agentes" to "◇").forEachIndexed { i, (label, icon) ->
-            val row = hbox(14, 10).apply {
-                gravity = Gravity.CENTER_VERTICAL
-                addView(text(icon, T.Title, Ui.p.muted), LinearLayout.LayoutParams(dp(26), WRAP))
-                addView(text(label, T.Label), lp(WRAP).margins(l = dp(10)))
-                onTap { session = null; tab = i; show() }
+        val segmented = hbox(3, 3).apply {
+            background = shape(Ui.p.surface, 999f, if (Ui.p.dark) null else Ui.p.outline)
+            listOf("Tarefas", "Agentes").forEachIndexed { i, label ->
+                val t = text(label, T.Label).apply {
+                    gravity = Gravity.CENTER; minHeight = dp(36); setPadding(dp(8), 0, dp(8), 0)
+                    onTap { session = null; tab = i; show() }
+                }
+                sideTabs.add(t)
+                addView(t, lp(0, WRAP, 1f))
             }
-            sideTabs.add(row)
-            sidebar.addView(row, lp().margins(dp(10), dp(2), dp(10), dp(2)))
         }
-        sidebar.addView(text("＋  Nova tarefa", T.Label, Ui.p.onAccent).apply {
-            gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(12))
-            background = touchable(gradient(16f), 16f)
+        val newTask = text(if (low) "＋" else "＋ Nova", T.Label, Ui.p.onAccent).apply {
+            gravity = Gravity.CENTER; minHeight = dp(40); minWidth = dp(40)
+            setPadding(dp(if (low) 0 else 14), 0, dp(if (low) 0 else 14), 0)
+            background = touchable(gradient(999f), 999f); contentDescription = "Nova tarefa"
             onTap(haptic = true) { session = null; tab = 0; show(); tasks.input.requestFocus() }
-        }, lp().margins(dp(12), dp(12), dp(12), dp(12)))
+        }
+        if (low) {
+            sidebar.addView(hbox(10, 6).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(text("»", T.Title, Ui.p.accent).apply { contentDescription = "KeepOnGo" }, lp(WRAP).margins(r = dp(8)))
+                addView(segmented, lp(0, WRAP, 1f))
+                addView(newTask, lp(WRAP).margins(l = dp(8)))
+            })
+        } else {
+            sidebar.addView(hbox(14, 8).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(text("»", T.Title, Ui.p.accent))
+                addView(text("KeepOnGo", T.Headline), lp(0, WRAP, 1f).margins(l = dp(6)))
+                addView(newTask, lp(WRAP))
+            })
+            sidebar.addView(segmented, lp().margins(dp(12), dp(2), dp(12), dp(6)))
+        }
     }
 
     private fun show() {
@@ -261,53 +270,16 @@ class MainActivity : Activity() {
             center.addView(v, FrameLayout.LayoutParams(MATCH, MATCH))
             sidebar.visibility = if (sp.pane == Pane.MEDIUM && s != null && !sidebarOpen) View.GONE else View.VISIBLE
             (sidebar.parent as? LinearLayout)?.getChildAt(1)?.visibility = sidebar.visibility
-            sideTabs.forEachIndexed { i, row ->
+            sideTabs.forEachIndexed { i, t ->
                 val on = s == null && i == tab || (s != null && i == 0)
-                row.background = touchable(if (on) shape(Ui.p.tint(Ui.p.accent, 0x24), 14f) else null, 14f)
-                (row.getChildAt(1) as TextView).setTextColor(if (on) Ui.p.text else Ui.p.muted)
-                (row.getChildAt(0) as TextView).setTextColor(if (on) Ui.p.accent else Ui.p.muted)
+                t.background = touchable(if (on) shape(Ui.p.tint(Ui.p.accent, 0x2A), 999f) else null, 999f)
+                t.setTextColor(if (on) Ui.p.text else Ui.p.muted)
             }
             tasks.org.selectedKey = s?.conversationKey
         }
-        placeActivity()
+        s?.setChrome(sp)
         (s ?: if (tab == 0) tasks else agents).update()
         if (sp.pane != Pane.COMPACT && s != null) tasks.update()
-    }
-
-    /** Atividade: fixa à direita (três painéis) ou sobreposta e recolhível (demais composições). */
-    private fun placeActivity() {
-        val sp = spec ?: return
-        val s = session
-        (activity.view.parent as? ViewGroup)?.removeView(activity.view)
-        activitySlot.removeAllViews(); scrim.removeAllViews()
-        val shown = s != null && activityOpen && (sp.activityInline || overlayRequested)
-        if (sp.activityInline) {
-            scrim.visibility = View.GONE
-            activitySlot.visibility = if (shown) View.VISIBLE else View.GONE
-            if (shown) activitySlot.addView(activity.view, FrameLayout.LayoutParams(MATCH, MATCH).apply { setMargins(0, dp(10), dp(10), dp(10)) })
-        } else {
-            activitySlot.visibility = View.GONE
-            if (shown) {
-                val w = if (sp.pane == Pane.COMPACT) minOf(dp(340), resources.displayMetrics.widthPixels - dp(40)) else dp(sp.activityDp)
-                scrim.addView(activity.view, FrameLayout.LayoutParams(w, MATCH, Gravity.END).apply { setMargins(0, dp(8), dp(8), dp(8)) })
-                if (scrim.visibility != View.VISIBLE) {
-                    scrim.visibility = View.VISIBLE
-                    scrim.alpha = 0f; scrim.animate().alpha(1f).setDuration(160).start()
-                    activity.view.translationX = dpf(40f)
-                    activity.view.animate().translationX(0f).setDuration(200).setInterpolator(android.view.animation.DecelerateInterpolator(1.5f)).start()
-                }
-            } else scrim.visibility = View.GONE
-        }
-        if (shown) activity.update(s!!.chainNow().ifEmpty { SessionStore.conversation(s.conversationKey) })
-        s?.setChrome(sp.pane, shown)
-    }
-
-    /** Mostra/recolhe a Atividade (botão ◷ da conversa, » do painel ou toque fora dele). */
-    fun toggleActivity() {
-        val sp = spec ?: return
-        if (sp.activityInline) activityOpen = !activityOpen
-        else { overlayRequested = !overlayRequested; activityOpen = true }
-        placeActivity()
     }
 
     /** Telas médias: oculta a lista lateral para dar mais espaço à conversa. */
@@ -322,18 +294,44 @@ class MainActivity : Activity() {
         super.onSaveInstanceState(out)
         if (safeMode || !::tasks.isInitialized) return
         out.putString("ui", UiState(tab, session?.conversationKey, tasks.input.text.toString(), session?.draft.orEmpty(),
-            activityOpen, sidebarOpen, tasks.searchText).encode())
+            sidebarOpen, tasks.searchText, tasks.attach.items.toList(), session?.attach?.items?.toList().orEmpty()).encode())
+        out.putString("pickTarget", pickTarget)
     }
 
+    // ───────────── anexos: seletor de documentos do Android ─────────────
+
+    /** Abre o seletor nativo (vários arquivos). O resultado vai para o compositor `target` ("task" | "reply"). */
+    fun pickFiles(target: String) {
+        pickTarget = target
+        val i = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+            .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+        runCatching { startActivityForResult(i, REQ_FILES) }
+            .onFailure { android.widget.Toast.makeText(this, "Nenhum seletor de arquivos disponível neste aparelho", android.widget.Toast.LENGTH_LONG).show() }
+    }
+
+    @Deprecated("API antiga, suficiente aqui")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_FILES || resultCode != RESULT_OK || data == null || !::tasks.isInitialized) return
+        val uris = data.clipData?.let { c -> (0 until c.itemCount).map { c.getItemAt(it).uri } } ?: listOfNotNull(data.data)
+        // Permissão persistente: o anexo continua legível após girar a tela ou se o app for recriado
+        val list = uris.map { u -> FileStage.keep(this, u); FileStage.describe(this, u) }
+        if (list.isEmpty()) return
+        val bar = if (pickTarget == "reply") session?.attach else tasks.attach
+        (bar ?: tasks.attach).add(list)
+    }
+
+    companion object { private const val REQ_FILES = 41 }
+
     fun openConversation(key: String) {
-        session?.let { drafts[it.conversationKey] = it.draft }
-        overlayRequested = false
-        session = SessionScreen(this, key).also { s -> drafts.remove(key)?.let { s.draft = it } }
-        if (spec?.pane == Pane.MEDIUM) sidebarOpen = sidebarOpen // mantém a escolha do usuário
+        stash()
+        session = SessionScreen(this, key).also { s -> drafts.remove(key)?.let { s.draft = it }; draftFiles.remove(key)?.let { s.attach.set(it) } }
         show()
     }
-    fun closeConversation() { session?.let { drafts[it.conversationKey] = it.draft }; session = null; overlayRequested = false; show() }
-    fun onConversationDeleted(key: String) { drafts.remove(key); if (session?.conversationKey == key) closeConversation() }
+    /** Guarda rascunho e anexos da conversa aberta antes de trocar. */
+    private fun stash() { session?.let { drafts[it.conversationKey] = it.draft; draftFiles[it.conversationKey] = it.attach.items.toList() } }
+    fun closeConversation() { stash(); session = null; show() }
+    fun onConversationDeleted(key: String) { drafts.remove(key); draftFiles.remove(key)?.let { FileStage.release(this, it) }; if (session?.conversationKey == key) closeConversation() }
     fun goToAgents() { closeConversation(); tab = 1; show() }
     fun goToTasks() { closeConversation(); tab = 0; show() }
 
@@ -358,7 +356,6 @@ class MainActivity : Activity() {
             (s ?: if (tab == 0) tasks else agents).update()
             // Telas largas: a lista lateral e a Atividade acompanham os eventos ao vivo
             if (spec?.pane != Pane.COMPACT && s != null) tasks.update()
-            if (s != null && activity.view.parent != null) activity.update(s.chainNow())
             login?.update()
         } catch (t: Throwable) {
             CrashLog.record(this, t, "MainActivity.update")
@@ -383,7 +380,6 @@ class MainActivity : Activity() {
     override fun onBackPressed() {
         when {
             safeMode -> @Suppress("DEPRECATION") super.onBackPressed()
-            scrim.visibility == View.VISIBLE -> toggleActivity()
             session != null -> closeConversation()
             tab != 0 && Agents.ALL.any { Agents.ready(this, it.id) } -> goToTasks()
             else -> @Suppress("DEPRECATION") super.onBackPressed()

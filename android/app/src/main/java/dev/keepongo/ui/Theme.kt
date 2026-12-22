@@ -188,3 +188,28 @@ class ActivityBar(ctx: Context) : View(ctx) {
         }
     }
 }
+
+/** Linha que quebra quando falta largura (ex.: todos os agentes visíveis em telas largas). Sem dependências. */
+class FlowRow(ctx: Context, private val gapH: Int = ctx.dp(6), private val gapV: Int = ctx.dp(6)) : ViewGroup(ctx) {
+    override fun onMeasure(wSpec: Int, hSpec: Int) {
+        val maxW = MeasureSpec.getSize(wSpec) - paddingLeft - paddingRight
+        var x = 0; var y = 0; var rowH = 0; var used = 0
+        for (i in 0 until childCount) {
+            val c = getChildAt(i); if (c.visibility == GONE) continue
+            measureChild(c, MeasureSpec.makeMeasureSpec(maxW, MeasureSpec.AT_MOST), hSpec)
+            if (x > 0 && x + c.measuredWidth > maxW) { x = 0; y += rowH + gapV; rowH = 0 }
+            x += c.measuredWidth + gapH; used = maxOf(used, x - gapH); rowH = maxOf(rowH, c.measuredHeight)
+        }
+        setMeasuredDimension(resolveSize(used + paddingLeft + paddingRight, wSpec), resolveSize(y + rowH + paddingTop + paddingBottom, hSpec))
+    }
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val maxW = r - l - paddingLeft - paddingRight
+        var x = 0; var y = 0; var rowH = 0
+        for (i in 0 until childCount) {
+            val c = getChildAt(i); if (c.visibility == GONE) continue
+            if (x > 0 && x + c.measuredWidth > maxW) { x = 0; y += rowH + gapV; rowH = 0 }
+            c.layout(paddingLeft + x, paddingTop + y, paddingLeft + x + c.measuredWidth, paddingTop + y + c.measuredHeight)
+            x += c.measuredWidth + gapH; rowH = maxOf(rowH, c.measuredHeight)
+        }
+    }
+}

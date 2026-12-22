@@ -30,6 +30,8 @@ pub struct TaskSpec {
     pub effort: Option<String>,
     /// Flags extras repassadas ao CLI do agente.
     pub extra_args: Vec<String>,
+    /// Arquivos anexados à mensagem (já copiados para uma pasta do app no envio).
+    pub attachments: Vec<crate::attach::Attachment>,
 }
 
 pub trait Adapter: Send + Sync {
