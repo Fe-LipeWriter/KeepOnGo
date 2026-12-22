@@ -11,7 +11,7 @@ INAPP=0; [ "$KOG_PREFIX" = /data/data/dev.keepongo.app/usr ] && INAPP=1
 K=${KOG_PREFIX:-/data/data/com.vscodroid/kogusr}
 SDK=${KOG_SDK:-$( [ $INAPP = 1 ] && echo "$HOME/.kogsdk" || echo /data/data/com.vscodroid/kogsdk)}
 NATIVE=$(dirname "${KOG_MUSL_LDSO:-/nenhum/libldmusl.so}")
-PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.3
+PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.4
 mkdir -p "$OUT"; rm -rf "$OUT/classes" "$OUT/dex" "$OUT/lib"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/lib/arm64-v8a"
 
 echo "== 1/6 runtime nativo (hooks, loaders, bash)"
@@ -76,6 +76,8 @@ python3 "$ROOT/tools/apkzip.py" "$OUT/base.apk" "$OUT/unsigned.apk" "$OUT/dex/cl
 
 echo "== 6/6 assinatura"
 KS=$SDK/debug.keystore
+# Nunca gera chave nova em silêncio: outra assinatura impede instalar por cima (perde a atualização no lugar)
+if [ ! -f "$KS" ] && [ "${KOG_NEW_KEY:-0}" != 1 ]; then echo "ERRO: $KS não encontrada. Copie a chave original (ou use KOG_NEW_KEY=1 para criar outra, sem compatibilidade)."; exit 1; fi
 [ -f "$KS" ] || sh "$KOG" keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias kog \
   -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=KeepOnGo Debug" >/dev/null
 sh "$KOG" apksigner sign --ks "$KS" --ks-pass pass:android --ks-key-alias kog --out "$OUT/KeepOnGo.apk" "$OUT/unsigned.apk"

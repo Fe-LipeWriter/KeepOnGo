@@ -6,39 +6,6 @@ import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
 
-enum class Status { RUNNING, WAITING_YOU, DONE, FAILED, KILLED }
-
-data class Card(
-    val kind: String, val title: String, val body: String = "", val ok: Boolean = true,
-    /** Pedido de permissão: id no protocolo do agente e a decisão (null = pendente). */
-    val reqId: String? = null, val resolved: String? = null,
-)
-
-data class Session(
-    val id: String,
-    val agent: String,
-    val prompt: String,
-    val cwd: String,
-    val createdMs: Long,
-    val status: Status = Status.RUNNING,
-    val agentSessionId: String? = null,
-    /** id de sessão do agente que esta sessão retoma (cadeia de recuperação). */
-    val resumeOf: String? = null,
-    val cards: List<Card> = emptyList(),
-    val tokens: Long = 0,
-    val costUsd: Double = 0.0,
-    val lastEventMs: Long = createdMs,
-    /** Modelo e esforço pedidos ao iniciar (null = padrão do agente). */
-    val model: String? = null,
-    val effort: String? = null,
-    /** Modelo informado pelo próprio agente e esforço efetivo, quando o agente confirma. */
-    val modelUsed: String? = null,
-    val effortUsed: String? = null,
-    val configConfirmed: Boolean = false,
-    /** Modo de permissões em vigor (ask | edits | auto); muda durante a sessão pelo evento "mode". */
-    val mode: String? = null,
-)
-
 /**
  * Estado único da UI, reconstruído a partir dos eventos do núcleo Rust.
  * Os mesmos eventos ficam em `sessions/<id>.jsonl`, então o estado sobrevive à morte do processo.
@@ -94,8 +61,28 @@ object SessionStore {
 
     /** Exclui só o organizador: as conversas voltam à lista principal e continuam intactas. */
     fun deleteFolder(id: String): Int {
-        val n = synchronized(folderStore) { folderStore.delete(id) }
+        val keys = recencyKeys()
+        val n = synchronized(folderStore) { folderStore.delete(id, keys) }
         persistFolders(); notifyListeners(); return n
+    }
+
+    /** Conversas existentes, da mais recente para a mais antiga (base da lista unificada). */
+    private fun recencyKeys() = conversations().map { it.first }
+
+    /** Lista unificada: pastas e conversas intercaladas, na ordem do usuário. */
+    fun layout(): OrgLayout = recencyKeys().let { k -> synchronized(folderStore) { folderStore.layout(k) } }
+
+    /** Arrastar e soltar (pasta ou conversa). Só muda a organização: nada é interrompido nem apagado. */
+    fun place(token: String, folderId: String?, before: String?): Boolean {
+        val keys = recencyKeys()
+        val ok = synchronized(folderStore) { folderStore.place(token, folderId, before, keys) }
+        if (ok) { persistFolders(); notifyListeners() }
+        return ok
+    }
+
+    fun isExpanded(folderId: String) = synchronized(folderStore) { folderStore.isExpanded(folderId) }
+    fun setExpanded(folderId: String, open: Boolean) {
+        if (synchronized(folderStore) { folderStore.setExpanded(folderId, open) }) persistFolders()
     }
 
     fun moveConversation(key: String, folderId: String?): Boolean {
@@ -233,7 +220,10 @@ object SessionStore {
             return map + (id to (map[id] ?: s))
         }
         val s = map[id] ?: return map
-        return map + (id to reduce(s, o).copy(lastEventMs = ts))
+        val r = reduce(s, o)
+        // Cartões novos recebem o instante do evento (linha do tempo do painel Atividade)
+        val stamped = if (r.cards.size > s.cards.size) r.copy(cards = r.cards.mapIndexed { i, c -> if (i >= s.cards.size && c.ts == 0L) c.copy(ts = ts) else c }) else r
+        return map + (id to stamped.copy(lastEventMs = ts))
     }
 
     private fun reduce(s: Session, o: JSONObject): Session = when (o.optString("kind")) {

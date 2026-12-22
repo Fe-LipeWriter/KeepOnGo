@@ -53,8 +53,12 @@ object Runtime {
         if ("fileMode" !in cur) f.appendText("[core]\n\tfileMode = false\n")
     }
 
-    /** Raiz do armazenamento compartilhado (exige "acesso a todos os arquivos"). */
-    const val SHARED = "/storage/emulated/0"
+    /**
+     * Raiz do armazenamento compartilhado do usuário atual (exige "acesso a todos os arquivos").
+     * Perguntado ao sistema em vez de fixo: perfis secundários/de trabalho usam /storage/emulated/<id>.
+     */
+    @Suppress("DEPRECATION")
+    val SHARED: String by lazy { runCatching { android.os.Environment.getExternalStorageDirectory().path }.getOrNull() ?: "/storage/emulated/0" }
     fun hasSharedAccess() = android.os.Build.VERSION.SDK_INT >= 30 && android.os.Environment.isExternalStorageManager()
 
     fun linkNative(ctx: Context) {

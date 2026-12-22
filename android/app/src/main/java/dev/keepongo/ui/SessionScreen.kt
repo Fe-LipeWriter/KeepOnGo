@@ -56,15 +56,42 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     }
     private var target: Pickers.Conversation? = null
 
+    val conversationKey get() = key
+    fun chainNow() = chain
+    /** Texto em composição (preservado ao trocar de layout/orientação e ao alternar conversas). */
+    var draft: String
+        get() = input.text.toString()
+        set(v) { input.setText(v); input.setSelection(v.length) }
+
+    /** "‹" volta à lista (celular); "☰" mostra/oculta a lista lateral (telas médias); oculto com três painéis. */
+    private val navBtn = a.text("‹", T.Display).apply {
+        gravity = Gravity.CENTER; background = a.touchable(null, 999f); contentDescription = "Voltar"
+    }
+    /** Pasta do projeto e ramificação Git (lida do .git/HEAD; só aparece se existir). */
+    private val place = a.text("", T.Caption, Ui.p.muted, lines = 1).apply { ellipsize = TextUtils.TruncateAt.MIDDLE }
+    private val actBtn = a.text("◷", T.Title, Ui.p.muted).apply {
+        gravity = Gravity.CENTER; background = a.touchable(null, 999f); contentDescription = "Atividade"
+        onTap { a.toggleActivity() }
+    }
+    private var branchAt = 0L
+    private var branch: String? = null
+
+    fun setChrome(pane: Pane, activityShown: Boolean) {
+        when (pane) {
+            Pane.COMPACT -> { navBtn.visibility = View.VISIBLE; navBtn.text = "‹"; navBtn.textSize = 28f; navBtn.onTap { a.closeConversation() } }
+            Pane.MEDIUM -> { navBtn.visibility = View.VISIBLE; navBtn.text = "☰"; navBtn.textSize = 20f; navBtn.contentDescription = "Lista de conversas"; navBtn.onTap { a.toggleSidebar() } }
+            Pane.EXPANDED -> navBtn.visibility = View.GONE
+        }
+        actBtn.setTextColor(if (activityShown) Ui.p.accent else Ui.p.muted)
+        actBtn.background = a.touchable(if (activityShown) a.shape(Ui.p.tint(Ui.p.accent, 0x22), 999f) else null, 999f)
+    }
+
     override val view: View = a.vbox().apply {
         addView(a.hbox(8, 8).apply {
-            addView(a.text("‹", T.Display).apply {
-                gravity = Gravity.CENTER
-                background = a.touchable(null, 999f)
-                onTap { a.closeConversation() }
-            }, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
+            addView(navBtn, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
             addView(avatarBox, lp(WRAP).margins(l = a.dp(2), r = a.dp(10)))
-            addView(a.vbox().apply { addView(name); addView(status, lp().margins(t = a.dp(2))) }, lp(0, WRAP, 1f))
+            addView(a.vbox().apply { addView(name); addView(status, lp().margins(t = a.dp(2))); addView(place, lp().margins(t = a.dp(2))) }, lp(0, WRAP, 1f))
+            addView(actBtn, LinearLayout.LayoutParams(a.dp(40), a.dp(40)))
             addView(a.text("⋯", T.Title, Ui.p.muted).apply {
                 gravity = Gravity.CENTER; background = a.touchable(null, 999f)
                 onTap { moreMenu(this) }
@@ -94,6 +121,9 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         name.text = SessionStore.title(key) ?: Agents.name(last.agent)
         val (label, color) = statusOf(last)
         config.text = configLine(last)
+        val now = System.currentTimeMillis()
+        if (now - branchAt > 5000) { branchAt = now; branch = runCatching { ActivityLog.gitBranch(last.cwd) }.getOrNull() }
+        place.text = "▸ " + last.cwd.replace(Runtime.HOME, "~") + (branch?.let { "  ·  ⎇ $it" } ?: "")
         status.text = label + " · " + ago(last.lastEventMs) + (if (chain.sumOf { it.tokens } > 0) " · ${fmtTokens(chain.sumOf { it.tokens })} tokens" else "")
         status.setTextColor(color)
         bar.visibility = if (last.status == Status.RUNNING) View.VISIBLE else View.INVISIBLE

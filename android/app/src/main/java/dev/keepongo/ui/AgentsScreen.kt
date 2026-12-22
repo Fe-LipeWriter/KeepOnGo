@@ -145,20 +145,12 @@ class AgentsScreen(private val a: MainActivity) : Screen {
         c.addView(check("Retomar tarefas interrompidas", "Se o sistema encerrar um agente, ele continua sozinho",
             prefs.getBoolean("auto_resume", true), null, toggle = { v -> prefs.edit().putBoolean("auto_resume", v).apply() }),
             lp().margins(t = a.dp(12)))
-        val vendor = Build.MANUFACTURER.lowercase()
-        val tip = when {
-            vendor.contains("xiaomi") || vendor.contains("redmi") || vendor.contains("poco") ->
-                "No Xiaomi: em Informações do app, ative \"Início automático\" e escolha \"Sem restrições\" em Economia de bateria."
-            vendor.contains("samsung") -> "No Samsung: em Bateria do app, escolha \"Sem restrições\" e tire o KeepOnGo de \"Apps em suspensão\"."
-            vendor.contains("huawei") || vendor.contains("honor") -> "No Huawei/Honor: em Inicialização de apps, gerencie o KeepOnGo manualmente."
-            else -> null
-        }
-        if (tip != null) {
-            c.addView(a.text(tip, T.Caption, Ui.p.muted), lp().margins(t = a.dp(14)))
-            c.addView(a.button("Abrir ajustes do app", Btn.Tonal) {
-                a.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}")))
-            }, lp(WRAP).margins(t = a.dp(10)))
-        }
+        // Instrução específica só para o fabricante identificado; nos demais, orientação genérica (sem coleta de dados)
+        val tip = VendorTips.forDevice(Build.MANUFACTURER, Build.BRAND)
+        c.addView(a.text(tip.text, T.Caption, Ui.p.muted), lp().margins(t = a.dp(14)))
+        c.addView(a.button("Abrir ajustes do app", Btn.Tonal) {
+            runCatching { a.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}"))) }
+        }, lp(WRAP).margins(t = a.dp(10)))
         bgBox.addView(c)
     }
 

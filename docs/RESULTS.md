@@ -465,3 +465,47 @@ Data: 2026-12-21 · APK: `/sdcard/Download/KeepOnGo.apk` (`dev.keepongo.app`, ve
 - Compatibilidade de instalação por cima da 0.7.1/0.7.2 preservando dados e assinatura.
 
 Nada foi publicado, a ramificação `_dev` não foi integrada a `master` e o APK não foi instalado automaticamente.
+
+# Fase 10 — lista unificada, interface adaptativa e generalização (v0.7.4)
+
+Data: 2026-12-22 · Compilado e testado **dentro do KeepOnGo** · APK: `/sdcard/Download/KeepOnGo.apk` (`dev.keepongo.app`, versionName **0.7.4**, versionCode `179791746`)
+
+## Implementado
+- **Lista unificada** (`ui/OrgList.kt`, `core/Folders.kt`): pastas e conversas intercaladas; pasta expansível com as conversas dentro (recuo e guia, animação escalonada ao abrir e fade/deslize ao fechar, chevron girando). A faixa de pastas no topo foi removida.
+  - Pressionar e segurar → arrastar: sombra flutuante, linha de inserção (recuada dentro de pastas), realce da pasta de destino e rolagem automática proporcional nas bordas. Permite reordenar livremente pastas e conversas, dentro das pastas, e entrar, sair ou trocar de pasta.
+  - Botão ⋯ no canto direito de pastas e conversas; deslizar uma conversa na horizontal abre "Mover para pasta" (alternativa preservada).
+  - Ordem, ordem interna e pastas abertas persistidas em `folders_v1` (linhas novas `R`/`I`/`E`, ignoradas por versões antigas); migração automática da 0.7.3.
+  - Excluir uma pasta devolve as conversas no lugar dela, na ordem interna. Busca de sessões.
+- **Interface adaptativa** (`core/Adaptive.kt`, `ui/MainActivity.kt`, `ui/ActivityPanel.kt`): composição compacta, média ou de três painéis, escolhida por `screenWidthDp/screenHeightDp`.
+  - Barra lateral com identidade, Tarefas/Agentes, "Nova tarefa" em gradiente, busca e lista hierárquica (cartões compactos, destaque discreto da conversa aberta e estado em execução).
+  - Conversa com pasta do projeto e branch no cabeçalho.
+  - Atividade com linha do tempo, arquivos alterados, permissões, agente, pasta, branch, tokens e custo, fixa ou sobreposta e recolhível. Cartões passam a guardar o `ts_ms` do evento.
+  - `configChanges` ampliado (`smallestScreenSize`, `keyboard`, `navigation`) + `onConfigurationChanged` remontando as mesmas Views. `UiState` no `onSaveInstanceState` (aba, conversa aberta, rascunhos, painéis, busca). Rascunhos de resposta por conversa.
+- **Generalização:** dica de bateria por fabricante só para o fabricante identificado (Xiaomi, Samsung, Huawei/Honor, OnePlus/OPPO/realme, vivo); genérica para Motorola, Pixel e os demais, sempre com "Abrir ajustes do app".
+  - Raiz do armazenamento perguntada ao sistema (antes `/storage/emulated/0` fixo).
+  - Comentário e documentos sem pressupor Xiaomi.
+  - Mantidos por necessidade técnica: prefixo de 31 bytes, hooks, ABI arm64 e o manifesto arm64 do Antigravity.
+- **Build:** `build-apk.sh` não gera mais chave nova em silêncio (exige `KOG_NEW_KEY=1`).
+
+## Testes e build
+| Verificação | Resultado |
+|---|---|
+| `cargo test --release` (núcleo) | ✅ **12/12** |
+| `tools/tests/FoldersTest.kt` (JVM) | ✅ **38/38**: os 18 anteriores + ordenação intercalada, reordenar pastas, pasta não entra em pasta, persistência da ordem e da ordem interna, arrastar para dentro, reordenar dentro, mover entre pastas na posição, retirar para posição, conversa nunca duplicada, conversa nova no topo, exclusão sai da ordem salva, **migração 0.7.3**, **exclusão segura** (devolve no lugar da pasta), troca de chave preservando a posição, pasta aberta persistida, **sessões em execução não alteradas** |
+| `tools/tests/AdaptiveTest.kt` (JVM, novo) | ✅ **29/29**: **seleção de layout** (celular em pé/deitado, tablet em pé/deitado, multijanela, janela larga e baixa, dobrável, conversa ≥ 340 dp de 600 a 2000 dp); **fabricantes** (específica só para o identificado, genérica para Motorola/Pixel/desconhecido, ninguém além da Xiaomi vê Xiaomi); atividade só com eventos reais; branch Git (pasta, subpasta, worktree, sem Git); **estado da interface** (encode/decode, corrompido → padrão) |
+| `tools/tests/ModelSelectionTest.kt` / `RepliesTest.kt` | ✅ 18/18 · 7/7 |
+| `tools/build-apk.sh` dentro do KeepOnGo | ✅ 6/6 (Rust, Kotlin, d8, aapt2, zip, apksigner) |
+| Símbolos JNI | ✅ 11 `Java_*` |
+| Assinatura | ✅ v3, certificado `b65f4252…669971`, **idêntico ao da 0.7.3 instalada** (instala por cima) |
+| Tamanho | **7,365,439 bytes** (~7,37 MB; 0.7.3: 7.333.809 bytes → +31,6 KB, sem dependências novas) |
+| SHA-256 | `eb25365a8ed7be9fc8d6a1b1bb5b78272e69aab129e95a21292964404f68626c` |
+| Carga das classes no ART (`dalvikvm64`) | ⚠️ não executável no sandbox do KeepOnGo (o processo aborta sem mensagem); não substituído por suposição |
+
+## Aguardando homologação visual e manual
+- Arrastar e soltar em todas as variações (inclusive com rolagem automática), deslizar para mover, ⋯, animações de pasta.
+- Composições média e de três painéis em celular deitado, tablet e multijanela; Atividade fixa e sobreposta; ☰ e ◷.
+- Girar a tela com agente em execução e texto em composição (a lógica não recria a Activity, mas não foi observada no aparelho).
+- Orientações de fabricante em aparelhos Samsung, Motorola etc.
+- Instalação por cima da 0.7.3, preservando dados, pastas e a nova ordem migrada.
+
+Nada foi publicado e a ramificação `_dev` não foi integrada a `master`.

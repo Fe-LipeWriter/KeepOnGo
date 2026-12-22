@@ -1,6 +1,6 @@
 # Limitações e estado atual
 
-Atualizado em 2026-12-21 (fase 9, v0.7.3). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
+Atualizado em 2026-12-22 (fase 10, v0.7.4). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
 
 ## Estado
 - **Implementado e testado no aparelho:** núcleo Rust (supervisor, adaptadores, log/replay, proxy DNS, instalador de .deb),
@@ -15,7 +15,7 @@ Atualizado em 2026-12-21 (fase 9, v0.7.3). Os resultados detalhados e os testes 
 1. **Phantom process killer (Android 12+)**: o sistema pode matar processos filhos mesmo com o FGS ativo. O app não consegue impedir isso,
    só recuperar: evento `killed` → retomada automática pelo id de sessão do agente (validada fora do app).
    Mitigação pelo usuário: Opções do desenvolvedor → "Desativar restrições de processos filhos" (Android 14+).
-2. **HyperOS/MIUI** (o aparelho de teste é Xiaomi): sem "Sem restrições" + "Início automático", o sistema pode matar o FGS.
+2. **Economia de energia de fabricantes** (ex.: HyperOS/MIUI, One UI, EMUI, ColorOS): sem liberar a execução em segundo plano, o sistema pode matar o FGS. A tela Agentes mostra a orientação do fabricante identificado ou uma genérica; as instruções específicas não foram verificadas em aparelhos de cada marca.
 3. **"Forçar parada"** desativa o START_STICKY (regra do Android): a retomada nesse caso é manual.
 4. `specialUse` exige justificativa na revisão da Play Store; para sideload, não há restrição.
 
@@ -77,3 +77,11 @@ Atualizado em 2026-12-21 (fase 9, v0.7.3). Os resultados detalhados e os testes 
 - **Testado automaticamente (JVM/protocolo):** persistência e operações de pastas (criar, renomear, mover, retirar, excluir devolvendo à lista principal, migração de chave), detecção de esforço embutido no id, não reutilização de esforço incompatível, override explícito de padrão, protocolo ACP sem parâmetro redundante em modelo embutido e com nível configurável quando aplicável.
 - **Ainda depende de validação manual no aparelho:** interface das pastas e gesto de arrastar sem conflito com o submenu; animações e feedback visual; modais personalizados com teclado/IME; seletores roláveis e acesso pelo menu ⋯ durante execução real; atualização dinâmica de níveis no agente real; execução do Antigravity com conta Google em modelos de esforço embutido; instalação por cima preservando dados.
 - **Antigravity:** o catálogo real em cache foi analisado (modelos `...-low/-medium/-high/-xhigh` com opção global de esforço), mas a execução com conta e a confirmação de que o agente aceita todos os modelos configuráveis continuam pendentes.
+
+### Interface 0.7.4 (lista unificada e interface adaptativa)
+- **Não vista rodando:** gestos de arraste (pressionar e segurar, linha de inserção, realce, rolagem pelas bordas), deslizar para mover, animações de expansão e as composições média e de três painéis. A lógica de ordenação, a seleção de layout, a atividade e o estado foram testados na JVM; a parte visual e a interação exigem homologação manual no aparelho, em tablet e em multijanela.
+- O arraste fica desativado durante a busca, porque a lista é plana nesse modo. Pastas não podem ser aninhadas.
+- A Atividade mostra "—" no horário de eventos gravados antes da 0.7.4, cujos cartões não tinham horário.
+- Uma mudança de tema claro/escuro com o app aberto só atualiza as cores ao reabrir o app, como antes.
+- A verificação de classes no ART (`dalvikvm64`) não executa dentro do sandbox do KeepOnGo; nesta versão, a validação do dex se limitou a d8, aapt2 e assinatura.
+- Somente arm64-v8a: o APK não instala em aparelhos de 32 bits ou x86, uma limitação técnica dos binários nativos, não do aparelho de desenvolvimento.

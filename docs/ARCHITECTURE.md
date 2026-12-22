@@ -99,3 +99,9 @@ Detalhes e testes: [RESULTS.md](RESULTS.md). Decisões: ADRs 9–16.
 - **Ditado por voz** como entrada de primeira classe para os prompts.
 - **Comparar agentes**: a mesma tarefa é disparada em 2 agentes, cada um em um *git worktree* separado, e o usuário escolhe o melhor diff (funcionalidade proposta).
 - **Checkpoints**: um commit automático em ref oculta (`refs/keepongo/*`) antes de cada tarefa, o que permite desfazer com um toque.
+
+## Interface adaptativa e lista unificada (0.7.4)
+- `core/Adaptive.kt` (puro): `Adaptive.select(larguraDp, alturaDp)` → `COMPACT | MEDIUM | EXPANDED`; `VendorTips`; `ActivityLog` (linha do tempo, arquivos, permissões e branch a partir dos cartões); `UiState`.
+- `core/Model.kt` (puro): `Session`, `Card` (agora com `ts`), `Status`. `core/Folders.kt` (puro): pastas, atribuições e ordem.
+- `ui/MainActivity`: escolhe a composição em `applyLayout()` (início e `onConfigurationChanged`) e remonta as mesmas Views: `TasksScreen` (lista, busca, compositor), `SessionScreen`, `AgentsScreen` e `ActivityPanel`.
+- `ui/OrgList`: `ListView` com dois tipos de linha (pasta e conversa) e arraste próprio.

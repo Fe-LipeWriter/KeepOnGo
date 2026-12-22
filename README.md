@@ -1,6 +1,6 @@
 # KeepOnGo
 
-**Versão 0.7.3** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.4** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
 > **Situação:** pré-aprovado pela Direção, aguardando **testes de usabilidade em tarefas reais**.
 > Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
@@ -58,6 +58,17 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 - **Modo de permissões ao vivo** (núcleo e JNI): trocar o modo no meio da tarefa aprova na hora os pedidos pendentes que o novo modo permite, sem reiniciar o agente (Claude e OpenCode; o Codex aplica na próxima mensagem).
 
 ### 🧪 Experimentais (compilam e passam na verificação do APK; não foram vistas rodando)
+- **Lista unificada (0.7.4):** pastas e conversas intercaladas na mesma lista, com cartões equivalentes; ao abrir uma pasta, suas conversas aparecem dentro dela (recuo e guia visual, expansão/contração animadas).
+  - Pressionar e segurar inicia o **arraste**: reordenar pastas e conversas, reordenar dentro da pasta, arrastar para dentro, para fora ou entre pastas. Há linha de inserção, realce da pasta de destino e rolagem automática perto das bordas.
+  - Botão **⋯** no canto direito de cada cartão (o submenu saiu do pressionar e segurar). **Deslizar** uma conversa para o lado continua abrindo "Mover para pasta".
+  - A ordem e as pastas abertas são salvas; os dados da 0.7.3 migram sozinhos. Excluir uma pasta devolve as conversas à lista principal, no lugar dela.
+  - Busca de sessões no topo da lista.
+- **Interface adaptativa (0.7.4):** a composição é escolhida pelas dimensões da janela (inclusive multijanela e redimensionamento):
+  - estreita (celular em pé): a experiência atual;
+  - média (celular deitado, tablet em pé): lista lateral compacta e recolhível (☰) + conversa; Atividade sobreposta (◷);
+  - ampla (tablet deitado, telas grandes): três painéis, com navegação, conversa e **Atividade** fixa e recolhível.
+  - O painel **Atividade** mostra a linha do tempo de operações, os arquivos alterados, as permissões e seus estados, o agente, a pasta e a ramificação Git (lida de `.git/HEAD`). Exibe só eventos reais do log.
+  - Girar a tela ou redimensionar a janela não recria a Activity: agentes, rascunhos, rolagem e a conversa aberta continuam. Se o sistema recriá-la, o estado é restaurado.
 - Popovers compactos e animados para modelo, esforço e permissões, e menus ⋯ das conversas e dos agentes.
 - Chips "Próxima mensagem: modelo · esforço" na conversa em faixa rolável (sem compressão), sempre acessíveis também pelo menu ⋯, inclusive durante a execução; chip de permissões sempre disponível.
 - **Pastas de sessões (organizador interno):** criar, renomear e excluir pastas; abrir uma pasta; adicionar/mover/retirar conversas pelo submenu ⋯; pressionar e arrastar um cartão para uma pasta (com alvo destacado e animação), sem conflito com o pressionar-e-segurar do submenu. Excluir pasta devolve as conversas à lista principal e não apaga sessões nem arquivos. Persistência e movimentação testadas na JVM (sem tocar em sessão/log/processo); gesto e interface ainda **não vistos rodando no aparelho**.
@@ -117,7 +128,7 @@ Decisões-chave: o prefixo tem 31 bytes, como o do Termux, o que permite relocar
 1. Abra `KeepOnGo.apk` (em `Download/`) e permita a instalação de fontes desconhecidas. Versões novas instalam por cima e mantêm dados e logins.
 2. Em **Agentes**, toque em **Instalar** no agente desejado. O app baixa o runtime (cerca de 100 MB na primeira vez) e o agente.
 3. Toque em **Entrar** e conclua o login oficial (navegador, código ou chave, conforme o agente).
-4. Em **Execução contínua**, libere a bateria sem restrições e as notificações. No Xiaomi, ative também "Início automático".
+4. Em **Execução contínua**, libere a bateria sem restrições e as notificações. Se o fabricante do aparelho tiver uma economia de energia própria, a tela Agentes mostra a orientação específica dele (ou uma genérica).
 5. Em **Tarefas**, escolha a pasta, o modelo, o esforço e as permissões, descreva a tarefa e envie.
 
 ## Ferramentas de desenvolvimento (`pkg`)
@@ -154,7 +165,7 @@ sh tools/build-apk.sh
 ```
 Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK instalado. A chave original `debug.keystore` (alias `kog`) permanece em `~/.kogsdk/`, área privada do app.
 
-**Verificação usada a cada versão:** build sem erros; carga de todas as classes no ART (`dalvikvm64`, 225/225 na 0.6.0); 10/10 símbolos JNI; `cargo test` (12 testes na 0.7.3, incluindo protocolo ACP de esforço embutido); testes JVM de respostas, pastas e compatibilidade modelo/esforço (`tools/tests`); testes de agentes reais pelo supervisor (`kog`); hash, versão e certificado do APK conferidos no destino.
+**Verificação usada a cada versão:** build sem erros; carga de todas as classes no ART (`dalvikvm64`, 225/225 na 0.6.0); 10/10 símbolos JNI; `cargo test` (12 testes); testes JVM de respostas, pastas/ordenação, interface adaptativa/fabricantes e compatibilidade modelo/esforço (`tools/tests`, 92 verificações na 0.7.4). A carga no ART não roda dentro do sandbox do KeepOnGo (o `dalvikvm64` aborta) e foi feita só nas versões compiladas no VSCodroid; testes de agentes reais pelo supervisor (`kog`); hash, versão e certificado do APK conferidos no destino.
 
 ## Execução em segundo plano
 
@@ -162,7 +173,7 @@ Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK i
 - **WakeLock e WifiLock** durante a execução; `START_STICKY` recria o serviço se o sistema o encerrar.
 - **Retomada automática** de sessões mortas por sinal, a partir do log, com o mesmo modelo e esforço. Paradas pedidas por você nunca são retomadas.
 - **Permissões pela notificação**, sem abrir o app.
-- Guias específicos de fabricante (Xiaomi, Samsung, Huawei/Honor) na tela Agentes.
+- Orientação de bateria por fabricante na tela Agentes: específica só quando o fabricante do aparelho é reconhecido (Xiaomi, Samsung, Huawei/Honor, OnePlus/OPPO/realme, vivo); genérica nos demais.
 
 ## Limitações conhecidas
 
