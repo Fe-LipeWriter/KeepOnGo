@@ -1,6 +1,5 @@
 package dev.keepongo.ui
 
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -207,8 +206,7 @@ class AgentsScreen(private val a: MainActivity) : Screen {
             setOnFocusChangeListener { _, has -> if (!has) keys.edit().putString(k, text.toString().trim()).apply() }
         })
         c.addView(a.button("Registro técnico do ambiente", Btn.Ghost) {
-            AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_DayNight).setTitle("Registro")
-                .setMessage(Bootstrap.log.takeLast(80).joinToString("\n").ifEmpty { "Vazio" }).setPositiveButton("Fechar", null).show()
+            Modal.message(a, "Registro do ambiente", Bootstrap.log.takeLast(80).joinToString("\n"), mono = true)
         }, lp(WRAP).margins(t = a.dp(12)))
         c.addView(a.text("Ambiente: ${Runtime.PREFIX}", T.Caption, Ui.p.muted), lp().margins(t = a.dp(6)))
         advanced.addView(c)

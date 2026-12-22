@@ -2,6 +2,7 @@ package dev.keepongo.ui
 
 import android.content.Context
 import android.text.InputType
+import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -34,17 +35,25 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     private val name = a.text("", T.Headline)
     private val status = a.text("", T.Caption)
     /** Modelo e esforço usados nesta conversa, com indicação de confirmação pelo agente. */
-    private val config = a.text("", T.Caption, Ui.p.muted, lines = 2)
+    private val config = a.text("", T.Caption, Ui.p.muted, lines = 3)
     private val action = FrameLayout(a)
     private val bar = ActivityBar(a)
     private val input = EditText(a)
     private var lastCount = -1
     /** Modelo/esforço da PRÓXIMA mensagem desta conversa (troca sem perder histórico e contexto). */
-    private val nextRow = a.hbox()
-    private val nextModel = a.text("", T.Caption, Ui.p.muted)
-    private val nextEffort = a.text("", T.Caption, Ui.p.muted)
+    private val nextRow = HorizontalScrollView(a).apply { isHorizontalScrollBarEnabled = false; clipToPadding = false }
+    private val nextChips = a.hbox()
+    private val nextLabel = a.text("Próxima mensagem:", T.Caption, Ui.p.muted)
+    private val nextModel = a.text("", T.Caption, Ui.p.muted).apply {
+        maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = a.dp(230)
+    }
+    private val nextEffort = a.text("", T.Caption, Ui.p.muted).apply {
+        maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = a.dp(190)
+    }
     /** Modo de permissões: sempre visível, inclusive com o agente trabalhando. */
-    private val nextMode = a.text("", T.Caption, Ui.p.muted)
+    private val nextMode = a.text("", T.Caption, Ui.p.muted).apply {
+        maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = a.dp(190)
+    }
     private var target: Pickers.Conversation? = null
 
     override val view: View = a.vbox().apply {
@@ -71,6 +80,7 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             adapter = this@SessionScreen.adapter
         }
         addView(list, lp(h = 0, weight = 1f))
+        nextRow.addView(nextChips)
         addView(nextRow, lp().margins(a.dp(14), a.dp(2), a.dp(14), 0))
         addView(replyBar(), lp().margins(a.dp(12), a.dp(4), a.dp(12), a.dp(10)))
     }
@@ -110,6 +120,21 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         if (last != null) items.add(0, MenuItem("Permissões: ${Pickers.modeLabel(Pickers.convMode(a, key, last))}",
             if (last.status == Status.RUNNING || last.status == Status.WAITING_YOU) "Muda agora, sem interromper a tarefa" else "Vale para as próximas mensagens") {
             modeMenu(anchor) })
+        // Acesso permanente a modelo, esforço e pasta, inclusive com a tarefa em execução.
+        target?.let { t ->
+            items.add(if (last != null) 1 else 0, MenuItem("Modelo: ${Pickers.modelLabel(a, t)}", "Troca para a próxima mensagem; histórico e contexto continuam") {
+                Pickers.pickModel(a, anchor, t) { update() }
+            })
+            val effortText = Pickers.effortChip(a, t)
+            if (effortText != null) items.add(if (last != null) 2 else 1, MenuItem(effortText, "Níveis de esforço do modelo escolhido") {
+                Pickers.pickEffort(a, anchor, t, done = { update() })
+            })
+        }
+        val folderId = SessionStore.folderOf(key)
+        val folderName = folderId?.let { id -> SessionStore.folders().firstOrNull { it.id == id }?.name }
+        items += MenuItem("Pasta: ${folderName ?: "Nenhuma"}", "Mover esta conversa para uma pasta ou retirar") {
+            FoldersUI.pick(a, anchor, key) { update() }
+        }
         if (last != null) items += MenuItem("Copiar pasta do projeto", last.cwd.replace(Runtime.HOME, "~")) { copy("Caminho copiado", last.cwd) }
         items += MenuItem("Renomear conversa") { rename() }
         items += MenuItem("Excluir conversa", "Encerra a execução; os arquivos do projeto ficam", danger = true) { confirmDelete(anchor) }
@@ -124,7 +149,9 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
     }
 
     private fun rename() {
-        Pickers.ask(a, "Nome da conversa", SessionStore.title(key) ?: chain.firstOrNull()?.prompt?.take(60) ?: "") { SessionStore.rename(key, it) }
+        Modal.input(a, "Renomear conversa", "Muda só o rótulo na lista; execução, contexto e histórico continuam.",
+            initial = SessionStore.title(key) ?: chain.firstOrNull()?.prompt?.take(60) ?: "",
+            hint = "Nome da conversa", confirmLabel = "Salvar") { SessionStore.rename(key, it); update() }
     }
 
     private fun confirmDelete(anchor: View) {
@@ -136,12 +163,12 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             MenuItem("Cancelar") {}))
     }
 
-    /** Chips acima da resposta: mostram e trocam o modelo/esforço da próxima mensagem. */
+    /** Chips roláveis acima da resposta: mostram e trocam modelo/esforço sem comprimir o texto. */
     private fun bindNext(last: Session) {
         val t = Pickers.Conversation(last.agent, key, last.modelUsed ?: last.model, last.effortUsed ?: last.effort).also { target = it }
-        if (nextRow.childCount == 0) {
-            nextRow.addView(a.text("Próxima mensagem:", T.Caption, Ui.p.muted), lp(WRAP).margins(r = a.dp(6)))
-            for (c in listOf(nextMode, nextModel, nextEffort)) nextRow.addView(c.apply {
+        if (nextChips.childCount == 0) {
+            nextChips.addView(nextLabel, lp(WRAP).margins(r = a.dp(6)))
+            for (c in listOf(nextMode, nextModel, nextEffort)) nextChips.addView(c.apply {
                 setPadding(a.dp(10), a.dp(5), a.dp(10), a.dp(5)); maxLines = 1
                 background = a.touchable(a.shape(Ui.p.surface2, 999f), 999f)
             }, lp(WRAP).margins(r = a.dp(6)))
@@ -158,11 +185,10 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
         val changed = t.changed(a)
         val col = if (changed) Ui.p.accent else Ui.p.muted
         nextModel.setTextColor(col); nextEffort.setTextColor(col)
-        // Com o agente trabalhando, só o modo de permissões continua ajustável (modelo/esforço valem na próxima mensagem)
         val running = last.status == Status.RUNNING || last.status == Status.WAITING_YOU
-        nextModel.visibility = if (running) View.GONE else View.VISIBLE
-        if (running) nextEffort.visibility = View.GONE
-        (nextRow.getChildAt(0) as? TextView)?.text = if (running) "Agora:" else "Próxima mensagem:"
+        nextLabel.text = if (running) "Ajustes:" else "Próxima mensagem:"
+        // Sempre acessíveis (roláveis); com a tarefa em execução, modelo/esforço valem na próxima mensagem e o modo ao vivo.
+        nextModel.visibility = View.VISIBLE
     }
 
     private fun copy(toast: String, text: String) {
@@ -192,8 +218,10 @@ class SessionScreen(private val a: MainActivity, private val key: String) : Scre
             info != null && info.name != id -> "${info.name} · $id"
             else -> id
         }
+        val embedded = info?.embeddedEffort ?: EffortRules.embeddedInId(id).takeIf { s.agent == "antigravity" }
         val effortVal = if (s.configConfirmed) s.effortUsed else s.effort
         val effort = when {
+            embedded != null -> "esforço ${Catalog.effortLabel(embedded)} (definido pelo modelo)"
             s.agent == "gemini" -> "esforço gerenciado pelo Gemini CLI"
             effortVal == null && Catalog.cached(a, s.agent)?.effortSupported == false -> "sem ajuste de esforço"
             effortVal != null -> "esforço ${Catalog.effortLabel(effortVal)} ($effortVal)"

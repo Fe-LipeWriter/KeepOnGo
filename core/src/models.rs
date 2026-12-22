@@ -44,6 +44,20 @@ fn strs(v: Option<&Value>) -> Vec<String> {
     v.and_then(Value::as_array).map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default()
 }
 
+/// Níveis reconhecidos quando o modelo já traz o esforço no próprio identificador
+/// (ex.: `gemini-4-neon-high`, `claude-opus-5-5-low`). Nesse caso, enviar um parâmetro
+/// separado de esforço é redundante e pode ser recusado pelo agente.
+pub fn embedded_effort(id: &str) -> Option<String> {
+    let trimmed = id.trim();
+    let sep = trimmed.rfind(|c: char| matches!(c, '-' | '_' | '/' | ':' | '@' | ' '))?;
+    if sep + 1 >= trimmed.len() { return None; }
+    let tail = trimmed[sep + 1..].to_ascii_lowercase();
+    match tail.as_str() {
+        "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max" | "ultra" => Some(tail),
+        _ => None,
+    }
+}
+
 /// Claude Code: o `initialize` do protocolo de controle devolve os modelos com o ID resolvido e os esforços.
 async fn claude(env: &Env<'_>) -> Result<Value> {
     let mut child = spawn(env, "claude", &["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"], &[])?;
@@ -63,8 +77,10 @@ async fn claude(env: &Env<'_>) -> Result<Value> {
             let exact = m["resolvedModel"].as_str().or(m["value"].as_str()).unwrap_or("").to_string();
             if exact.is_empty() || !seen.insert(exact.clone()) { continue }
             let efforts = if m["supportsEffort"].as_bool().unwrap_or(false) { strs(m.get("supportedEffortLevels")) } else { vec![] };
+            let effort_mode = if efforts.is_empty() { "none" } else { "configurable" };
             out.push(json!({ "id": exact, "name": m["displayName"], "description": m["description"],
-                "efforts": efforts, "defaultEffort": Value::Null, "isDefault": Some(&exact) == default_exact.as_ref(),
+                "efforts": efforts, "defaultEffort": Value::Null, "effortMode": effort_mode, "embeddedEffort": Value::Null,
+                "isDefault": Some(&exact) == default_exact.as_ref(),
                 "legacy": m["overflow"].as_bool().unwrap_or(false) }));
         }
         return Ok(json!({ "agent": "claude", "effortSupported": true, "models": out }));
@@ -94,8 +110,10 @@ async fn codex(env: &Env<'_>) -> Result<Value> {
                     if m["hidden"].as_bool().unwrap_or(false) { continue }
                     let efforts: Vec<String> = m["supportedReasoningEfforts"].as_array().into_iter().flatten()
                         .filter_map(|e| e["reasoningEffort"].as_str().map(String::from)).collect();
+                    let effort_mode = if efforts.is_empty() { "none" } else { "configurable" };
                     out.push(json!({ "id": m["model"].as_str().or(m["id"].as_str()), "name": m["displayName"],
                         "description": m["description"], "efforts": efforts, "defaultEffort": m["defaultReasoningEffort"],
+                        "effortMode": effort_mode, "embeddedEffort": Value::Null,
                         "isDefault": m["isDefault"].as_bool().unwrap_or(false), "legacy": !m["upgrade"].is_null() }));
                 }
                 match v.pointer("/result/nextCursor").and_then(Value::as_str) {
@@ -141,7 +159,8 @@ async fn gemini(env: &Env<'_>) -> Result<Value> {
     let cur = r.pointer("/models/currentModelId").and_then(Value::as_str).unwrap_or("");
     let out: Vec<Value> = r.pointer("/models/availableModels").and_then(Value::as_array).into_iter().flatten().map(|m| json!({
         "id": m["modelId"], "name": m["name"], "description": m["description"],
-        "efforts": [], "defaultEffort": Value::Null, "isDefault": m["modelId"] == cur, "legacy": false })).collect();
+        "efforts": [], "defaultEffort": Value::Null, "effortMode": "none", "embeddedEffort": Value::Null,
+        "isDefault": m["modelId"] == cur, "legacy": false })).collect();
     // O Gemini CLI não oferece nível de raciocínio configurável (fixa thinkingLevel internamente).
     Ok(json!({ "agent": "gemini", "effortSupported": false, "models": out }))
 }
@@ -160,14 +179,33 @@ async fn antigravity(env: &Env<'_>) -> Result<Value> {
     let default_effort = effort_opt.and_then(|o| o["currentValue"].as_str()).filter(|v| *v != "default").map(String::from);
     let model_opt = opts.iter().find(|o| o["id"] == "model");
     let mut out = vec![];
+    let mut push_model = |id: &str, name: &Value, description: &Value, is_default: bool| {
+        // Modelos cujo id já termina no nível (ex.: ...-high) têm esforço embutido:
+        // não expor níveis separados evita combinações conflitantes na UI e no protocolo.
+        let embedded = embedded_effort(id);
+        let (m_efforts, m_default, mode, embedded_val) = if let Some(e) = embedded {
+            (Vec::<String>::new(), Value::Null, "embedded", Value::String(e))
+        } else if !efforts.is_empty() {
+            (efforts.clone(), json!(default_effort), "configurable", Value::Null)
+        } else {
+            (Vec::new(), Value::Null, "none", Value::Null)
+        };
+        out.push(json!({ "id": id, "name": name, "description": description,
+            "efforts": m_efforts, "defaultEffort": m_default, "effortMode": mode, "embeddedEffort": embedded_val,
+            "isDefault": is_default, "legacy": false }));
+    };
     if let Some(list) = r.pointer("/models/availableModels").and_then(Value::as_array) {
         let cur = r.pointer("/models/currentModelId").and_then(Value::as_str).unwrap_or("");
-        for m in list { out.push(json!({ "id": m["modelId"], "name": m["name"], "description": m["description"],
-            "efforts": efforts, "defaultEffort": default_effort, "isDefault": m["modelId"] == cur, "legacy": false })); }
+        for m in list {
+            let id = m["modelId"].as_str().unwrap_or("");
+            push_model(id, &m["name"], &m["description"], id == cur);
+        }
     } else if let Some(o) = model_opt {
         let cur = o["currentValue"].as_str().unwrap_or("");
-        for m in o["options"].as_array().into_iter().flatten() { out.push(json!({ "id": m["value"], "name": m["name"],
-            "description": m["description"], "efforts": efforts, "defaultEffort": default_effort, "isDefault": m["value"] == cur, "legacy": false })); }
+        for m in o["options"].as_array().into_iter().flatten() {
+            let id = m["value"].as_str().unwrap_or("");
+            push_model(id, &m["name"], &m["description"], id == cur);
+        }
     }
     Ok(json!({ "agent": "antigravity", "effortSupported": !efforts.is_empty(), "models": out }))
 }
@@ -189,8 +227,10 @@ async fn opencode(env: &Env<'_>) -> Result<Value> {
     let cur = opt["currentValue"].as_str().unwrap_or("");
     let out: Vec<Value> = opt["options"].as_array().into_iter().flatten().map(|m| {
         let id = m["value"].as_str().unwrap_or("");
+        let efforts = variants.get(id).cloned().unwrap_or_default();
+        let effort_mode = if efforts.is_empty() { "none" } else { "configurable" };
         json!({ "id": id, "name": m["name"], "description": m["description"],
-            "efforts": variants.get(id).cloned().unwrap_or_default(), "defaultEffort": Value::Null,
+            "efforts": efforts, "defaultEffort": Value::Null, "effortMode": effort_mode, "embeddedEffort": Value::Null,
             "isDefault": id == cur, "legacy": false })
     }).collect();
     Ok(json!({ "agent": "opencode", "effortSupported": true, "models": out }))
@@ -250,4 +290,19 @@ pub fn opencode_providers(home: &str) -> anyhow::Result<String> {
     };
     out.sort_by(|a, b| rank(a).cmp(&rank(b)));
     Ok(Value::Array(out).to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn embedded_effort_from_model_id() {
+        assert_eq!(embedded_effort("gemini-4-neon-high").as_deref(), Some("high"));
+        assert_eq!(embedded_effort("gemini-4-neon-xhigh").as_deref(), Some("xhigh"));
+        assert_eq!(embedded_effort("claude-opus-5-5-low").as_deref(), Some("low"));
+        assert_eq!(embedded_effort("gemini-pro-orchestrator").as_deref(), None);
+        assert_eq!(embedded_effort("gemini-pro-orchestrator-neon").as_deref(), None);
+        assert_eq!(embedded_effort("opencode/deepseek-v4.1-flash-free").as_deref(), None);
+    }
 }

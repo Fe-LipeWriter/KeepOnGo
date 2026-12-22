@@ -1,6 +1,6 @@
 # KeepOnGo
 
-**Versão 0.7.1** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.3** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
 > **Situação:** pré-aprovado pela Direção, aguardando **testes de usabilidade em tarefas reais**.
 > Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
@@ -32,7 +32,7 @@ Prioridades do projeto, nesta ordem:
 |---|---|---|---|---|
 | **Claude Code** | `stream-json` + permissões pela interface (`--permission-prompt-tool stdio`) | `claude auth login` (Pro/Max) ou conta do Console | Catálogo dinâmico com esforço por modelo. O modelo é confirmado pelo agente; o esforço é aplicado, mas o agente não confirma qual usou | ✅ tarefas reais, permissões, troca de modelo na conversa |
 | **Codex** | `codex exec --json` (sem aprovações interativas: o modo não interativo não oferece) | `codex login` pelo navegador ou por código de dispositivo | Catálogo via `codex app-server` (`model/list`) | ⚠️ **autenticação com problemas**; execução real ⏳ |
-| **Antigravity** (substitui o Gemini CLI) | Servidor ACP oficial `antigravity acp` | `antigravity login --no-browser` (conta Google) | Lido do ACP; o esforço só aparece se o agente oferecer | 🧪 instala, executa e responde ao ACP; login e tarefa real ⏳ |
+| **Antigravity** (substitui o Gemini CLI) | Servidor ACP oficial `antigravity acp` | `antigravity login --no-browser` (conta Google) | Catálogo ACP: modelos com esforço embutido no id (ex.: `...-high`) são diferenciados dos configuráveis; nenhum esforço separado é enviado quando já está no id | 🧪 catálogo real analisado (cache do CLI) e protocolo testado; login e tarefa real ⏳ |
 | **OpenCode** | ACP `opencode acp` | Tela nativa: provedor → método → navegador ou chave (com Colar) | Catálogo ACP + variantes; modelo e esforço confirmados pelo agente | ✅ tarefas reais, confirmação de esforço, troca de modelo na conversa |
 
 O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoais ao Antigravity). As conversas antigas continuam legíveis.
@@ -49,8 +49,8 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
   - Programas musl (Claude Code, OpenCode) e estáticos (Codex) também executam.
 - **Permissões pela interface:** cartões Permitir / Sempre / Negar na conversa e na notificação (Claude, OpenCode e agentes ACP).
 - **Pastas do usuário:** projetos do app ou qualquer pasta do armazenamento interno (com "acesso a todos os arquivos"); Git funciona nelas.
-- **Catálogo dinâmico de modelos e esforço:** consultado no próprio agente, guardado por 6 h e atualizado em segundo plano.
-- **Troca de modelo e esforço dentro de uma conversa,** sem perder histórico nem contexto. Testado com Claude (Haiku → Sonnet + low) e OpenCode (troca de modelo + high).
+- **Catálogo dinâmico de modelos e esforço:** consultado no próprio agente, guardado por 6 h e atualizado em segundo plano; níveis de esforço também podem ser atualizados sob demanda no próprio seletor.
+- **Troca de modelo e esforço dentro de uma conversa,** sem perder histórico nem contexto. Testado com Claude (Haiku → Sonnet + low) e OpenCode (troca de modelo + high). Modelos com esforço embutido no identificador (Antigravity) não recebem parâmetro redundante; a compatibilidade das regras e do protocolo foi testada automaticamente.
 - **Sem substituições automáticas:** se o agente recusa o modelo, ou se o modelo não oferece o esforço pedido, o turno termina **sem executar** e explica o motivo.
 - **Instalação de ferramentas sob demanda** (`pkg`). Testados no aparelho: Git, Node.js, Python (venv e pip), C/clang, make, Rust (`cargo run`), Java 21, aapt2, d8 e curl.
 - Copiar a resposta, a conversa inteira ou o caminho da pasta.
@@ -59,7 +59,10 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 
 ### 🧪 Experimentais (compilam e passam na verificação do APK; não foram vistas rodando)
 - Popovers compactos e animados para modelo, esforço e permissões, e menus ⋯ das conversas e dos agentes.
-- Chips "Próxima mensagem: modelo · esforço" na conversa, mais o chip de permissões (sempre visível).
+- Chips "Próxima mensagem: modelo · esforço" na conversa em faixa rolável (sem compressão), sempre acessíveis também pelo menu ⋯, inclusive durante a execução; chip de permissões sempre disponível.
+- **Pastas de sessões (organizador interno):** criar, renomear e excluir pastas; abrir uma pasta; adicionar/mover/retirar conversas pelo submenu ⋯; pressionar e arrastar um cartão para uma pasta (com alvo destacado e animação), sem conflito com o pressionar-e-segurar do submenu. Excluir pasta devolve as conversas à lista principal e não apaga sessões nem arquivos. Persistência e movimentação testadas na JVM (sem tocar em sessão/log/processo); gesto e interface ainda **não vistos rodando no aparelho**.
+- Modais compactos e personalizados (cantos arredondados, campo estilizado, animação e teclado) para renomear/criar/confirmar conversas e pastas, substituindo os diálogos legados; compilam, mas ainda não foram vistos rodando.
+- Atualização dinâmica dos níveis de esforço e proteção contra esforço obsoleto/incompatível ao trocar de modelo, com confirmação explícita quando o novo modelo tem esforço embutido ou não aceita o nível anterior.
 - Permissões no menu ⋯ da conversa, no cartão de permissão e na lista; renomear e excluir conversas (menu ⋯ e pressionar e segurar o cartão).
 - Login nativo do OpenCode. O envio da chave pela linha de comando e a leitura das perguntas reais foram validados.
 - Seção **Ferramentas de desenvolvimento** (instalar e remover conjuntos com o tamanho do download).
@@ -73,9 +76,9 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 
 ### ⏳ Pendentes
 - **Testes de usabilidade em tarefas reais**, principal pendência para a aprovação final.
+- Validar manualmente no aparelho as pastas de sessões (criar/mover/arrastar/excluir), os novos modais e os seletores roláveis da conversa; a lógica, persistência e protocolo já passam nos testes automáticos.
 - Resolver o login do Codex; validar o esforço no Codex.
-- Login, modelos, esforço e tarefa real do Antigravity com uma conta Google.
-- Executar o build do KeepOnGo dentro do próprio KeepOnGo.
+- Login, modelos, esforço (incluindo modelos com esforço embutido) e tarefa real do Antigravity com uma conta Google.
 - Aprovações interativas no Codex (dependem do CLI).
 
 ## Arquitetura
@@ -84,7 +87,7 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 ┌──────────────── App Android (Kotlin, Views nativas, sem AndroidX) ────────────────┐
 │ MainActivity ─ Tarefas · Agentes · Conversa · Popovers · LoginSheet · Ferramentas │
 │ AgentService (Foreground Service + WakeLock) ─ notificações, retomada automática  │
-│ SessionStore (reduz eventos JSONL) · Catalog · Accounts/Logins (PTY) · Tools      │
+│ SessionStore (eventos JSONL + pastas) · Catalog · Accounts/Logins (PTY) · Tools   │
 └───────────────────────────────┬───────────────────────────────────────────────────┘
                                 │ JNI (10 funções)
 ┌───────────────────────────────▼──────────── núcleo Rust (tokio) ──────────────────┐
@@ -143,15 +146,15 @@ sh tools/kog sh -c 'cd core && cargo test --release'
 Pré-requisitos: `android.jar` e `debug.keystore` em `/data/data/com.vscodroid/kogsdk/`; bibliotecas musl do Alpine em `kogsdk/alpine/`.
 Scripts em diretórios de app não são executáveis diretamente (W^X): use sempre `sh <script>`. A ferramenta `tools/kog` roda comandos no mesmo ambiente limpo usado pelo app.
 
-**Dentro do próprio KeepOnGo (🧪 preparado, não executado):**
+**Dentro do próprio KeepOnGo (✅ validado a partir da versão 0.7.2):**
 ```sh
 pkg install rust c android python
-mkdir -p ~/.kogsdk   # copie android.jar e a debug.keystore atual (mesma assinatura = atualização no lugar)
+mkdir -p ~/.kogsdk   # copie android.jar e a debug.keystore original (mesma assinatura = atualização no lugar)
 sh tools/build-apk.sh
 ```
-Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK instalado.
+Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK instalado. A chave original `debug.keystore` (alias `kog`) permanece em `~/.kogsdk/`, área privada do app.
 
-**Verificação usada a cada versão:** build sem erros; carga de todas as classes no ART (`dalvikvm64`, 225/225 na 0.6.0); 10/10 símbolos JNI; `cargo test`; testes de agentes reais pelo supervisor (`kog`); hash, versão e certificado do APK conferidos no destino.
+**Verificação usada a cada versão:** build sem erros; carga de todas as classes no ART (`dalvikvm64`, 225/225 na 0.6.0); 10/10 símbolos JNI; `cargo test` (12 testes na 0.7.3, incluindo protocolo ACP de esforço embutido); testes JVM de respostas, pastas e compatibilidade modelo/esforço (`tools/tests`); testes de agentes reais pelo supervisor (`kog`); hash, versão e certificado do APK conferidos no destino.
 
 ## Execução em segundo plano
 

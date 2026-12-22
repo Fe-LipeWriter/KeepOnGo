@@ -168,9 +168,18 @@ pub struct Acp {
 
 impl Acp {
     pub fn new(t: &TaskSpec) -> Self {
+        // Se o modelo já traz o esforço no id (ex.: antigravity ...-high), não carregar um
+        // esforço separado: ele seria redundante/incompatível e poderia bloquear a execução.
+        let embedded = t.model.as_deref().and_then(crate::models::embedded_effort);
+        let effort = t.effort.clone().filter(|_| embedded.is_none());
         Self { prompt: t.prompt.clone(), cwd: t.cwd.clone(), resume: t.resume.clone(), model: t.model.clone(),
             next_id: 1, session_id: None, loading: false, pending: HashMap::new(), thought: String::new(),
-            tools_seen: HashSet::new(), set_model_id: None, effort: t.effort.clone(), set_effort_id: None, applied_model: None }
+            tools_seen: HashSet::new(), set_model_id: None, effort, set_effort_id: None, applied_model: None }
+    }
+
+    fn embedded_effort(&self) -> Option<String> {
+        self.model.as_deref().or(self.applied_model.as_deref())
+            .and_then(crate::models::embedded_effort)
     }
 
     fn req(&mut self, method: &str, params: Value) -> (u64, String) {
@@ -328,6 +337,8 @@ impl Protocol for Acp {
                 // Modelo escolhido pelo usuário, se o agente expõe a opção "model"
                 let has_model_opt = result.get("configOptions").and_then(Value::as_array)
                     .map(|a| a.iter().any(|o| s(o, "id") == Some("model"))).unwrap_or(false);
+                let embedded_default = self.model.as_deref().or(echoed.as_deref())
+                    .and_then(crate::models::embedded_effort);
                 if let (Some(m), true) = (self.model.clone(), has_model_opt) {
                     let (id, l) = self.req("session/set_config_option", json!({ "sessionId": sid, "configId": "model", "value": m }));
                     self.set_model_id = Some(id);
@@ -338,6 +349,10 @@ impl Protocol for Acp {
                     self.set_model_id = Some(id);
                     self.applied_model = Some(m);
                     out.replies.push(l);
+                } else if let Some(e) = embedded_default {
+                    // Modelo já embute o esforço no identificador: não envio parâmetro extra
+                    out.events.push(E::Config { model: echoed.clone().or(self.model.clone()), effort: Some(e), confirmed: true });
+                    out.replies.push(self.prompt_line());
                 } else if let Some(want) = self.effort.clone() {
                     // Modelo padrão + esforço escolhido: aplica o esforço direto, se o agente oferecer esse nível
                     let opts = result.get("configOptions").and_then(Value::as_array).cloned().unwrap_or_default();
@@ -366,7 +381,12 @@ impl Protocol for Acp {
                 let want = self.effort.clone();
                 let supported = effort_opt.map(|o| o.get("options").and_then(Value::as_array).map(|a| a.iter()
                     .any(|v| s(v, "value") == want.as_deref())).unwrap_or(false)).unwrap_or(false);
-                if Some(x) == self.set_model_id && want.is_some() && supported {
+                let embedded = self.embedded_effort();
+                if Some(x) == self.set_model_id && embedded.is_some() {
+                    // Esforço já definido pelo identificador do modelo: não enviar opção separada
+                    out.events.push(E::Config { model: self.applied_model.clone(), effort: embedded, confirmed: true });
+                    out.replies.push(self.prompt_line());
+                } else if Some(x) == self.set_model_id && want.is_some() && supported {
                     let sid = self.session_id.clone().unwrap_or_default();
                     let (id, l) = self.req("session/set_config_option", json!({ "sessionId": sid, "configId": effort_cfg, "value": want }));
                     self.set_effort_id = Some(id);

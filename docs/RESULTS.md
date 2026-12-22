@@ -421,3 +421,47 @@ Data: 2026-12-21 · APK: `/sdcard/Download/KeepOnGo.apk` (`dev.keepongo.app`, ve
 | Cópia em `/sdcard/Download/KeepOnGo.apk` | ✅ SHA-256, versão e certificado idênticos ao build |
 
 O APK em Downloads que estava assinado com a chave provisória incorreta foi substituído somente após a confirmação do certificado original. Nada foi publicado e a ramificação `_dev` não foi integrada a `master`.
+
+---
+
+# Fase 9 — v0.7.3: pastas de sessões, modais compactos e esforço por modelo
+
+Data: 2026-12-21 · APK: `/sdcard/Download/KeepOnGo.apk` (`dev.keepongo.app`, versionName **0.7.3**, versionCode `179790596`)
+
+## Implementado
+- **Pastas de sessões (organizador interno, não diretórios de projeto):**
+  - criar, renomear e excluir pastas; abrir uma pasta para ver suas conversas;
+  - adicionar/mover/retirar conversas pelo submenu ⋯ da sessão (na lista e na conversa);
+  - pressionar e arrastar o cartão para uma pasta ou para a lista principal, com alvo destacado, sombra, haptic e transições suaves;
+  - `DragListView` + arme por breve pressão separa o arraste do pressionar-e-segurar (submenu), sem sequestrar a rolagem imediata;
+  - persistência em `SharedPreferences` (`conversations/folders_v1`) via `FolderStore` puro; ao mudar a chave da conversa (`id local → id do agente`) a pasta é migrada;
+  - excluir pasta remove só a atribuição: as conversas retornam à lista principal e sessão, log, contexto, execução e arquivos do projeto não são tocados.
+- **Modais compactos próprios (`Modal`):** cantos arredondados, campo estilizado, animação de entrada/saída, ajuste ao teclado e IME "concluir"; usados em renomear conversa/pasta, criar pasta, confirmar exclusões, URL de clone, identificador de modelo e escolha de pastas/provedores. Os `AlertDialog` legados da lista de tarefas/seletores/registro foram substituídos.
+- **Seletores de modelo/esforço na conversa:** faixa horizontal rolável com limite de largura e reticências (não comprime nem some), sempre visíveis inclusive com o agente trabalhando; acesso permanente também pelo menu ⋯ (Modelo, Esforço, Permissões e Pasta). Permissões continuam ajustáveis ao vivo durante a execução.
+- **Esforço dinâmico e embutido:**
+  - nova opção "↻ Atualizar níveis de esforço" no seletor de esforço (reconsulta o CLI e reabre o seletor);
+  - `ModelInfo.effortMode` (`configurable`/`embedded`/`none`) e `embeddedEffort`; modelos como `gemini-4-neon-high` (Antigravity, catálogo real em cache) são reconhecidos como esforço embutido no id;
+  - protocolo ACP não envia `set_config_option` de esforço para modelo com esforço embutido e não bloqueia a execução por um esforço antigo; modelo configurável continua aplicando o nível escolhido;
+  - trocar de modelo não reutiliza esforço incompatível: pede novo nível ou confirma explicitamente a remoção; override explícito de "padrão" não volta ao esforço antigo da última execução.
+
+## Testes e build
+| Verificação | Resultado |
+|---|---|
+| `cargo test --release` (núcleo) | ✅ **12/12** (lib 5 + adapters 4 + models 1 + protocol 2: novo `embedded_effort_from_model_id` e 2 testes ACP de esforço embutido/configurável) |
+| `tools/tests/FoldersTest.kt` (JVM) | ✅ **18/18**, `TUDO OK` (criação, renomeação, persistência, acentos, movimentação, retirada, exclusão de pasta devolvendo conversas, migração de chave) |
+| `tools/tests/ModelSelectionTest.kt` (JVM) | ✅ **18/18**, `TUDO OK` (detecção de esforço no id, cache legado, níveis configuráveis, confirmação de remoção, override explícito nulo) |
+| `tools/tests/RepliesTest.kt` (JVM, regressão 0.7.2) | ✅ **7/7**, `TUDO OK` |
+| `tools/build-apk.sh` dentro do KeepOnGo | ✅ build 6/6 concluído |
+| Assinatura (`apksigner verify`) | ✅ v3 válida; certificado `b65f4252…669971`, mesma chave original (alias `kog`, sem gerar outra chave) |
+| Conteúdo do APK | ✅ `dev.keepongo.app`, `versionName 0.7.3`, `targetSdkVersion 35`, `versionCode 179790596` |
+| SHA-256 do `build/KeepOnGo.apk` | `59010184be0e24f4b5312f49554e5777b9c58f0d20a3412c83731dd885c56394` |
+| Cópia em `/sdcard/Download/KeepOnGo.apk` | verificada com mesmo SHA-256, versão e certificado do build |
+
+## Aguardando validação manual no aparelho
+- Interface e gestos das pastas (arrastar cartão, alvo de soltura, abrir/renomear/excluir pasta), animações e responsividade em telas estreitas.
+- Modais personalizados com teclado real (abertura, foco, IME, ajuste de tela).
+- Seletores roláveis e acesso pelo menu ⋯ durante execução real de um agente.
+- Antigravity com conta Google: execução usando modelos com esforço embutido e atualização dinâmica dos níveis pelo ACP real.
+- Compatibilidade de instalação por cima da 0.7.1/0.7.2 preservando dados e assinatura.
+
+Nada foi publicado, a ramificação `_dev` não foi integrada a `master` e o APK não foi instalado automaticamente.

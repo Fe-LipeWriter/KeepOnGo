@@ -61,11 +61,47 @@ object SessionStore {
     private var dir: File? = null
     /** Ids de sessões excluídas: eventos tardios (ex.: o encerramento) não as fazem reaparecer. */
     private val deleted = java.util.Collections.synchronizedSet(HashSet<String>())
+    /** Organizador interno de conversas em pastas (não mexe em sessões nem em arquivos do projeto). */
+    private val folderStore = FolderStore()
 
     fun init(ctx: android.content.Context, sessionsDir: File) {
         prefs = ctx.getSharedPreferences("conversations", android.content.Context.MODE_PRIVATE)
         dir = sessionsDir
         deleted.addAll(prefs!!.getStringSet("deleted", emptySet())!!)
+        synchronized(folderStore) { folderStore.load(prefs!!.getString("folders_v1", null)) }
+    }
+
+    // ───────────── pastas de sessões ─────────────
+
+    private fun persistFolders() {
+        prefs?.edit()?.putString("folders_v1", synchronized(folderStore) { folderStore.encode() })?.apply()
+    }
+
+    fun folders(): List<Folder> = synchronized(folderStore) { folderStore.folders() }
+    fun folderOf(key: String): String? = synchronized(folderStore) { folderStore.folderOf(key) }
+    fun folderCount(folderId: String): Int = synchronized(folderStore) { folderStore.count(folderId) }
+
+    fun createFolder(name: String): Folder {
+        val f = synchronized(folderStore) { folderStore.create(name) }
+        persistFolders(); notifyListeners(); return f
+    }
+
+    fun renameFolder(id: String, name: String): Boolean {
+        val ok = synchronized(folderStore) { folderStore.rename(id, name) }
+        if (ok) { persistFolders(); notifyListeners() }
+        return ok
+    }
+
+    /** Exclui só o organizador: as conversas voltam à lista principal e continuam intactas. */
+    fun deleteFolder(id: String): Int {
+        val n = synchronized(folderStore) { folderStore.delete(id) }
+        persistFolders(); notifyListeners(); return n
+    }
+
+    fun moveConversation(key: String, folderId: String?): Boolean {
+        val ok = synchronized(folderStore) { folderStore.move(key, folderId) }
+        if (ok) { persistFolders(); notifyListeners() }
+        return ok
     }
 
     /** Nome dado pelo usuário (null = o primeiro pedido da conversa). */
@@ -86,6 +122,8 @@ object SessionStore {
         val ids = chain.map { it.id }
         deleted.addAll(ids)
         prefs?.edit()?.putStringSet("deleted", HashSet(deleted))?.remove("title_$key")?.apply()
+        synchronized(folderStore) { folderStore.removeSession(key) }
+        persistFolders()
         synchronized(this) { sessions = sessions - ids.toSet() }
         ids.forEach { deleteLog(it) }
         notifyListeners()
@@ -103,8 +141,18 @@ object SessionStore {
         if (o.optString("kind").startsWith("pty")) { Logins.onEvent(o); return }
         // Conversa excluída: ignora eventos tardios e apaga o que o núcleo ainda gravou no log
         if (o.optString("session") in deleted) { if (o.optString("kind") == "_ended") deleteLog(o.optString("session")); return }
-        val before = sessions[o.optString("session")]
+        val id = o.optString("session")
+        val before = sessions[id]
+        val oldKey = before?.let { convKey(it) }
         synchronized(this) { sessions = apply(sessions, o) }
+        // O id de sessão do agente pode mudar a chave da conversa: preserva a pasta atribuída.
+        val after = sessions[id]
+        if (before != null && after != null) {
+            val newKey = convKey(after)
+            if (oldKey != null && newKey != oldKey) {
+                if (synchronized(folderStore) { folderStore.renameKey(oldKey, newKey) }) persistFolders()
+            }
+        }
         // Pedido de permissão ao vivo (não no replay): o serviço mostra notificação com Permitir/Negar
         if (o.optString("kind") == "permission_request") sessions[o.optString("session")]?.let { s ->
             s.cards.lastOrNull { it.kind == "permission" }?.let { c -> permissionListener?.invoke(s, c) }

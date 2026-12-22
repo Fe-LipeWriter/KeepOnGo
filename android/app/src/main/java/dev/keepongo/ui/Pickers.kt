@@ -1,20 +1,15 @@
 package dev.keepongo.ui
 
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.Toast
 import dev.keepongo.core.*
-import org.json.JSONArray
 import java.io.File
 
 /** Seletores compartilhados: modo de permissão, modelo por agente e pasta de trabalho. */
 object Pickers {
-    private fun dialog(a: Context) = AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_DayNight)
     private fun prefs(a: Context) = a.getSharedPreferences("prefs", Context.MODE_PRIVATE)
 
     // ───────────── modo de permissão ─────────────
@@ -83,13 +78,26 @@ object Pickers {
         }
     }
 
-    /** Conversa: começa com o que a última execução usou; mudanças valem para a próxima mensagem. */
+    /**
+     * Conversa: começa com o que a última execução usou; mudanças valem para a próxima mensagem.
+     * Overrides explícitos usam string vazia para representar "padrão" (null), pois remover a chave
+     * faria o app voltar silenciosamente ao esforço antigo da última execução.
+     */
     class Conversation(agent: String, private val key: String, private val lastModel: String?, private val lastEffort: String?) : Target(agent) {
         private fun p(a: Context) = a.getSharedPreferences("conv", Context.MODE_PRIVATE)
-        override fun model(a: Context) = if (p(a).contains("m_$key")) p(a).getString("m_$key", null) else lastModel
-        override fun effort(a: Context) = if (p(a).contains("e_$key")) p(a).getString("e_$key", null) else lastEffort
+        override fun model(a: Context): String? {
+            val p = p(a)
+            return EffortRules.resolveOverride(p.contains("m_$key"), p.getString("m_$key", null), lastModel).value
+        }
+        override fun effort(a: Context): String? {
+            val p = p(a)
+            return EffortRules.resolveOverride(p.contains("e_$key"), p.getString("e_$key", null), lastEffort).value
+        }
         override fun set(a: Context, model: String?, effort: String?) {
-            p(a).edit().putString("m_$key", model).putString("e_$key", effort).apply()
+            p(a).edit()
+                .putString("m_$key", EffortRules.overrideValue(model))
+                .putString("e_$key", EffortRules.overrideValue(effort))
+                .apply()
         }
         fun changed(a: Context) = model(a) != lastModel || effort(a) != lastEffort
     }
@@ -106,12 +114,13 @@ object Pickers {
     }
     fun modelLabel(a: Context, agent: String) = modelLabel(a, Defaults(agent))
 
-    /** Chip de esforço: null quando o modelo não oferece níveis (então o chip some). */
+    /** Chip de esforço: null quando não há ajuste separado (ex.: Gemini), exceto se houver valor antigo. */
     fun effortChip(a: Context, t: Target): String? {
-        val levels = Catalog.effortsFor(a, t.agent, t.model(a))
+        val info = Catalog.effortInfo(a, t.agent, t.model(a))
         val e = t.effort(a)
-        if (levels.isEmpty()) return e?.let { "Esforço: $it ⚠" } // guardado mas não oferecido: mostra, não troca
-        return e?.let { "Esforço: ${Catalog.effortLabel(it)}" + (if (it in levels) "" else " ⚠") } ?: "Esforço padrão"
+        if (info.embedded != null) return "Esforço: ${Catalog.effortLabel(info.embedded)} (no modelo)"
+        if (info.levels.isEmpty()) return e?.let { "Esforço: ${Catalog.effortLabel(it)} ⚠" }
+        return e?.let { "Esforço: ${Catalog.effortLabel(it)}" + (if (it in info.levels) "" else " ⚠") } ?: "Esforço padrão"
     }
     fun effortChip(a: Context, agent: String) = effortChip(a, Defaults(agent))
 
@@ -131,12 +140,20 @@ object Pickers {
             var legacyHeader = false
             for (m in models) {
                 if (m.legacy && !legacyHeader) { p.divider(); p.header("Versões anteriores"); legacyHeader = true }
+                val trail = when {
+                    m.effortMode == "embedded" -> "esforço no modelo"
+                    m.efforts.isNotEmpty() && entry.effortSupported -> "⚡${m.efforts.size}"
+                    else -> null
+                }
                 p.item(m.name, m.id + (m.description?.let { " · $it" } ?: ""), selected = m.id == cur,
-                    trailing = if (m.efforts.isNotEmpty() && entry.effortSupported) "⚡${m.efforts.size}" else null) { chooseModel(a, anchor, t, m.id, done) }
+                    trailing = trail) { chooseModel(a, anchor, t, m.id, done) }
             }
             p.divider()
             p.item("↻ Atualizar lista", tone = Ui.p.accent) { refreshThen(a, t.agent) { pickModel(a, anchor, t, done) } }
-            p.item("Outro identificador…", tone = Ui.p.accent) { ask(a, "Identificador exato do modelo", cur ?: "") { chooseModel(a, anchor, t, it, done) } }
+            p.item("Outro identificador…", tone = Ui.p.accent) {
+                Modal.input(a, "Outro identificador de modelo", "O valor exato aceito pelo agente.", initial = cur ?: "",
+                    hint = "ID do modelo", confirmLabel = "Usar") { chooseModel(a, anchor, t, it, done) }
+            }
         }
         fill(pop); pop.show()
         if (Catalog.stale(a, t.agent)) Thread {
@@ -146,45 +163,74 @@ object Pickers {
     }
 
     /**
-     * Troca de modelo sem substituições automáticas: se o esforço atual não existe no novo
-     * modelo, o usuário escolhe o nível antes de a troca valer (fechar sem escolher = nada muda).
+     * Troca de modelo sem substituições automáticas: modelo com esforço embutido não recebe nível
+     * separado; se o esforço antigo não existe no novo modelo, o usuário decide antes de a troca valer.
      */
     private fun chooseModel(a: MainActivity, anchor: android.view.View, t: Target, id: String?, done: () -> Unit) {
-        val levels = Catalog.effortsFor(a, t.agent, id)
+        val info = Catalog.effortInfo(a, t.agent, id)
         val e = t.effort(a)
-        when {
-            e == null || e in levels -> { t.set(a, id, e); done(); if (e == null && levels.isNotEmpty()) pickEffort(a, anchor, t, id, done) }
-            else -> {
-                if (levels.isEmpty()) {
-                    // O novo modelo não tem níveis: pede confirmação para remover o esforço
-                    Popover(a, anchor).apply {
-                        header("${Catalog.displayName(a, t.agent, id) ?: "Este modelo"} não oferece ajuste de esforço",
-                            "O esforço \"${Catalog.effortLabel(e)}\" deixaria de valer.")
-                        item("Trocar e usar o padrão do modelo") { t.set(a, id, null); done() }
-                        item("Manter o modelo atual", tone = Ui.p.muted) { done() }
-                    }.show()
-                } else pickEffort(a, anchor, t, id, done, why = "\"${Catalog.effortLabel(e)}\" não existe neste modelo. Escolha o nível:")
+        when (val sw = EffortRules.decideSwitch(id, info.levels, info.embedded, e)) {
+            is EffortRules.Switch.Apply -> { t.set(a, sw.model, sw.effort); done() }
+            is EffortRules.Switch.AskEffort -> {
+                val why = sw.incompatible?.let { "\"${Catalog.effortLabel(it)}\" não existe neste modelo. Escolha o nível:" }
+                    ?: "Escolha o esforço para este modelo (ou use o padrão):"
+                pickEffort(a, anchor, t, sw.model, done, why)
+            }
+            is EffortRules.Switch.ConfirmRemove -> {
+                val embedded = sw.embedded
+                Popover(a, anchor).apply {
+                    if (embedded != null) header("Este modelo traz o esforço no próprio identificador",
+                        "Esforço do modelo: ${Catalog.effortLabel(embedded)}. O ajuste separado \"${Catalog.effortLabel(sw.oldEffort)}\" será removido.")
+                    else header("${Catalog.displayName(a, t.agent, sw.model) ?: "Este modelo"} não oferece ajuste de esforço",
+                        "O esforço \"${Catalog.effortLabel(sw.oldEffort)}\" deixaria de valer.")
+                    item(if (embedded != null) "Trocar e usar o modelo como está" else "Trocar e usar o padrão do modelo") {
+                        t.set(a, sw.model, null); done()
+                    }
+                    item("Manter o modelo atual", tone = Ui.p.muted) { done() }
+                }.show()
             }
         }
     }
 
-    /** Popover de esforço: só os níveis que o modelo declara. `forModel` = troca pendente de modelo. */
+    /** Popover de esforço: níveis do modelo, esforço embutido e atualização dinâmica da lista. */
     fun pickEffort(a: MainActivity, anchor: android.view.View, t: Target, forModel: String? = t.model(a), done: () -> Unit, why: String? = null) {
         val m = Catalog.find(a, t.agent, forModel)
-        val levels = Catalog.effortsFor(a, t.agent, forModel)
+        val info = Catalog.effortInfo(a, t.agent, forModel)
+        val levels = info.levels
+        if (info.embedded != null) {
+            Popover(a, anchor).apply {
+                header("Esforço definido pelo modelo",
+                    "${m?.name ?: info.embedded} usa ${Catalog.effortLabel(info.embedded)} no próprio identificador; não há nível separado para enviar.")
+                if (t.effort(a) != null) item("Remover ajuste separado e usar o padrão") { t.set(a, forModel, null); done() }
+                item("Ok", tone = Ui.p.muted) { }
+                divider()
+                item("↻ Atualizar níveis de esforço", tone = Ui.p.accent) {
+                    refreshThen(a, t.agent) { pickEffort(a, anchor, t, forModel, done, why) }
+                }
+            }.show()
+            return
+        }
         if (levels.isEmpty()) {
             Popover(a, anchor).apply {
                 header(if (Catalog.cached(a, t.agent)?.effortSupported == false) "${Agents.name(t.agent)} não oferece ajuste de esforço" else "Este modelo não oferece níveis de esforço")
                 t.effort(a)?.let { e -> item("Remover \"${Catalog.effortLabel(e)}\" e usar o padrão") { t.set(a, forModel, null); done() } }
                 item("Ok", tone = Ui.p.muted) { }
+                divider()
+                item("↻ Atualizar níveis de esforço", tone = Ui.p.accent) {
+                    refreshThen(a, t.agent) { pickEffort(a, anchor, t, forModel, done, why) }
+                }
             }.show()
             return
         }
         val cur = if (forModel == t.model(a)) t.effort(a) else null
         Popover(a, anchor).apply {
             header("Esforço · ${m?.name ?: Agents.name(t.agent)}", why)
-            item("Padrão do modelo", m?.defaultEffort?.let { "${Catalog.effortLabel(it)} · $it" }, selected = cur == null && why == null) { t.set(a, forModel, null); done() }
+            item("Padrão do modelo", m?.defaultEffort?.let { "${Catalog.effortLabel(it)} · $it" }, selected = cur == null) { t.set(a, forModel, null); done() }
             for (l in levels) item(Catalog.effortLabel(l), l, selected = l == cur) { t.set(a, forModel, l); done() }
+            divider()
+            item("↻ Atualizar níveis de esforço", tone = Ui.p.accent) {
+                refreshThen(a, t.agent) { pickEffort(a, anchor, t, forModel, done, why) }
+            }
         }.show()
     }
 
@@ -199,46 +245,53 @@ object Pickers {
         }.start()
     }
 
-    // ───────────── pastas ─────────────
+    // ───────────── pastas de trabalho (projeto) ─────────────
 
     /** Navegador de pastas: projetos do app e (com permissão) o armazenamento interno inteiro. */
     fun pickFolder(a: MainActivity, start: File? = null, done: (File) -> Unit) {
-        val dir = start
-        if (dir == null) {
-            val roots = mutableListOf("Projetos do KeepOnGo" to Runtime.projectsDir())
-            roots += "Armazenamento interno" + (if (Runtime.hasSharedAccess()) "" else " (permitir acesso)") to File(Runtime.SHARED)
-            dialog(a).setTitle("Onde o agente vai trabalhar?").setItems(roots.map { it.first }.toTypedArray()) { _, i ->
-                val f = roots[i].second
+        if (start == null) {
+            val roots = listOf(
+                Modal.Choice("Projetos do KeepOnGo", Runtime.projectsDir().path.replace(Runtime.HOME, "~")),
+                Modal.Choice("Armazenamento interno" + (if (Runtime.hasSharedAccess()) "" else " (permitir acesso)"),
+                    if (Runtime.hasSharedAccess()) Runtime.SHARED else "O Android exige \"Acesso a todos os arquivos\""),
+            )
+            Modal.choose(a, "Onde o agente vai trabalhar?", "O organizador de pastas de sessões é separado.", roots) { i ->
+                val f = listOf(Runtime.projectsDir(), File(Runtime.SHARED))[i]
                 if (f.path == Runtime.SHARED && !Runtime.hasSharedAccess()) requestShared(a) else pickFolder(a, f, done)
-            }.show()
+            }
             return
         }
-        val subs = dir.listFiles { f -> f.isDirectory && !f.name.startsWith(".") }?.sortedBy { it.name.lowercase() } ?: emptyList()
-        val items = listOf("✓ Usar esta pasta", "↑ Voltar", "＋ Nova pasta aqui") + subs.map { "▸ ${it.name}" }
-        dialog(a).setTitle(dir.path.replace(Runtime.HOME, "~").replace(Runtime.SHARED, "Armazenamento"))
-            .setItems(items.toTypedArray()) { _, i ->
-                when (i) {
-                    0 -> done(dir)
-                    1 -> pickFolder(a, if (dir.path == Runtime.SHARED || dir == Runtime.projectsDir()) null else dir.parentFile, done)
-                    2 -> ask(a, "Nome da nova pasta", "") { n -> File(dir, n).also { it.mkdirs() }.let { pickFolder(a, it, done) } }
-                    else -> pickFolder(a, subs[i - 3], done)
+        val subs = start.listFiles { f -> f.isDirectory && !f.name.startsWith(".") }?.sortedBy { it.name.lowercase() } ?: emptyList()
+        val choices = mutableListOf(
+            Modal.Choice("✓ Usar esta pasta", start.path.replace(Runtime.HOME, "~").replace(Runtime.SHARED, "Armazenamento")),
+            Modal.Choice("↑ Voltar"),
+            Modal.Choice("＋ Nova pasta aqui"),
+        )
+        subs.forEach { choices += Modal.Choice("▸ ${it.name}") }
+        Modal.choose(a, start.path.replace(Runtime.HOME, "~").replace(Runtime.SHARED, "Armazenamento"),
+            "Escolha uma pasta ou crie uma nova", choices) { i ->
+            when (i) {
+                0 -> done(start)
+                1 -> pickFolder(a, if (start.path == Runtime.SHARED || start == Runtime.projectsDir()) null else start.parentFile, done)
+                2 -> Modal.input(a, "Nome da nova pasta", hint = "Nome", confirmLabel = "Criar") { n ->
+                    val dest = File(start, n).also { it.mkdirs() }
+                    pickFolder(a, dest, done)
                 }
-            }.show()
+                else -> pickFolder(a, subs[i - 3], done)
+            }
+        }
     }
 
-    private fun requestShared(a: Context) {
-        dialog(a).setTitle("Acesso às suas pastas")
-            .setMessage("Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão \"Acesso a todos os arquivos\". Os agentes só mexem na pasta que você escolher.")
-            .setPositiveButton("Abrir ajuste") { _, _ ->
-                runCatching { a.startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${a.packageName}"))) }
-                    .onFailure { a.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
-            }.setNegativeButton("Agora não", null).show()
+    private fun requestShared(a: MainActivity) {
+        Modal.confirm(a, "Acesso às suas pastas",
+            "Para os agentes trabalharem em pastas fora do app (ex.: Documentos, Projetos), o Android exige a permissão \"Acesso a todos os arquivos\". Os agentes só mexem na pasta que você escolher.",
+            confirmLabel = "Abrir ajuste") {
+            runCatching { a.startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${a.packageName}"))) }
+                .onFailure { a.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+        }
     }
 
-    fun ask(a: Context, title: String, initial: String, f: (String) -> Unit) {
-        val e = EditText(a).apply { setText(initial); setSingleLine(); setSelection(initial.length) }
-        dialog(a).setTitle(title).setView(FrameLayout(a).apply { setPadding(48, 16, 48, 0); addView(e) })
-            .setPositiveButton("OK") { _, _ -> e.text.toString().trim().takeIf { it.isNotEmpty() }?.let(f) }
-            .setNegativeButton("Cancelar", null).show()
+    fun ask(a: MainActivity, title: String, initial: String, f: (String) -> Unit) {
+        Modal.input(a, title, initial = initial, confirmLabel = "Salvar") { f(it) }
     }
 }

@@ -91,6 +91,8 @@ Detalhes e testes: [RESULTS.md](RESULTS.md). Decisões: ADRs 9–16.
 ## 5. Experiência (não é uma IDE de desktop encolhida)
 
 - **Inbox de tarefas**: cada cartão mostra o agente, o repositório, o estado (rodando, aguardando você, concluída ou falha), o custo e o tempo.
+- **Pastas de sessões (0.7.3)**: `FolderStore` puro no app organiza conversas em pastas internas via `SharedPreferences` (pasta e atribuição por chave de conversa). Mover ou excluir pasta não altera sessão, log, processo, contexto nem arquivos do projeto; se a chave da conversa mudar (id local → id da sessão do agente), a atribuição é migrada. A lista fixa de pastas é alvo de `startDragAndDrop`; o cartão separa arraste (movimento após breve pressão) de submenu (pressionar e segurar).
+- **Catálogo e esforço**: `Catalog` guarda `effortMode` (`configurable`, `embedded`, `none`) e `embeddedEffort`. O núcleo Rust (`models.rs`) classifica modelos Antigravity cujo id já contém o nível; o protocolo ACP não envia parâmetro de esforço nesses casos. `EffortRules` concentra a decisão pura de manter, pedir novo nível ou confirmar remoção ao trocar de modelo.
 - **Timeline**: as mensagens do agente aparecem como texto; as ferramentas, como cartões compactos ("Editou 3 arquivos", "Rodou `npm test` ✓").
 - **Aprovações na notificação**: "Claude quer rodar `rm -rf build`" com os botões [Permitir] e [Negar]. Não é preciso abrir o app.
 - **Diff em cartões**, com navegação por swipe entre arquivos. O editor completo é secundário (visualizador com destaque de sintaxe).

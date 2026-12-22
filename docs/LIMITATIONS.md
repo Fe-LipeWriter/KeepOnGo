@@ -1,6 +1,6 @@
 # Limitações e estado atual
 
-Atualizado em 2026-12-20 (fase 2). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
+Atualizado em 2026-12-21 (fase 9, v0.7.3). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
 
 ## Estado
 - **Implementado e testado no aparelho:** núcleo Rust (supervisor, adaptadores, log/replay, proxy DNS, instalador de .deb),
@@ -71,3 +71,9 @@ Atualizado em 2026-12-20 (fase 2). Os resultados detalhados e os testes estão e
 3. Adaptador ACP genérico (permissões interativas para todos os agentes).
 4. musl próprio com `resolv.conf` no prefixo (DNS completo sem proxy).
 5. Checkpoints git e "comparar agentes" em worktrees.
+
+
+### Fase 9 (v0.7.3)
+- **Testado automaticamente (JVM/protocolo):** persistência e operações de pastas (criar, renomear, mover, retirar, excluir devolvendo à lista principal, migração de chave), detecção de esforço embutido no id, não reutilização de esforço incompatível, override explícito de padrão, protocolo ACP sem parâmetro redundante em modelo embutido e com nível configurável quando aplicável.
+- **Ainda depende de validação manual no aparelho:** interface das pastas e gesto de arrastar sem conflito com o submenu; animações e feedback visual; modais personalizados com teclado/IME; seletores roláveis e acesso pelo menu ⋯ durante execução real; atualização dinâmica de níveis no agente real; execução do Antigravity com conta Google em modelos de esforço embutido; instalação por cima preservando dados.
+- **Antigravity:** o catálogo real em cache foi analisado (modelos `...-low/-medium/-high/-xhigh` com opção global de esforço), mas a execução com conta e a confirmação de que o agente aceita todos os modelos configuráveis continuam pendentes.
