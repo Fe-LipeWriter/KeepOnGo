@@ -120,17 +120,40 @@ object Bootstrap {
         }
     }
 
-    private fun get(url: String): ByteArray {
+    private fun get(url: String, noCache: Boolean = false): ByteArray {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 20000; c.readTimeout = 60000
+        if (noCache) c.setRequestProperty("Cache-Control", "no-cache")
         return c.inputStream.use { it.readBytes() }
     }
 
     private fun installPackages(ctx: Context, names: List<String>) {
         val cache = File(ctx.cacheDir, "debs").apply { mkdirs() }
         phase = tr("Preparando o ambiente…"); progress = 0f
-        say("Baixando índice de pacotes…")
-        val index = parseIndex(String(get("$REPO/dists/stable/main/binary-aarch64/Packages")))
+        say("Baixando e verificando índice de pacotes (InRelease + gpgv)…")
+        val stateDir = File(Runtime.PREFIX, "var/lib/kogpkg").apply { mkdirs() }
+        val inrFile = File(stateDir, "InRelease")
+        val pkgFile = File(stateDir, "Packages")
+        var verified = false
+        var lastVerifyErr = "falha desconhecida"
+        for (attempt in 0 until 2) {
+            val noCache = attempt > 0
+            val inrTmp = File(stateDir, "InRelease.new")
+            val pkgTmp = File(stateDir, "Packages.new")
+            inrTmp.writeBytes(get("${REPO}dists/stable/InRelease", noCache))
+            pkgTmp.writeBytes(get("${REPO}dists/stable/main/binary-aarch64/Packages", noCache))
+            val vr = NativeCore.verifyRepo(Runtime.PREFIX, inrTmp.path, pkgTmp.path)
+            if (vr == "ok") {
+                inrTmp.renameTo(inrFile)
+                pkgTmp.renameTo(pkgFile)
+                verified = true
+                break
+            }
+            inrTmp.delete(); pkgTmp.delete()
+            lastVerifyErr = vr.removePrefix("error:")
+        }
+        if (!verified) throw SecurityException("Repositório não autenticado: $lastVerifyErr")
+        val index = parseIndex(pkgFile.readText())
         val order = resolve(index, names)
         say("${order.size} pacotes a instalar")
         val stateFile = File(Runtime.PREFIX, "var/lib/kogpkg/installed").apply { parentFile?.mkdirs() }
@@ -148,6 +171,11 @@ object Bootstrap {
                 val tmp = File(deb.path + ".part")
                 tmp.writeBytes(get(REPO + f.getValue("Filename")))
                 tmp.renameTo(deb)
+            }
+            val expectedSize = f["Size"]?.trim()?.toLongOrNull() ?: 0L
+            if (expectedSize > 0L && deb.length() != expectedSize) {
+                deb.delete()
+                throw SecurityException("$p: tamanho divergente (esperado $expectedSize, obtido ${deb.length()})")
             }
             val expectedSha = f["SHA256"]?.trim()?.takeIf { it.isNotEmpty() }
                 ?: throw SecurityException("$p: índice sem SHA256")

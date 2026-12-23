@@ -1,6 +1,6 @@
 # KeepOnGo
 
-**Versão 0.7.6r4** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.6r5** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
 > **Publicação:** preparação para a primeira Beta pública (GitHub) em andamento na KOG-A3. Nada foi
 > publicado; a ramificação `_dev` não foi integrada a `master`. Licença principal e verificação de

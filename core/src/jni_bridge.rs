@@ -153,3 +153,16 @@ pub extern "system" fn Java_dev_keepongo_core_NativeCore_quota(mut env: JNIEnv, 
     };
     env.new_string(res).unwrap().into_raw()
 }
+
+/// verifyRepo(prefix, inReleasePath, packagesPath) -> "ok" ou "error:<msg>"
+#[no_mangle]
+pub extern "system" fn Java_dev_keepongo_core_NativeCore_verifyRepo(
+    mut env: JNIEnv, _c: JClass, prefix: JString, inrelease: JString, packages: JString,
+) -> jstring {
+    let (p, i, k) = (js(&mut env, &prefix), js(&mut env, &inrelease), js(&mut env, &packages));
+    let res = match crate::trust::verify_repo(&p, std::path::Path::new(&i), std::path::Path::new(&k)) {
+        Ok(()) => "ok".into(),
+        Err(e) => format!("error:{e:#}"),
+    };
+    env.new_string(res).unwrap().into_raw()
+}

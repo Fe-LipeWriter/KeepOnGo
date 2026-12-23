@@ -19,7 +19,7 @@ SDK=${KOG_SDK:-$HOME/.kogsdk}
 [ -f "$SDK/android.jar" ] || { echo "ERRO: android.jar não encontrado em $SDK (defina KOG_SDK; ver docs/BUILD.md)." >&2; exit 1; }
 MUSL=${KOG_ALPINE:-$SDK/alpine}
 NATIVE=$(dirname "${KOG_MUSL_LDSO:-/nenhum/libldmusl.so}")
-PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.6r4
+PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-$(date +%s | cut -c1-9)}; VERSION_NAME=0.7.6r5
 mkdir -p "$OUT"; rm -rf "$OUT/classes" "$OUT/dex" "$OUT/lib"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/lib/arm64-v8a"
 
 echo "== 1/6 runtime nativo (hooks, loaders, bash)"
@@ -38,6 +38,11 @@ elif [ "$INAPP" = 1 ] && [ -f "$NATIVE/libldmusl.so" ]; then
 else
   echo "ERRO: forneça $SDK/alpine (ver docs/BUILD.md) ou compile dentro do app com KOG_MUSL_LDSO definido." >&2; exit 1
 fi
+GPGV_SRC=$( [ -d "$SDK/gpgv" ] && echo "$SDK/gpgv" || echo "$NATIVE" )
+for g in libgpgv.so libgcrypt.so libgpg-error.so libassuan.so libnpth.so libgpgbz2.so libgpgz.so; do
+  [ -f "$GPGV_SRC/$g" ] || { echo "ERRO: $g ausente em $GPGV_SRC (ver docs/PACKAGE_TRUST.md)" >&2; exit 1; }
+  cp "$GPGV_SRC/$g" "$L/"
+done
 # bash do prefixo do host relocado para o prefixo do app (31/32 bytes, troca no lugar)
 HOST_PREFIX=${KOG_HOST_PREFIX:-$K}
 HOST_HOME=${KOG_HOST_HOME:-${KOG_HOME:-$HOME}}

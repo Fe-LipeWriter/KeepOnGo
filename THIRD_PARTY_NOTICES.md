@@ -1,4 +1,4 @@
-# Avisos de terceiros — KeepOnGo 0.7.6r4 (rascunho para revisão)
+# Avisos de terceiros — KeepOnGo 0.7.6r5 (revisado na KOG-A3-R)
 
 Este arquivo reúne os avisos de licença dos componentes distribuídos no APK. O código próprio do
 KeepOnGo ainda não possui licença principal definida (decisão reservada à Direção). Inventário
@@ -24,6 +24,20 @@ detalhado e análise de compatibilidade: [docs/LICENSING.md](docs/LICENSING.md).
   Fonte upstream: https://gcc.gnu.org/ e https://gitlab.alpinelinux.org/alpine/aports.
 - **`libkogexec.so`, `libkogexec-musl.so`, `libkogload.so`** — código C próprio do repositório
   (`runtime/kogexec/`); sem licença principal definida nesta etapa.
+- **`libgpgv.so` (GnuPG `gpgv` 2.5.25)** — Copyright The GnuPG Project / g10 Code GmbH. Licença
+  GPL-3.0-or-later (`docs/licenses/GPL-3.0-or-later.txt`), executado como processo independente para
+  autenticação de `InRelease`.
+- **`libgcrypt.so` 1.12.5, `libgpg-error.so` 1.61, `libassuan.so` 3.0.2-1, `libnpth.so` 1.8** —
+  bibliotecas dinâmicas do GnuPG (LGPL-2.1-or-later, `docs/licenses/LGPL-2.1-or-later.txt`),
+  vinculadas dinamicamente ao `libgpgv.so` em `$PREFIX/lib/kog-gpg/`.
+- **`libgpgbz2.so` (`libbz2` 1.0.8-8) e `libgpgz.so` (`zlib` 1.4)** — licenças bzip2 (BSD-style) e
+  Zlib (`docs/licenses/Zlib.txt`), vinculadas dinamicamente ao `libgpgv.so`.
+
+> **Nota sobre obrigação de código-fonte (GPL/LGPL):** um link genérico para o repositório upstream
+> **não substitui** a obrigação da GPL-3.0 §6 e LGPL-2.1 §4 em uma distribuição pública binária.
+> Antes de publicar o APK fora de testes privados, os tarballs exatos + receitas/patches Termux/Alpine
+> correspondentes a Bash 5.3.20, GnuPG 2.5.25 (+ libs) e GCC 15.2.0 (`libstdc++`/`libgcc`) devem
+> ser disponibilizados em espelho próprio ou acompanhados de oferta escrita válida por 3 anos.
 
 ## Componentes obtidos sob demanda (não incluídos no APK)
 

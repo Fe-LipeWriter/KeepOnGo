@@ -1,21 +1,23 @@
-# Cadeia de confiança dos repositórios de pacotes (KOG-A3)
+# Cadeia de confiança dos repositórios de pacotes (KOG-A3 / KOG-A3-R)
 
-Data da investigação: 2026-12-23. **Estado: investigado e documentado; a verificação de assinatura
-dos metadados ainda não está implementada no APK.** A verificação SHA-256 de `.deb` introduzida na
-KOG-A2 permanece ativa e não foi desativada.
+Data da atualização: 2026-12-23. **Estado: IMPLEMENTADO na v0.7.6r5** (Alternativa A: `gpgv 2.5.25` oficial + bibliotecas + chaveiro pinado `core/src/termux-autobuilds.gpg`).
 
-## 1. Situação atual (o que existe e o que falta)
+## 1. Situação atual (implementada na v0.7.6r5)
 
-| Etapa | Hoje | Lacuna |
+| Etapa | Mecanismo na v0.7.6r5 | Autenticação |
 |---|---|---|
-| Transporte | HTTPS para `packages.termux.dev` e `registry.npmjs.org` | TLS protege o canal, não autentica metadados após o cache/CDN |
-| Índice Termux (`Packages`) | Baixado por HTTPS e usado para obter `Filename`/`SHA256` | O índice em si **não é verificado contra `InRelease` assinada** |
-| Pacote `.deb` Termux | `SHA256` conferido contra o índice (`Bootstrap.kt`, `toolbox.rs`) | Só prova correspondência com o índice não autenticado |
-| Manifesto do Antigravity | HTTPS + `sha512` do `.tgz` informado pelo próprio manifesto | O manifesto não tem assinatura independente; mesma origem TLS |
-| Agentes npm | HTTPS + `integrity` do próprio npm | Metadados do registry não têm assinatura verificada pelo app; `--force` instala builds musl |
+| Chave raiz Termux | `termux-autobuilds.gpg` pinada no binário Rust (`SHA-256 21c385d5…235420`, fingerprint `CC72CF8BA7DBFA0182877D045A897D96E57CF20C`) | Raiz pinada (nunca baixada em tempo de execução) |
+| Metadado `InRelease` | Verificado com `gpgv 2.5.25` (`--status-fd 1`), exigindo `GOODSIG` + `VALIDSIG` e validade temporal (`Date:` ≤ 30d, `Valid-Until:`) | **Autenticado criptograficamente (OpenPGP)** |
+| Índice Termux (`Packages`) | `SHA256` e tamanho exato conferidos contra o bloco assinado do `InRelease` (com 1 retentativa `Cache-Control: no-cache` se houver skew de CDN) | **Autenticado criptograficamente** |
+| Pacote `.deb` Termux | `Size` e `SHA256` conferidos contra o `Packages` autenticado antes de `install_deb` (`Bootstrap.kt` e `toolbox.rs`) | **Autenticado criptograficamente** |
+| Manifesto do Antigravity | HTTPS + `sha512` do `.tgz` informado pelo próprio manifesto | TLS + domínio oficial (sem assinatura OpenPGP separada) |
+| Agentes npm | HTTPS + `integrity` (SHA-512 SRI) do `npm`; `--force` apenas para seleção de plataforma | TLS + `registry.npmjs.org` (sem assinatura OpenPGP) |
 
-A KOG-A2 deixou essa lacuna registrada em `docs/LIMITATIONS.md`. Nenhuma verificação foi removida ou
-afrouxada nesta etapa.
+Falhas de assinatura, chave revogada (`REVKEYSIG`), chave expirada (`EXPKEYSIG`), assinatura expirada (`EXPSIG`), `InRelease` expirado, tamanho ou hash divergente **falham fechado** sem fallback para índice antigo ou não autenticado.
+
+### Rotação e revogação de chaves
+- Chaves revogadas ou expiradas são rejeitadas automaticamente pelo `gpgv` (`REVKEYSIG`/`EXPKEYSIG`).
+- Em caso de rotação legítima da chave do Termux, a nova `termux-autobuilds.gpg` deve ser verificada em fonte independente e incluída em uma nova versão assinada do KeepOnGo.
 
 ## 2. Evidência oficial obtida (Termux)
 

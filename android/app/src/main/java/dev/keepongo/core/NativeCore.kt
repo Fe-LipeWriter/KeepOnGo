@@ -23,6 +23,8 @@ object NativeCore {
     external fun runningCount(): Int
     /** Extrai um .deb do Termux relocando caminhos. "ok:<n>" ou "error:<msg>". */
     external fun installDeb(debPath: String, prefix: String, home: String): String
+    /** Verifica InRelease (gpgv + chave oficial pinada) e Packages (SHA-256 + tamanho). "ok" ou "error:<msg>". */
+    external fun verifyRepo(prefix: String, inReleasePath: String, packagesPath: String): String
 
     /** Comando interativo num PTY (logins oficiais). argv separado por '\u0000'. Id ou "error:<msg>". */
     external fun ptyStart(argv: String, extraEnv: String, cwd: String): String

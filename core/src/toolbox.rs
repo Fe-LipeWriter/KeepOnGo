@@ -36,6 +36,7 @@ pub struct Pkg {
     pub version: String,
     pub filename: String,
     pub sha256: Option<String>,
+    pub size_bytes: u64,
     pub depends: Vec<String>,
     pub size_kb: u64,
     pub description: String,
@@ -63,6 +64,7 @@ pub fn parse_index(text: &str) -> HashMap<String, Pkg> {
             version: f.get("Version").unwrap_or(&"").to_string(),
             filename: file.to_string(),
             sha256: f.get("SHA256").map(|s| s.trim().to_string()).filter(|s| !s.is_empty()),
+            size_bytes: f.get("Size").and_then(|s| s.trim().parse().ok()).unwrap_or(0),
             depends: f.get("Depends").map(|d| d.split(',').filter_map(|alt| {
                 let n = alt.split('|').next()?.split('(').next()?.trim();
                 (!n.is_empty()).then(|| n.to_string())
@@ -132,28 +134,54 @@ impl Toolbox {
         Ok(())
     }
 
-    fn curl(&self, url: &str, out: &Path) -> Result<()> {
+    fn curl_fresh(&self, url: &str, out: &Path, nocache: bool) -> Result<()> {
         let tmp = out.with_extension("part");
-        let st = Command::new(format!("{}/bin/curl", self.prefix))
-            .args(["-fsSL", "--retry", "2", "--connect-timeout", "20", "-o"]).arg(&tmp).arg(url)
+        let mut cmd = Command::new(format!("{}/bin/curl", self.prefix));
+        cmd.args(["-fsSL", "--retry", "2", "--connect-timeout", "20"]);
+        if nocache { cmd.args(["-H", "Cache-Control: no-cache"]); }
+        let st = cmd.arg("-o").arg(&tmp).arg(url)
             .status().context("curl indisponível (instale o pacote curl)")?;
         if !st.success() { let _ = fs::remove_file(&tmp); bail!("download falhou ({st}): {url}"); }
         fs::rename(&tmp, out)?;
         Ok(())
     }
 
-    /// Índice do repositório, em cache por 24 h (`force` baixa de novo).
+    fn curl(&self, url: &str, out: &Path) -> Result<()> { self.curl_fresh(url, out, false) }
+
+    /// Índice do repositório autenticado via `InRelease` + `gpgv` (cache de até 24 h se já verificado).
     pub fn index(&self, force: bool) -> Result<HashMap<String, Pkg>> {
         fs::create_dir_all(&self.state_dir)?;
+        let inr = self.state_dir.join("InRelease");
         let p = self.state_dir.join("Packages");
-        let fresh = fs::metadata(&p).and_then(|m| m.modified()).ok()
+        let fresh = inr.exists() && p.exists() && fs::metadata(&p).and_then(|m| m.modified()).ok()
             .and_then(|t| t.elapsed().ok()).map(|e| e.as_secs() < INDEX_TTL_SECS).unwrap_or(false);
-        if force || !fresh {
-            if let Err(e) = self.curl(&format!("{REPO}dists/stable/main/binary-aarch64/Packages"), &p) {
-                if !p.exists() { return Err(e); } // sem rede: usa o índice antigo
+        if !force && fresh {
+            if crate::trust::verify_repo(&self.prefix, &inr, &p).is_ok() {
+                return Ok(parse_index(&fs::read_to_string(&p)?));
             }
         }
-        Ok(parse_index(&fs::read_to_string(&p)?))
+        // Baixa InRelease + Packages (com nova tentativa sem cache se o CDN entregar versões desencontradas)
+        let mut last_err = None;
+        for attempt in 0..2 {
+            let nocache = attempt > 0;
+            let inr_tmp = self.state_dir.join("InRelease.new");
+            let p_tmp = self.state_dir.join("Packages.new");
+            self.curl_fresh(&format!("{REPO}dists/stable/InRelease"), &inr_tmp, nocache)?;
+            self.curl_fresh(&format!("{REPO}dists/stable/main/binary-aarch64/Packages"), &p_tmp, nocache)?;
+            match crate::trust::verify_repo(&self.prefix, &inr_tmp, &p_tmp) {
+                Ok(()) => {
+                    fs::rename(&inr_tmp, &inr)?;
+                    fs::rename(&p_tmp, &p)?;
+                    return Ok(parse_index(&fs::read_to_string(&p)?));
+                }
+                Err(e) => {
+                    let _ = fs::remove_file(&inr_tmp);
+                    let _ = fs::remove_file(&p_tmp);
+                    last_err = Some(e);
+                }
+            }
+        }
+        Err(last_err.unwrap_or_else(|| anyhow::anyhow!("falha ao verificar repositório")))
     }
 
     /// Instala pacotes/conjuntos e dependências. `log` recebe linhas legíveis de progresso.
@@ -175,6 +203,13 @@ impl Toolbox {
             log(&format!("[{}/{}] {} {}", i + 1, todo.len(), p.name, p.version));
             let deb = cache.join(Path::new(&p.filename).file_name().context("nome do .deb")?);
             self.curl(&format!("{REPO}{}", p.filename), &deb)?;
+            if p.size_bytes > 0 {
+                let got_len = fs::metadata(&deb).map(|m| m.len()).unwrap_or(0);
+                if got_len != p.size_bytes {
+                    let _ = fs::remove_file(&deb);
+                    bail!("tamanho divergente em {}: esperado {}, obtido {}", p.name, p.size_bytes, got_len);
+                }
+            }
             let expected = p.sha256.as_deref().with_context(|| format!("índice sem SHA256 para {}", p.name))?;
             if let Err(e) = crate::pkg::verify_sha256(&deb, expected) {
                 let _ = fs::remove_file(&deb);

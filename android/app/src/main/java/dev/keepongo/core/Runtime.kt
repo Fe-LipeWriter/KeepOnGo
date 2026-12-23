@@ -28,7 +28,7 @@ object Runtime {
     fun isReady() = File("$PREFIX/bin/node").exists()
 
     /** Algum link para o APK quebrado (ex.: logo após atualizar o app)? */
-    fun linksBroken(): Boolean = listOf("bin/bash", "bin/pkg", "bin/kogtool", "musl/lib/libstdc++.so.6", "musl/lib/libgcc_s.so.1").any { rel ->
+    fun linksBroken(): Boolean = listOf("bin/bash", "bin/pkg", "bin/kogtool", "bin/gpgv", "musl/lib/libstdc++.so.6", "musl/lib/libgcc_s.so.1").any { rel ->
         val f = File(PREFIX, rel)
         java.nio.file.Files.isSymbolicLink(f.toPath()) && !f.exists()
     } || !File(PREFIX, "bin/bash").exists()
@@ -79,6 +79,13 @@ object Runtime {
         // Gerenciador de ferramentas sob demanda (o mesmo da tela Ferramentas)
         link("libkogtool.so", "$PREFIX/bin/pkg")
         link("libkogtool.so", "$PREFIX/bin/kogtool")
+        link("libgpgv.so", "$PREFIX/bin/gpgv")
+        link("libgcrypt.so", "$PREFIX/lib/kog-gpg/libgcrypt.so")
+        link("libgpg-error.so", "$PREFIX/lib/kog-gpg/libgpg-error.so")
+        link("libassuan.so", "$PREFIX/lib/kog-gpg/libassuan.so")
+        link("libnpth.so", "$PREFIX/lib/kog-gpg/libnpth.so")
+        link("libgpgbz2.so", "$PREFIX/lib/kog-gpg/libbz2.so.1.0")
+        link("libgpgz.so", "$PREFIX/lib/kog-gpg/libz.so.1")
         writeBashEnv()
         link("libmuslstdcxx.so", "$PREFIX/musl/lib/libstdc++.so.6")
         link("libmuslgcc.so", "$PREFIX/musl/lib/libgcc_s.so.1")

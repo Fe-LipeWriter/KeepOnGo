@@ -11,6 +11,7 @@ pub mod quotas;
 pub mod redact;
 pub mod supervisor;
 pub mod toolbox;
+pub mod trust;
 
 #[cfg(target_os = "android")]
 mod jni_bridge;
