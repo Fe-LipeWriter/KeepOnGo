@@ -80,3 +80,24 @@ verificação no núcleo Rust. Em qualquer caso, a chave deve ser pinada e a fal
   e confere o `sha512` do `.tgz` publicado nele. O manifesto não tem assinatura separada; a confiança
   é TLS + domínio oficial. Mitigação futura: pinar versão/hash do manifesto ou usar canal oficial
   com metadados assinados, se disponível.
+
+## 6. Validação ponta a ponta em ambiente isolado (KOG-A5)
+
+`tools/trust-e2e.sh` cria um prefixo descartável (mesmo comprimento do prefixo do app), usa o `pkg`
+real do APK instalado (`libkogtool.so`), o `gpgv` embutido e o repositório oficial do Termux, e
+substitui o `curl` por um wrapper que adultera respostas sob demanda. Nenhuma credencial é usada e o
+prefixo real do app não é tocado. Resultado em 2026-12-23: **7/7**.
+
+| Caso | Esperado | Resultado |
+|---|---|---|
+| `InRelease` com 1 byte de conteúdo alterado | recusado pelo `gpgv`, nenhum índice gravado | ✅ |
+| `Packages` com pacote injetado | recusado (tamanho/SHA-256 ≠ assinados) | ✅ |
+| Índice legítimo | autenticado e gravado | ✅ |
+| `.deb` com 1 byte alterado | recusado antes de extrair; nada registrado | ✅ |
+| Instalação legítima (`libnpth`) | instalado e registrado | ✅ |
+| Chaveiro pinado substituído no disco | restaurado do binário (`21c385d5…`) e verificação segue | ✅ |
+| `Packages` em cache adulterado após a verificação | reverificado; pacote injetado não aparece | ✅ |
+
+Observação do teste: acrescentar apenas espaços no fim de linhas do `InRelease` **não** invalida a
+assinatura — o formato de texto assinado do OpenPGP os ignora por definição (RFC 4880 §7.1). Isso não
+permite alterar nenhum hash ou campo; o teste usa alteração real de conteúdo.

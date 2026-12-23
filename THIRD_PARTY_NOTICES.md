@@ -1,54 +1,48 @@
-# Avisos de terceiros — KeepOnGo 0.7.6r5 (revisado na KOG-A3-R)
+# Third-party notices — KeepOnGo 0.7.6r6
 
-Este arquivo reúne os avisos de licença dos componentes distribuídos no APK. O código próprio do
-KeepOnGo ainda não possui licença principal definida (decisão reservada à Direção). Inventário
-detalhado e análise de compatibilidade: [docs/LICENSING.md](docs/LICENSING.md).
+KeepOnGo's own code is licensed under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+The components below are **not** relicensed and remain under their own licenses. The same notices and
+full license texts ship inside the APK (`assets/licenses/`, shown in **Settings → About →
+Third-party licenses**). Detailed inventory: [docs/LICENSING.md](docs/LICENSING.md).
 
-## Componentes no APK
+## Components inside the APK
 
-- **Kotlin standard library 2.5.0** — Copyright JetBrains s.r.o. e contribuidores. Licença Apache-2.0
-  (`docs/licenses/Apache-2.0.txt`). Incluída no `classes.dex`.
-- **Rust standard library e crates** listados em `docs/LICENSING.md` §4 — licenças MIT, Apache-2.0,
-  BSD, ISC, Zlib, Unlicense e Unicode-3.0; textos em `docs/licenses/`. Compilados em
-  `libkeepongo_core.so` e `libkogtool.so`.
-- **GNU Bash 5.3.20** — Copyright Free Software Foundation, Inc. Licença GPL-3.0-or-later
-  (`docs/licenses/GPL-3.0-or-later.txt`), distribuído como `libbash.so` a partir do pacote Termux
-  `bash=5.3.20`. Código-fonte correspondente: https://ftpmirror.gnu.org/bash/bash-5.3.20.tar.gz
-  (e receita/patch do pacote Termux em https://github.com/termux/termux-packages).
-- **musl 1.2.6-r7** — Copyright Rich Felker e contribuidores. Licença MIT
-  (`docs/licenses/MIT.txt`), distribuída como `libldmusl.so` a partir do Alpine 3.25.1.
-- **GNU libstdc++ 15.2.0-r9 e libgcc 15.2.0-r9** — Copyright Free Software Foundation, Inc.
-  Pacotes Alpine com licença declarada `GPL-2.0-or-later AND LGPL-2.1-or-later`
-  (`docs/licenses/GPL-2.0-or-later.txt`, `docs/licenses/LGPL-2.1-or-later.txt`,
-  `docs/licenses/GCC-exception-3.1.txt`). Distribuídos como `libmuslstdcxx.so` e `libmuslgcc.so`.
-  Fonte upstream: https://gcc.gnu.org/ e https://gitlab.alpinelinux.org/alpine/aports.
-- **`libkogexec.so`, `libkogexec-musl.so`, `libkogload.so`** — código C próprio do repositório
-  (`runtime/kogexec/`); sem licença principal definida nesta etapa.
-- **`libgpgv.so` (GnuPG `gpgv` 2.5.25)** — Copyright The GnuPG Project / g10 Code GmbH. Licença
-  GPL-3.0-or-later (`docs/licenses/GPL-3.0-or-later.txt`), executado como processo independente para
-  autenticação de `InRelease`.
-- **`libgcrypt.so` 1.12.5, `libgpg-error.so` 1.61, `libassuan.so` 3.0.2-1, `libnpth.so` 1.8** —
-  bibliotecas dinâmicas do GnuPG (LGPL-2.1-or-later, `docs/licenses/LGPL-2.1-or-later.txt`),
-  vinculadas dinamicamente ao `libgpgv.so` em `$PREFIX/lib/kog-gpg/`.
-- **`libgpgbz2.so` (`libbz2` 1.0.8-8) e `libgpgz.so` (`zlib` 1.4)** — licenças bzip2 (BSD-style) e
-  Zlib (`docs/licenses/Zlib.txt`), vinculadas dinamicamente ao `libgpgv.so`.
+| APK file | Component | License | Origin |
+|---|---|---|---|
+| `classes.dex` (part) | Kotlin standard library 2.5.0 — © JetBrains s.r.o. and contributors | Apache-2.0 | Kotlin compiler distribution |
+| `libkeepongo_core.so`, `libkogtool.so` (part) | Rust standard library and the crates listed in `docs/LICENSING.md` §4 | MIT / Apache-2.0 / Unlicense / Zlib / Unicode-3.0 (per crate; notices in `assets/licenses/rust-crates.txt`) | crates.io, `Cargo.lock` |
+| `libbash.so` | GNU Bash 5.3, patch level 20 — © Free Software Foundation | **GPL-3.0-or-later** | Termux `bash_5.3.20_aarch64.deb`, prefix strings relocated |
+| `libgpgv.so` | GnuPG `gpgv` 2.5.25 — © The GnuPG Project / g10 Code GmbH | **GPL-3.0-or-later** | Termux `gpgv_2.5.25_aarch64.deb` |
+| `libgcrypt.so`, `libgpg-error.so`, `libassuan.so`, `libnpth.so` | libgcrypt 1.12.5, libgpg-error 1.61, libassuan 3.0.2, nPth 1.8 | **LGPL-2.1-or-later** (dynamically linked) | Termux packages |
+| `libgpgbz2.so` | bzip2 1.0.8 — © Julian R Seward | bzip2-1.0.6 | Termux `libbz2_1.0.8-8` |
+| `libgpgz.so` | zlib 1.4 — © Jean-loup Gailly and Mark Adler | Zlib | Termux `zlib_1.4` |
+| `libmuslstdcxx.so`, `libmuslgcc.so` | GCC 15.2.0 runtime (`libstdc++`, `libgcc_s`) — © Free Software Foundation | GPL-3.0-or-later WITH GCC-exception-3.1 (Alpine metadata: GPL-2.0-or-later AND LGPL-2.1-or-later) | Alpine 3.25 `15.2.0-r9` |
+| `libldmusl.so` | musl 1.2.6 — © Rich Felker et al. | MIT | Alpine 3.25 `musl-1.2.6-r7` |
+| `libkogexec.so`, `libkogexec-musl.so`, `libkogload.so` | KeepOnGo's own C code (`runtime/kogexec/`) | Apache-2.0 | This repository |
 
-> **Nota sobre obrigação de código-fonte (GPL/LGPL):** um link genérico para o repositório upstream
-> **não substitui** a obrigação da GPL-3.0 §6 e LGPL-2.1 §4 em uma distribuição pública binária.
-> Antes de publicar o APK fora de testes privados, os tarballs exatos + receitas/patches Termux/Alpine
-> correspondentes a Bash 5.3.20, GnuPG 2.5.25 (+ libs) e GCC 15.2.0 (`libstdc++`/`libgcc`) devem
-> ser disponibilizados em espelho próprio ou acompanhados de oferta escrita válida por 3 anos.
+All 11 third-party binaries were verified to be byte-identical to the files in the official Termux and
+Alpine packages named above (`libbash.so` after the documented same-length prefix relocation).
 
-## Componentes obtidos sob demanda (não incluídos no APK)
+## Corresponding source (GPL/LGPL)
 
-Pacotes Termux (`dash`, `bash`, `coreutils`, `git`, `nodejs-lts`, `npm`, ferramentas e agentes
-instalados pelo usuário) e agentes oficiais (Claude Code, Codex, OpenCode, Antigravity, Gemini CLI
-legado) são baixados das fontes oficiais para o armazenamento privado do app. Suas licenças e termos
-permanecem os dos respectivos autores; consulte `docs/LICENSING.md` §3. Se o KeepOnGo passar a
-redistribuir esses arquivos, os avisos e obrigações correspondentes deverão ser reavaliados.
+Each release publishes `KeepOnGo-<version>-third-party-sources.tar` next to the APK. For 0.7.6r6 it
+contains, verified against upstream OpenPGP signatures and recipe hashes:
 
-## Observação
+- `bash-5.3.tar.gz` + official patches `bash53-001` … `bash53-020`;
+- `gnupg-2.5.25`, `libgcrypt-1.12.5`, `libgpg-error-1.61`, `libassuan-3.0.2`, `npth-1.8` tarballs;
+- `gcc-15.2.0.tar.xz`; `musl-1.2.6.tar.gz`; `zlib-1.4`; `bzip2-1.0.8`;
+- the Termux build recipes and patches (`termux/termux-packages` at a pinned commit, including the
+  generic build scripts) and the Alpine `aports` recipes and patches for `gcc` and `musl`;
+- the upstream signing keys, `SHA256SUMS` and a `SOURCES.md` mapping each APK file to its package and
+  source.
 
-Este rascunho atende ao inventário técnico da KOG-A3 e não substitui revisão jurídica. Em especial,
-os componentes GPL/LGPL exigem confirmação das obrigações de fonte e avisos antes de distribuição
-pública do APK.
+The archive is kept out of the Git repository and the APK to keep both small. **Written offer:** if
+you received the APK without that archive, you may obtain it from the project's release page or by
+opening an issue, for at least three years after the last distribution of that APK version.
+
+## Components downloaded at the user's request (not in the APK)
+
+The Termux runtime and toolchains (`pkg`), Node.js/npm and the agents (Claude Code, Codex, OpenCode,
+Antigravity) are downloaded from their official sources into the app's private storage when the user
+installs them. KeepOnGo does not redistribute them; their licenses and terms apply (Claude Code and
+Antigravity are proprietary; see `docs/LICENSING.md` §3).

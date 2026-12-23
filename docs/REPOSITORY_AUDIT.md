@@ -1,4 +1,4 @@
-# Auditoria do repositório KeepOnGo (KOG-A3)
+# Auditoria do repositório KeepOnGo (KOG-A3, concluída na KOG-A5)
 
 Data: 2026-12-23 · base: ramificação `_dev` a partir de `f72e606` (0.7.6r3) · sem reescrita de histórico.
 Método: `git ls-files`, `git log --all --name-only`, `git grep`, varredura de todos os blobs dos
@@ -10,7 +10,7 @@ commits/refs disponíveis com `git cat-file --batch` e varredura do sistema de a
 - Ramificações: `_dev` (desenvolvimento) e `master` (histórico, parada em `4847754` / v0.7.4r2).
 - Tags: `v0.6.0`, `v0.7.0`, `v0.7.1`, `v0.7.4r2`. Remotos: nenhum configurado.
 - `git fsck --full`: sem erros; objetos íntegros.
-- Autoria preservada em todo o histórico: `felipesantos.writer <felipesantos.writer@gmail.com>`.
+- Autoria preservada em todo o histórico (identidade Git única do autor; ver §7).
 - Nenhum commit antigo foi reescrito ou reordenado.
 
 ## 2. Credenciais, chaves e segredos
@@ -64,14 +64,43 @@ privada do app, permissão 600). Nenhum valor de segredo foi exposto nesta audit
 Inventário completo: `docs/LICENSING.md`; avisos: `THIRD_PARTY_NOTICES.md`; confiança dos repositórios:
 `docs/PACKAGE_TRUST.md`. Não há outro repositório Git, submódulo ou LFS no projeto.
 
-## 6. Pendências remanescentes à publicação
+## 6. Varredura de segredos concluída (KOG-A5, 2026-12-23)
 
-1. Decisão/aplicação da licença principal (recomendação técnica: Apache-2.0; não aplicada).
-2. Revisão jurídica e cumprimento das obrigações GPL/LGPL dos binários já embutidos (Bash,
-   libstdc++, libgcc) e do OpenCode/licenças dos agentes sob demanda.
-3. Implementar autenticação criptográfica do índice Termux (alternativas e custos em
-   `docs/PACKAGE_TRUST.md`); hoje continua apenas HTTPS + SHA-256 do índice para o `.deb`.
-4. Decidir se o histórico será reescrito para remover e-mail/caminhos pessoais (requer autorização).
+- **Escopo:** todos os objetos do repositório — 357 blobs, 245 árvores, 19 commits e 4 tags anotadas
+  (`git cat-file --batch-all-objects`), refs `_dev`, `master`, `v0.6.0`, `v0.7.0`, `v0.7.1`,
+  `v0.7.4r2`; `git fsck --full` sem erros. Também o workspace, incluindo arquivos ignorados (`build/`),
+  exceto `core/target/` (artefatos de compilação Rust).
+- **Padrões:** chaves privadas PEM/OpenSSH/PGP, keystore JKS (magic), tokens Anthropic (`sk-ant-`),
+  OpenAI (`sk-`/`sk-proj-`), Google API (`AIza`), OAuth Google (`ya29.`, `GOCSPX-`), GitHub
+  (`ghp_`… / `github_pat_`), Slack, AWS (`AKIA`), JWT, npm (`npm_`, `_authToken`) e atribuições
+  `password/secret/api_key = "…"`. Detector validado com controle positivo sintético.
+- **Resultado:** **nenhuma ocorrência** no histórico nem no workspace. Nenhum keystore, `.env`, `.pem`,
+  `.p12`, `.jks` ou `.key` no projeto. A chave de assinatura continua fora do repositório.
+- **`tools/npmrc`:** rastreado desde o commit-base `07fada0` (único commit que o altera). Contém
+  apenas três opções públicas do npm (`fund`, `audit`, `update-notifier`), **sem credenciais, tokens
+  ou registro privado**. É usado por `tools/kog` como `NPM_CONFIG_USERCONFIG`. Pode ser publicado.
+- **Caminhos:** os arquivos rastreados atuais só contêm caminhos técnicos públicos (prefixo Termux
+  `/data/data/com.termux/files/...` e o do próprio app). Documentos históricos (`docs/RESULTS.md`)
+  citam `/sdcard/Download` e, em versões antigas do histórico, caminhos do ambiente de
+  desenvolvimento anterior; não são credenciais.
+
+## 7. Dados de autoria que ficarão públicos
+
+Ao publicar o histórico atual no GitHub, ficarão visíveis em **todos os 19 commits e nas 4 tags
+anotadas**: o nome de autor/committer Git `felipesantos.writer` e o **endereço de e-mail pessoal**
+associado (Gmail), além das datas/fusos dos commits. Os commits feitos com assistência também trazem
+a linha `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. A conta de publicação
+(`Fe-LipeWriter`) é diferente do nome nos commits. **Nada foi reescrito.** Se a Direção não quiser o
+e-mail público, as opções são: reescrita autorizada com `git filter-repo --mailmap` (muda todos os
+hashes e tags) ou publicar um histórico novo a partir de um único commit; ambas exigem autorização.
+
+## 8. Pendências remanescentes à publicação
+
+1. ~~Licença principal~~ — Apache-2.0 aplicada (KOG-A5).
+2. ~~Obrigações GPL/LGPL~~ — avisos no APK e fonte correspondente preparada (KOG-A5); falta publicar o
+   arquivo de fontes junto do APK. Termos dos agentes sob demanda continuam a confirmar.
+3. ~~Autenticação do índice Termux~~ — implementada na v0.7.6r5 e validada ponta a ponta na KOG-A5.
+4. Decidir se o e-mail pessoal permanecerá no histórico público (§7; requer autorização para mudar).
 5. Revisão nativa das traduções (10 idiomas) antes de considerar o acabamento final.
 6. Homologação em outros dispositivos Android; as validações atuais referem-se ao aparelho de teste
    e às homologações registradas pela Direção, não a todos os aparelhos.

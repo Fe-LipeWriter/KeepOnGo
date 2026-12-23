@@ -1,39 +1,31 @@
-# Licenciamento e inventário de terceiros (KOG-A3)
+# Licenciamento e inventário de terceiros (KOG-A5, v0.7.6r6)
 
-> **Estado:** inventário técnico preparado em 2026-12-23. O KeepOnGo **ainda não tem licença principal
-> definida**; nada aqui aplica Apache-2.0 ou outra licença ao projeto sem autorização da Direção.
-> Este documento não é parecer jurídico; os componentes GPL/LGPL do APK exigem revisão e cumprimento
-> das obrigações antes de uma distribuição pública.
+> **Estado (2026-12-23):** a Direção autorizou e foi aplicada a **Apache-2.0** ao código próprio do
+> KeepOnGo (`LICENSE` com o texto oficial, `NOTICE`, `SPDX-License-Identifier: Apache-2.0` em todos os
+> fontes próprios, `license = "Apache-2.0"` no `Cargo.toml`). Componentes de terceiros **não** foram
+> relicenciados. Este documento é inventário técnico, não parecer jurídico.
 
-## 1. Compatibilidade com uma futura licença principal Apache-2.0
+## 1. Licença principal e compatibilidade
 
-- **Compatível:** o núcleo Rust, o app Kotlin e as dependências de build/runtime usam MIT, Apache-2.0,
-  BSD, ISC, Zlib, Unlicense e Unicode-3.0. A Apache-2.0 é compatível com essas licenças permissivas e
-  permite extensões comerciais independentes, desde que avisos e textos sejam preservados.
-- **Componentes GPL/LGPL já embutidos no APK:** GNU Bash (GPL-3.0-or-later) e as bibliotecas de runtime
-  GCC `libstdc++`/`libgcc` (metadados Alpine: `GPL-2.0-or-later AND LGPL-2.1-or-later`; upstream GCC
-  possui GCC Runtime Library Exception). Eles são obras separadas, mas continuam sob suas próprias
-  licenças; a Apache-2.0 não os relicencia. Antes de publicar o APK é necessário: manter os textos de
-  licença, avisos de copyright e oferecer o código-fonte correspondente desses componentes (ou link
-  estável para a fonte exata) e obter revisão jurídica sobre a forma de distribuição.
-- **Conclusão:** Apache-2.0 é tecnicamente compatível como licença principal para o código próprio e
-  para extensões comerciais independentes, **condicionada** ao cumprimento das obrigações acima e à
-  decisão da Direção. Não foi criado `LICENSE` do projeto nesta etapa.
-- **Pontos a confirmar antes do Beta:** termos do Claude Code (proprietário), termos do Antigravity
-  (proprietário), licença upstream do OpenCode (o pacote instalado não declarou `license`), licenças
-  dos pacotes Termux instalados sob demanda e dos crates de build. Nada disso está embutido no APK
-  além do listado na seção 2.
+- **Código próprio** (Kotlin, Rust, C de `runtime/kogexec`, scripts, catálogos i18n, ícones): Apache-2.0.
+- **Dependências permissivas** (MIT, Apache-2.0, BSD, ISC, Zlib, Unlicense, Unicode-3.0): compatíveis;
+  avisos preservados em `THIRD_PARTY_NOTICES.md` e no APK (`assets/licenses/`).
+- **GPL/LGPL no APK** (Bash, gpgv, libgcrypt/libgpg-error/libassuan/nPth, runtime GCC): obras separadas,
+  executadas como processos ou bibliotecas dinâmicas substituíveis; permanecem sob suas licenças.
+  Obrigações atendidas na v0.7.6r6 (ver §5): textos completos no APK, avisos de copyright, e
+  **código-fonte correspondente exato** em pacote separado da release, com receitas e patches.
+- **Agentes e pacotes sob demanda** não são distribuídos pelo APK (§3).
 
-## 2. Componentes efetivamente distribuídos no APK (v0.7.6r4)
+## 2. Componentes efetivamente distribuídos no APK (v0.7.6r6)
 
 | Componente no APK | Versão/origem | Licença | Uso/distribuição | Obrigações/restrições |
 |---|---|---|---|---|
-| `classes.dex` — código Kotlin próprio | repositório KeepOnGo; compilado com Kotlin 2.5.0 | Obra própria (sem licença principal definida) | Executado pela JVM Android | Definir licença principal antes de publicar |
+| `classes.dex` — código Kotlin próprio | repositório KeepOnGo; compilado com Kotlin 2.5.0 | Apache-2.0 (obra própria) | Executado pela JVM Android | — |
 | `classes.dex` — `kotlin-stdlib` | Kotlin 2.5.0, JetBrains | Apache-2.0 | Incluída no dex pelo `kotlinc` | Preservar licença/aviso Apache-2.0 |
 | `libkeepongo_core.so` | Compilado do `core/` Rust (rustc 1.100.1) + crates da seção 4 | Obra própria + crates MIT/Apache/Unlicense/Zlib/Unicode-3.0 | Biblioteca JNI no APK | Avisos dos crates; ver `THIRD_PARTY_NOTICES.md` |
 | `libkogtool.so` | Compilado de `core/src/bin/kogtool.rs` + mesmos crates | Obra própria + crates acima | `pkg`/ferramentas no APK | Avisos dos crates |
-| `libkogexec.so`, `libkogexec-musl.so` | Compilados de `runtime/kogexec/kogexec.c` (C próprio) | Obra própria (sem licença principal definida) | Hooks de execução no APK | Não contêm libc linkada estaticamente; `libkogexec-musl.so` depende de `libc.musl-aarch64.so.1` |
-| `libkogload.so` | Compilado de `runtime/kogexec/kogload.c` (C próprio) | Obra própria | Carregador de ELF estático no APK | Definir licença principal |
+| `libkogexec.so`, `libkogexec-musl.so` | Compilados de `runtime/kogexec/kogexec.c` (C próprio) | Apache-2.0 (obra própria) | Hooks de execução no APK | Não contêm libc linkada estaticamente; `libkogexec-musl.so` depende de `libc.musl-aarch64.so.1` |
+| `libkogload.so` | Compilado de `runtime/kogexec/kogload.c` (C próprio) | Apache-2.0 (obra própria) | Carregador de ELF estático no APK | — |
 | `libbash.so` | GNU Bash **5.3.20** (pacote Termux `bash=5.3.20`) | **GPL-3.0-or-later** | Interpretador empacotado como biblioteca executável | Licença completa `docs/licenses/GPL-3.0-or-later.txt`; copyright FSF; oferecer fonte correspondente do Bash 5.3.20 e preservar avisos |
 | `libldmusl.so` | musl **1.2.6-r7**, Alpine 3.25.1 (`/lib/ld-musl-aarch64.so.1`) | **MIT** | Loader/libc musl no APK | Incluir copyright e texto MIT (`docs/licenses/MIT.txt`) |
 | `libmuslstdcxx.so` | GNU libstdc++ **15.2.0-r9**, pacote Alpine (`libstdc++`) | Metadados Alpine: **GPL-2.0-or-later AND LGPL-2.1-or-later**; upstream GCC com GCC Runtime Library Exception | Runtime C++ musl para OpenCode/Claude | Incluir textos/avisos; revisar exceção GCC e oferta de fonte; não relicenciar como Apache-2.0 |
@@ -113,11 +105,20 @@ Textos de licença aplicáveis foram separados em `docs/licenses/` (Apache-2.0, 
 ISC, Zlib, Unlicense, Unicode-3.0, GPL-3.0-or-later, GPL-2.0-or-later, LGPL-2.1-or-later,
 GCC-exception-3.1). Os avisos consolidados estão em `THIRD_PARTY_NOTICES.md` na raiz.
 
-## 5. Pendências de licenciamento antes do Beta público
+## 5. Cumprimento das obrigações (KOG-A5)
 
-1. Decidir e aplicar a licença principal (recomendação técnica: Apache-2.0; requer aprovação da Direção).
-2. Revisar juridicamente a distribuição de GNU Bash, libstdc++ e libgcc no APK e publicar/obter a fonte
-   correspondente exata (versões e patches do Termux/Alpine), mantendo os textos em `docs/licenses/`.
-3. Confirmar a licença do OpenCode e os termos de Claude Code/Antigravity para o fluxo de instalação
-   sob demanda (não embutidos no APK).
-4. Definir se o APK/instalador incluirá uma tela/arquivo de avisos de terceiros acessível ao usuário.
+| Obrigação | Como foi atendida | Evidência |
+|---|---|---|
+| Texto das licenças acompanhando o binário | `assets/licenses/` no APK: GPL-3.0, GPL-2.0, LGPL-2.1, GCC-exception-3.1, Apache-2.0, Unlicense, Unicode-3.0, Zlib, `musl-COPYRIGHT`, `bzip2-LICENSE`, `zlib-LICENSE`, `rust-crates.txt` (arquivos de licença de cada crate), `NOTICES.txt` | `LicensingTest`; Configurações → Sobre → Licenças de terceiros |
+| Avisos de copyright | `NOTICES.txt` (app) e `THIRD_PARTY_NOTICES.md` (repositório) | idem |
+| Código-fonte correspondente (GPL-3.0 §6, LGPL-2.1 §6) | Arquivo `KeepOnGo-0.7.6r6-third-party-sources.tar` (135.383.040 bytes) a publicar na mesma página da release, com tarballs upstream exatos, patches oficiais do Bash 001–020, receitas Termux (commit fixado, incluindo `scripts/build`) e Alpine aports (gcc/musl), chaves upstream, `SHA256SUMS` e `SOURCES.md` | Assinaturas OpenPGP upstream conferidas; SHA-256/512 iguais aos das receitas; ver `docs/release/v0.7.6r6.md` |
+| Correspondência binário ↔ fonte | Os 11 binários de terceiros do APK foram comparados com os arquivos dos pacotes oficiais Termux/Alpine: 10 idênticos byte a byte; `libbash.so` idêntico após a relocação de prefixo de mesmo tamanho feita por `tools/build-apk.sh` | `docs/RESULTS.md` (KOG-A5) |
+| Modificações declaradas | Única modificação: troca de strings de prefixo no `libbash.so` (script público `tools/build-apk.sh`) | `SOURCES.md` |
+| Oferta escrita | Em `NOTICES.txt` e `THIRD_PARTY_NOTICES.md` (3 anos) | — |
+| LGPL: substituibilidade | Bibliotecas GnuPG carregadas dinamicamente de `$PREFIX/lib/kog-gpg/` | — |
+
+### Pendências remanescentes
+1. Publicar o arquivo de fontes **na mesma release** do APK (a oferta depende disso).
+2. Confirmar termos de Claude Code e Antigravity (proprietários) e a licença upstream do OpenCode para
+   o fluxo de instalação sob demanda (não distribuídos pelo KeepOnGo).
+3. Revisão jurídica opcional recomendada antes da Google Play (etapa separada).

@@ -759,3 +759,48 @@ Data: 2026-12-23 · base: `f72e606` (0.7.6r3), ramificação `_dev` · APK final
 - Documentação atualizada: README (estado homologado sem extrapolar dispositivos), `BUILD.md`,
   `LICENSING.md`, `THIRD_PARTY_NOTICES.md`, `PACKAGE_TRUST.md`, `REPOSITORY_AUDIT.md`,
   `ARCHITECTURE.md`, `DECISIONS.md` e `LIMITATIONS.md`.
+
+# Fase 15 — preparação da Beta pública (v0.7.6r6, KOG-A5)
+
+Data: 2026-12-23 · Compilado e testado **dentro do KeepOnGo** · commit de build `7c64e16` (o commit
+seguinte altera só documentação, que não entra no APK).
+
+## Licenciamento
+- Apache-2.0 aplicada ao código próprio: `LICENSE` (texto oficial de apache.org), `NOTICE`, SPDX em
+  91 fontes, `Cargo.toml`. Terceiros não relicenciados.
+- APK com `assets/licenses/` e tela Configurações → Sobre → Licenças de terceiros (3 strings novas ×
+  10 idiomas). `LicensingTest` (37 verificações) incluído em `tools/run-tests.sh`.
+- Fonte correspondente: `KeepOnGo-0.7.6r6-third-party-sources.tar`, 135.383.040 bytes, SHA-256
+  `a788091cf0a0cf3ef8884cec25b5e45e84b952560ef18b020c7b1a7d8616e95e`, 224 entradas, fora do Git/APK.
+  Assinaturas OpenPGP upstream válidas: Bash 5.3 + 20/20 patches e GCC 15.2.0 (chaveiro GNU);
+  GnuPG 2.5.25, libgcrypt 1.12.5, libgpg-error 1.61, libassuan 3.0.2, nPth 1.8 (chave de distribuição
+  GnuPG 2020). SHA-256/512 iguais às receitas Termux (commit `3f747a36…`) e Alpine aports
+  (`21530a8b…` gcc r9, `68e3a21a…` musl r7).
+- **Correspondência binário ↔ pacote oficial:** 10 de 11 `.so` de terceiros idênticos byte a byte aos
+  arquivos dos `.deb` Termux / `.apk` Alpine; `libbash.so` idêntico após a relocação de prefixo.
+
+## Segredos e autoria
+357 blobs + workspace: nenhuma credencial (detector com controle positivo). `tools/npmrc`: rastreado
+desde `07fada0`, só `fund`/`audit`/`update-notifier`. Público: nome e e-mail Git do autor em 19 commits
+e 4 tags (ver `docs/REPOSITORY_AUDIT.md` §7).
+
+## Artefato
+| Verificação | Resultado |
+|---|---|
+| `tools/run-tests.sh` (workspace, base) | ✅ 38 testes Rust + 11 suítes JVM |
+| `tools/run-tests.sh` (clone limpo, com LicensingTest) | ✅ 38 Rust + 12 suítes JVM |
+| Build clone limpo 1 / clone limpo 2 / workspace | ✅ SHA-256 idêntico `d844adb6…dfcf24`, 9.739.840 bytes |
+| SDK do clone limpo | só artefatos oficiais (Alpine minirootfs/musl-dev/libstdc++/libgcc; `.deb` Termux do gpgv e libs) |
+| Versão | `0.7.6r6`, versionCode `179801006` (> 179801000), minSdk 29, targetSdk 35 |
+| Assinatura | v3, 1 signatário, certificado `b65f4252…669971` (original) |
+| Manifesto | sem `debuggable`; `allowBackup=false`; só `MainActivity` exportada (launcher); sem cleartext declarado |
+| Bibliotecas nativas | 16 (`arm64-v8a`): 5 próprias + 11 de terceiros = inventário |
+| Integridade | `unzip -t` sem erros; cópia em `Download/KeepOnGo.apk` com hash idêntico |
+| Cadeia de confiança (`tools/trust-e2e.sh`) | ✅ 7/7 em prefixo isolado (ver `docs/PACKAGE_TRUST.md` §6) |
+
+Kit da release (não publicado): `Download/KeepOnGo-0.7.6r6-release/` com APK, arquivo de fontes,
+`SHA256SUMS` e notas (`docs/release/v0.7.6r6.md`).
+
+## Aguardando homologação manual
+- Tela Configurações → Sobre → Licenças de terceiros (lista e leitura dos textos) em celular e tablet.
+- Instalação por cima da 0.7.6r5 preservando dados e logins.

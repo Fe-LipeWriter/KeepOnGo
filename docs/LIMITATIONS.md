@@ -1,5 +1,7 @@
 # Limitações e estado atual
 
+> Resumo público em inglês: README → *Known limitations*. Este arquivo mantém o histórico técnico por versão.
+
 Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os testes estão em [RESULTS.md](RESULTS.md).
 
 ## Estado
@@ -34,7 +36,7 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
 9. O applicationId precisa ter 16 caracteres (`dev.keepongo.app`), por causa da relocação de mesmo tamanho.
 
 ### Segurança e cadeia de suprimentos (0.7.6r3)
-10. **Cadeia de suprimentos Termux/npm**: os pacotes `.deb` baixados em `Bootstrap.kt` e `toolbox.rs` têm o `SHA256` conferido contra o índice `Packages` obtido via HTTPS (`packages.termux.dev`), mas a assinatura GPG do próprio índice (`Release.gpg`) não é verificada porque o `gpgv` não é embutido no APK. Os agentes instalados via `npm` dependem de HTTPS + verificação `integrity` do `npm`.
+10. **Cadeia de suprimentos Termux/npm** (atualizado na v0.7.6r5/r6): o `InRelease` do Termux é verificado com o `gpgv` embutido e a chave pinada; `Packages` e cada `.deb` são conferidos contra os hashes assinados (validação ponta a ponta em `tools/trust-e2e.sh`). Os agentes instalados via `npm` dependem de HTTPS + `integrity` do npm; o Antigravity, de HTTPS + SHA-512 do próprio manifesto.
 11. **Credenciais dos CLIs**: os arquivos de login oficiais (`~/.claude/.credentials.json`, `~/.codex/auth.json`, `~/.local/share/opencode/auth.json`) ficam em armazenamento privado do app (`0700`, `allowBackup=false`), sem criptografia adicional por Keystore porque os CLIs exigem leitura direta em disco durante a execução.
 12. **Isolamento de agentes**: `seccomp+ptrace` no `kogload`, `LD_PRELOAD` no `kogexec` e `musl` são camadas de compatibilidade W^X, não sandboxes de segurança. A fronteira real do SO é a sandbox por UID do Android. No modo `edits`, edições fora de `cwd` exigem aprovação explícita; porém comandos `bash` aprovados (ou modo `auto`) e o `codex exec --sandbox danger-full-access` compartilham o escopo de arquivos do app.
    Só funciona para o usuário 0 (`/data/data` → `/data/user/0`).
@@ -123,3 +125,10 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
 - **ACP/OpenCode:** ausência de resposta final não é mais marcada como concluída; `finished ok=true` indica turno protocolado com resposta final, não comprovação do objetivo pelo usuário. Testes automáticos cobrem; validação com OpenCode real em execução permanece recomendada.
 - **Homologações da Direção:** quatro agentes operacionais, Codex autenticado/comandos reais, recuperação após atualização com OpenCode e interface adaptativa homologada no aparelho da Direção; isso não é extrapolado para todos os aparelhos Android. Traduções de 10 idiomas continuam sujeitas a revisão comunitária.
 - **Validação manual ainda recomendada:** gestos/animações em outros tamanhos de tela, RTL/textos longos em mais dispositivos, instalação por cima da 0.7.6r3/r4 e fluxo completo de pacotes com a nova verificação (quando implementada).
+
+### Beta pública — KOG-A5 (v0.7.6r6)
+- **Fonte correspondente** GPL/LGPL preparada como arquivo separado (135 MB); a oferta só é cumprida quando ele for publicado na mesma release do APK.
+- **Histórico Git** contém o nome e o e-mail pessoal do autor em todos os commits e tags (não reescrito; decisão da Direção).
+- **Assinatura:** o certificado atual vem de um keystore de depuração de longo prazo; uma distribuição pela Google Play terá outro certificado (ver `docs/BUILD.md` §8).
+- **Validação visual** continua manual: a tela de licenças em Configurações → Sobre não foi vista rodando dentro deste ambiente.
+- Itens antigos acima referem-se às versões indicadas; vários já foram resolvidos (ex.: aprovações interativas existem desde a 0.7.0 para Claude/OpenCode/ACP).

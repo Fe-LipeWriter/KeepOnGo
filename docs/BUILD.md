@@ -192,3 +192,28 @@ idênticos. Sob **condições equivalentes** (mesmo commit, toolchain, SDK/Alpin
 `VERSION_CODE` fixo) a identidade binária foi reproduzida. Sem `VERSION_CODE` fixo, o valor padrão
 muda com o relógio e o APK muda de hash; isso é mudança de identidade de versão, não divergência
 funcional. Testes também passaram no clone limpo (`tools/run-tests.sh`).
+
+## 8. Signing
+
+### Artefato atual (Beta por APK, sideload)
+- Assinado com a chave histórica do projeto (keystore privado, fora do repositório), esquema **v3**
+  apenas; certificado SHA-256 `b65f42528ddaac0e3dfef729332f555a43b7d0b1fa607ecbd957131ac4669971`.
+- O keystore foi criado como chave de **depuração** de longo prazo (nome de arquivo `debug.keystore`),
+  mas o APK **não é `debuggable`** (o manifesto não declara `android:debuggable`; `aapt2 dump badging`
+  não mostra `application-debuggable`). O certificado é o que garante a continuidade de atualizações
+  das instalações existentes; trocá-lo obrigaria todos a desinstalar (perdendo dados do app).
+- Não há v1/v2: o `minSdk` 29 aceita v3. Não há assinatura v4 (`.idsig`).
+
+### Distribuição pública futura
+- **GitHub Releases:** pode continuar usando o mesmo certificado, desde que o keystore seja
+  guardado com cópia de segurança offline, senha forte e acesso restrito; recomenda-se registrar a
+  impressão digital acima nas notas de cada release.
+- **Google Play:** exige Android App Bundle (`.aab`) e **Play App Signing**; o Google re-assina com a
+  chave de app gerenciada por ele, e o desenvolvedor assina só com uma chave de upload. Os APKs da
+  Play terão **certificado diferente** do Beta por sideload: não atualizam por cima de uma instalação
+  feita por APK (e vice-versa), salvo se a chave atual for enviada como chave de app para o Play
+  (opção do Play Console). A Play também exige justificativa de `FOREGROUND_SERVICE_SPECIAL_USE` e de
+  `MANAGE_EXTERNAL_STORAGE`, além de revisão das políticas sobre download de código executável —
+  questões de conformidade ainda abertas (etapa separada).
+- **Rotação de chave:** o esquema v3.1 permite rotação com linhagem de prova; não foi usado. Nenhuma
+  chave nova foi gerada sem autorização.
