@@ -1,9 +1,12 @@
 # KeepOnGo
 
-**Versão 0.7.6r3** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
+**Versão 0.7.6r4** · Android 10+ (arm64) · desenvolvimento e build inteiramente no celular, sem computador
 
-> **Situação:** em desenvolvimento na ramificação `_dev` (KOG-012-R: suporte completo a `codex-code-mode-host` via `kogload` e monitoramento de cotas).
-> Projeto **não publicado** (nada vai a lojas, repositórios públicos ou CI sem autorização).
+> **Publicação:** preparação para a primeira Beta pública (GitHub) em andamento na KOG-A3. Nada foi
+> publicado; a ramificação `_dev` não foi integrada a `master`. Licença principal e verificação de
+> assinatura do índice de pacotes ainda pendentes de decisão da Direção (ver `docs/LICENSING.md` e
+> `docs/PACKAGE_TRUST.md`).
+
 
 ## Finalidade
 
@@ -30,11 +33,17 @@ Prioridades do projeto, nesta ordem:
 | Agente | Integração | Login | Modelo e esforço | Estado |
 |---|---|---|---|---|
 | **Claude Code** | `stream-json` + permissões pela interface (`--permission-prompt-tool stdio`) | `claude auth login` (Pro/Max) ou conta do Console | Catálogo dinâmico com esforço por modelo. O modelo é confirmado pelo agente; o esforço é aplicado, mas o agente não confirma qual usou | ✅ tarefas reais, permissões, troca de modelo na conversa |
-| **Codex** | `codex exec --json` (sem aprovações interativas: o modo não interativo não oferece) | `codex login` pelo navegador ou por código de dispositivo | Catálogo via `codex app-server` (`model/list`) | ⚠️ **autenticação com problemas**; execução real ⏳ |
-| **Antigravity** (substitui o Gemini CLI) | Servidor ACP oficial `antigravity acp` | `antigravity login --no-browser` (conta Google) | Catálogo ACP: modelos com esforço embutido no id (ex.: `...-high`) são diferenciados dos configuráveis; nenhum esforço separado é enviado quando já está no id | 🧪 catálogo real analisado (cache do CLI) e protocolo testado; login e tarefa real ⏳ |
+| **Codex** | `codex exec --json` (sem aprovações interativas: o modo não interativo não oferece) | `codex login` pelo navegador ou por código de dispositivo | Catálogo via `codex app-server` (`model/list`) | ✅ **autenticado e executou comandos reais** (homologação da Direção) |
+| **Antigravity** (substitui o Gemini CLI) | Servidor ACP oficial `antigravity acp` | `antigravity login --no-browser` (conta Google) | Catálogo ACP: modelos com esforço embutido no id (ex.: `...-high`) são diferenciados dos configuráveis; nenhum esforço separado é enviado quando já está no id | ✅ **operacional** (homologação da Direção); catálogo real e protocolo testados |
 | **OpenCode** | ACP `opencode acp` | Tela nativa: provedor → método → navegador ou chave (com Colar) | Catálogo ACP + variantes; modelo e esforço confirmados pelo agente | ✅ tarefas reais, confirmação de esforço, troca de modelo na conversa |
 
 O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoais ao Antigravity). As conversas antigas continuam legíveis.
+
+**Homologações registradas pela Direção (2026-12):** os quatro agentes estão operacionais; o Codex
+foi autenticado e executou comandos reais; a recuperação automática após atualização foi validada
+com OpenCode; a interface adaptativa foi homologada no aparelho da Direção; a internacionalização
+tem dez idiomas, com traduções ainda sujeitas a revisão comunitária. Essas evidências referem-se aos
+aparelhos/contas testados e **não são extrapoladas para todos os dispositivos Android**.
 
 ## Funcionalidades
 
@@ -55,14 +64,20 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 - Copiar a resposta, a conversa inteira ou o caminho da pasta.
 
 - **Modo de permissões ao vivo** (núcleo e JNI): trocar o modo no meio da tarefa aprova na hora os pedidos pendentes que o novo modo permite, sem reiniciar o agente (Claude e OpenCode; o Codex aplica na próxima mensagem).
+- **Recuperação após atualização:** validada com OpenCode; a sessão retomada preserva contexto e continua a tarefa.
+- **Interface adaptativa:** homologada no aparelho da Direção (celular/tablet/multijanela conforme o relato de homologação); ver `docs/RESULTS.md` para o escopo exato e os limites.
+- **Quatro agentes operacionais:** Claude Code, Codex, OpenCode e Antigravity (homologação da Direção, sem generalização para todos os aparelhos/contas).
 
-### 🧪 Experimentais (compilam e passam na verificação do APK; não foram vistas rodando)
+### 🧪 Experimentais / em validação incremental
+
+> A interface adaptativa foi homologada no aparelho da Direção (ver acima). Os itens abaixo mantêm a
+> marcação 🧪 quando dependem de validação manual adicional ou de outros dispositivos/contas.
 - **Lista unificada (0.7.4):** pastas e conversas intercaladas na mesma lista, com cartões equivalentes; ao abrir uma pasta, suas conversas aparecem dentro dela (recuo e guia visual, expansão/contração animadas).
   - Pressionar e segurar inicia o **arraste**: reordenar pastas e conversas, reordenar dentro da pasta, arrastar para dentro, para fora ou entre pastas. Há linha de inserção, realce da pasta de destino e rolagem automática perto das bordas.
   - Botão **⋯** no canto direito de cada cartão (o submenu saiu do pressionar e segurar). **Deslizar** uma conversa para o lado continua abrindo "Mover para pasta".
   - A ordem e as pastas abertas são salvas; os dados da 0.7.3 migram sozinhos. Excluir uma pasta devolve as conversas à lista principal, no lugar dela.
   - Busca de sessões no topo da lista.
-- **Interface adaptativa (0.7.4, revisada na 0.7.4r):** dois painéis, navegação e conversa, escolhidos pelas dimensões da janela (inclusive multijanela):
+- **Interface adaptativa (0.7.4, revisada na 0.7.4r; homologada no aparelho da Direção):** dois painéis, navegação e conversa, escolhidos pelas dimensões da janela (inclusive multijanela):
   - estreita (celular em pé): a experiência atual;
   - média (celular deitado, tablet em pé): lista lateral compacta e recolhível (☰) + conversa;
   - ampla: lista lateral fixa e mais larga + conversa.
@@ -76,11 +91,11 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
   - Codex: só a referência por caminho.
   - Detalhes em [docs/RESULTS.md](docs/RESULTS.md) (fase 11).
 ### ⏳ Pendentes
-- **Testes de usabilidade em tarefas reais**, principal pendência para a aprovação final.
-- Validar manualmente no aparelho as pastas de sessões (criar/mover/arrastar/excluir), os novos modais e os seletores roláveis da conversa; a lógica, persistência e protocolo já passam nos testes automáticos.
-- Resolver o login do Codex; validar o esforço no Codex.
-- Login, modelos, esforço (incluindo modelos com esforço embutido) e tarefa real do Antigravity com uma conta Google.
-- Aprovações interativas no Codex (dependem do CLI).
+- Revisão nativa das traduções (geradas por IA) pelos dez idiomas; textos longos/RTL em mais telas e dispositivos.
+- Validar manualmente em outros aparelhos Android (as homologações atuais não cobrem todos os dispositivos); itens ainda marcados 🧪.
+- Aprovações interativas no Codex (o `codex exec` não as oferece).
+- Decisão da Direção sobre licença principal, avisos GPL/LGPL e autenticação assinada do índice Termux (ver `docs/LICENSING.md` e `docs/PACKAGE_TRUST.md`).
+- Publicação no GitHub somente após revisão jurídica/editorial e autorização expressa.
 
 ## Arquitetura
 
@@ -109,7 +124,7 @@ O **Gemini CLI** foi descontinuado no app (o Google direcionou as contas pessoai
 | `runtime/kogexec/` | Hooks de exec (bionic/musl) e `kogload` (carregador de ELF estático) |
 | `android/` | App Kotlin: serviço, telas, login, catálogo, ferramentas |
 | `tools/` | `build-apk.sh`, `kog` (ambiente limpo), `kogpkg.py`, `apkzip.py` |
-| `docs/` | [Cotas (investigação)](docs/QUOTAS.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Decisões (ADRs 1–25)](docs/DECISIONS.md) · [Resultados por fase](docs/RESULTS.md) · [Limitações](docs/LIMITATIONS.md) |
+| `docs/` | [Compilação/portabilidade](docs/BUILD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Decisões (ADRs)](docs/DECISIONS.md) · [Resultados](docs/RESULTS.md) · [Limitações](docs/LIMITATIONS.md) · [Licenciamento](docs/LICENSING.md) · [Confiança dos pacotes](docs/PACKAGE_TRUST.md) · [Auditoria do repositório](docs/REPOSITORY_AUDIT.md) · [Cotas](docs/QUOTAS.md) |
 
 Decisões-chave: o prefixo tem 31 bytes, como o do Termux, o que permite relocar binários trocando bytes no lugar; por isso o pacote é `dev.keepongo.app`. Os agentes são lançados pelo `sh` do sistema para herdar o hook. Há um proxy DNS no supervisor porque o musl não encontra `resolv.conf` no Android. O login sempre usa os fluxos oficiais dos CLIs, rodando num PTY.
 
@@ -136,26 +151,20 @@ Rust ocupa 572 MB, Java 243 MB, Go 219 MB e clang 182 MB.
 
 ## Ambiente de desenvolvimento e compilação
 
-O projeto é desenvolvido e compilado **no próprio celular**, sem Gradle: cargo → kotlinc → d8 → aapt2 → zip alinhado → apksigner.
+O projeto é compilado **no próprio celular** (Android aarch64), sem Gradle: cargo → kotlinc → d8 → aapt2 → zip alinhado → apksigner. A receita completa — versões das ferramentas, SDK, árvore Alpine/musl, assinatura independente, testes e validação em clone limpo — está em **[docs/BUILD.md](docs/BUILD.md)**.
 
-**No VSCodroid (ambiente atual, validado):**
-```sh
-python3 tools/kogpkg.py install rust openjdk-21 kotlin d8 aapt2 apksigner bash dash coreutils nodejs-lts npm git
-sh tools/build-apk.sh                       # → build/KeepOnGo.apk
-sh tools/kog sh -c 'cd core && cargo test --release'
-```
-Pré-requisitos: `android.jar` e `debug.keystore` em `/data/data/com.vscodroid/kogsdk/`; bibliotecas musl do Alpine em `kogsdk/alpine/`.
-Scripts em diretórios de app não são executáveis diretamente (W^X): use sempre `sh <script>`. A ferramenta `tools/kog` roda comandos no mesmo ambiente limpo usado pelo app.
-
-**Dentro do próprio KeepOnGo (✅ validado a partir da versão 0.7.2):**
+**Dentro do próprio KeepOnGo (validado a partir da 0.7.2; usado na 0.7.6r4):**
 ```sh
 pkg install rust c android python
-mkdir -p ~/.kogsdk   # copie android.jar e a debug.keystore original (mesma assinatura = atualização no lugar)
+mkdir -p ~/.kogsdk   # coloque android.jar (API 36) e SUA chave de assinatura fora do repositório
 sh tools/build-apk.sh
+sh tools/run-tests.sh
 ```
-Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK instalado. A chave original `debug.keystore` (alias `kog`) permanece em `~/.kogsdk/`, área privada do app.
+Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK instalado quando não há árvore Alpine local. Nenhuma chave é gerada sem `KOG_NEW_KEY=1`; a chave original da Direção permanece privada e fora do clone.
 
-**Verificação usada a cada versão:** build sem erros; carga de todas as classes no ART (`dalvikvm64`, 225/225 na 0.6.0); 10/10 símbolos JNI; `cargo test` (12 testes); testes JVM de respostas, pastas/ordenação, interface adaptativa/fabricantes e compatibilidade modelo/esforço (`tools/tests`, 92 verificações na 0.7.4). A carga no ART não roda dentro do sandbox do KeepOnGo (o `dalvikvm64` aborta) e foi feita só nas versões compiladas no VSCodroid; testes de agentes reais pelo supervisor (`kog`); hash, versão e certificado do APK conferidos no destino.
+**Em runtime Android aarch64 compatível (Termux ou similar):** instale `rust`, `clang`, `openjdk-21`, `kotlin`, `d8`, `aapt2`, `apksigner`, `python`, `bash`, `coreutils`; defina `KOG_PREFIX`/`PREFIX`, `KOG_SDK` e (para build 100% isolado) a árvore `KOG_ALPINE` descrita em `docs/BUILD.md`. Scripts em diretórios de app não são executáveis diretamente (W^X): use sempre `sh <script>`.
+
+**Verificação usada a cada versão (0.7.6r4):** build 6/6 sem erros; `cargo test --release` **31/31** (17 unidade + 6 adaptadores + 1 modelos + 7 protocolo); **275 verificações JVM** em 11 suítes (`tools/run-tests.sh`); assinatura v3 com o certificado original da Direção; hash, versão, tamanho e conteúdo do APK conferidos no destino. A carga no ART (`dalvikvm64`) foi feita em versões anteriores no VSCodroid e não executa dentro do sandbox do KeepOnGo; o dex é validado por `d8`, `aapt2`, `apksigner` e testes JVM.
 
 ## Execução em segundo plano
 
@@ -167,30 +176,25 @@ Os scripts detectam o prefixo do app e reaproveitam as bibliotecas musl do APK i
 
 ## Limitações conhecidas
 
-- **Autenticação do Codex com problemas.**
-  - O login falha no uso real e a causa ainda não foi confirmada sem acesso a uma conta.
-  - Nos testes, o fluxo chega ao servidor de tokens da OpenAI e o código de dispositivo é gerado.
-  - Os reforços da 0.6.0 não foram validados com uma conta.
-  - Enquanto isso, as opções são o login por **código de dispositivo** (exige ativar essa opção na segurança do ChatGPT) ou uma chave de API em Avançado.
-- **Antigravity:** login, modelos, esforço e tarefas reais não foram testados com conta. Ele se atualiza sozinho, então uma versão nova pode mudar o comportamento.
-- **Interface 0.6.0** (popovers, chips da conversa, login nativo do OpenCode, Ferramentas): ainda não vista rodando.
+- **Quatro agentes operacionais** (homologação da Direção): Claude Code, Codex, OpenCode e Antigravity. Codex está autenticado e executou comandos reais; continua sem aprovações interativas no modo `exec`. Antigravity se atualiza sozinho, então uma versão nova pode mudar o comportamento/ACP; o esforço embutido no id é tratado pelo núcleo.
+- **Interface adaptativa:** homologada no aparelho da Direção; outros fabricantes/tamanhos de tela e multijanela ainda exigem validação própria. Itens marcados 🧪 no README continuam sujeitos a homologação específica.
+- **Idiomas:** dez idiomas com traduções geradas por IA, ainda sujeitas a revisão de falantes nativos; RTL e textos longos não foram vistos em todos os dispositivos.
 - **Claude:** o esforço efetivo não é confirmado pelo agente; a conversa o indica como "solicitado".
 - **Codex:** sem aprovações interativas; age sempre dentro da pasta escolhida.
   - Por ser estático, só executa binários do prefixo por meio do `bash`.
 - **Runtime:**
-  - o hook musl só é recompilado onde existe o sysroot do Alpine;
   - `pkg remove` não remove dependências órfãs nem a base inicial;
-  - não testados: Go, cmake, Ruby e PHP;
-  - `kotlinc -version` falha (a compilação do app funciona).
+  - `kotlinc -version` falha (a compilação do app funciona);
+  - a verificação criptográfica do índice Termux está investigada/documentada, mas ainda não implementada (`docs/PACKAGE_TRUST.md`).
 - **Fabricantes agressivos com bateria** podem exigir ajustes manuais; a execução com tela bloqueada depende deles.
-- Lista completa e histórico: [docs/LIMITATIONS.md](docs/LIMITATIONS.md) e [docs/RESULTS.md](docs/RESULTS.md).
+- Lista completa, auditoria e histórico: [docs/LIMITATIONS.md](docs/LIMITATIONS.md), [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md) e [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Próximos passos
 
-1. Testes de usabilidade em tarefas reais com os quatro agentes (aprovação final da Direção).
-2. Diagnóstico do login do Codex com conta real (registro completo da tentativa).
-3. Validação do Antigravity com conta Google.
-4. Build do KeepOnGo dentro do próprio KeepOnGo.
+1. Revisão editorial final do README e publicação da Beta no GitHub, com autorização da Direção.
+2. Decisão de licença principal e cumprimento dos avisos/licenças de terceiros (`docs/LICENSING.md`).
+3. Implementar a autenticação assinada do índice Termux conforme alternativa aprovada (`docs/PACKAGE_TRUST.md`).
+4. Revisão nativa das traduções e homologação em mais dispositivos Android.
 
 ## Idiomas e configurações (0.7.6)
 Interface em 10 idiomas (English, 简体中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Bahasa Indonesia, اردو), com RTL para árabe e urdu. Na primeira abertura usa o idioma do sistema, se suportado; senão inglês. A engrenagem no topo abre Configurações: Idioma, Execução contínua (movida da aba Agentes) e Sobre (versão lida do pacote). Catálogos em `android/app/src/main/assets/i18n/<tag>.tsv`; o texto pt-BR do código é a chave. Para novas strings: envolver em `tr()`/`trn()`, rodar `python3 tools/i18n_extract.py` e acrescentar as linhas nos TSVs (o `I18nTest` aponta chaves faltantes).

@@ -657,3 +657,105 @@ APK 7.586.764 bytes, versionCode 179794521, SHA-256 `d6e163d8f57f97f123750b63089
 
 ## Aguardando homologação manual
 Abrir já na horizontal; girar ida e volta; trocar idioma (inclusive ar/ur) e girar; voltar das configurações; girar com tarefa em execução, rascunho e anexos; redimensionar em multijanela; tablet.
+
+---
+
+# Fase 14 — KOG-A3: preparação do repositório, portabilidade, licenças e reprodutibilidade (v0.7.6r4)
+
+Data: 2026-12-23 · base: `f72e606` (0.7.6r3), ramificação `_dev` · APK final:
+`/sdcard/Download/KeepOnGo.apk` (`dev.keepongo.app`, versionName **0.7.6r4**, versionCode `179800999`)
+
+## Auditoria do repositório
+- Varredura de todos os arquivos rastreados, ignorados e de todos os blobs dos commits/refs disponíveis na varredura:
+  **nenhuma chave privada, keystore, token ou credencial real**; apenas padrões sintéticos nos testes
+  de redação (`Redact.kt`, `redact.rs`, `SecurityTest.kt`). `git fsck --full` sem erros.
+- Identidade histórica preservada (`felipesantos.writer`); ramificações `_dev`/`master` e tags
+  mantidas. Caminhos de desenvolvimento (`/data/data/com.vscodroid`, `/sdcard`, `/storage/emulated/0`)
+  aparecem em documentação histórica; procedimento de eventual reescrita documentado em
+  `docs/REPOSITORY_AUDIT.md`, **não executado**.
+- Artefatos acidentais `runtime/kogexec/kogexec.o.device-*` (0 byte cada) removidos do Git;
+  `.gitignore` ampliado (APK/idsig/part/objetos e padrões de chaves/segredos). `core/target/` e
+  `build/` permanecem ignorados.
+- `runtime/kogexec/libkogexec-musl.so` mantido intencionalmente e recompilado a partir de
+  `kogexec.c`: 12.968 bytes, SHA-256 `787bf7b9…862104d7`, igual em builds diretos e nos dois clones
+  limpos. Receita, versões (Alpine 3.25.1, musl 1.2.6-r7, musl-dev, libstdc++/libgcc 15.2.0-r9,
+  clang 21.1.8) e hashes em `docs/BUILD.md`.
+
+## Licenças e procedência
+- Inventário completo em `docs/LICENSING.md`, avisos em `THIRD_PARTY_NOTICES.md` e textos em
+  `docs/licenses/`.
+- Distribuídos no APK: `kotlin-stdlib` (Apache-2.0), crates Rust (MIT/Apache/Unlicense/Zlib/Unicode-3.0),
+  GNU Bash 5.3.20 (`libbash.so`, GPL-3.0-or-later), musl 1.2.6-r7 (MIT), libstdc++/libgcc 15.2.0-r9
+  (metadados Alpine GPL-2.0-or-later AND LGPL-2.1-or-later; revisar exceção GCC/obrigações de fonte).
+- Obtidos sob demanda (não no APK): pacotes Termux, ferramentas `pkg` e agentes oficiais
+  (Claude Code proprietário, Codex Apache-2.0, OpenCode sem licença declarada no pacote instalado,
+  Antigravity proprietário, Gemini CLI legado Apache-2.0).
+- Recomendação técnica: Apache-2.0 é compatível com o código próprio e crates permissivos, mas a
+  decisão depende da Direção e da revisão das obrigações GPL/LGPL. **Nenhuma licença principal foi
+  aplicada.**
+
+## Portabilidade e build limpo
+- Scripts (`tools/build-apk.sh`, `tools/kog`, `tools/kogpkg.py`, `runtime/kogexec/build.sh`) não
+  dependem mais do prefixo fixo do VSCodroid; usam `KOG_PREFIX`/`PREFIX`, `KOG_SDK`,
+  `KOG_HOST_PREFIX`/`KOG_HOST_HOME`, `KOG_KEYSTORE`/algoritmo de assinatura independente. O build
+  dentro do app continua suportado e passou a funcionar sem `PATH` de Java pré-ajustado.
+- Comandos e pré-requisitos em `docs/BUILD.md` e runner único em `tools/run-tests.sh`.
+- Dois clones locais limpos (sem `build/`/`core/target/`, targets Rust separados, árvore Alpine
+  oficial, mesmo `VERSION_CODE=179800999`, chave externa) geraram o mesmo APK:
+  **7.595.597 bytes**, SHA-256
+  `7f301c24eaf9916bf115184fc3da39d90a5a51ead778d56b46a808f051043fd5`.
+  O build final dentro do KeepOnGo reproduziu exatamente o mesmo hash.
+- Identidade binária reproduzida sob condições equivalentes; sem `VERSION_CODE` fixo o código de
+  versão muda pelo relógio e o hash muda por identidade de versão, não por divergência funcional.
+
+## Cadeia de confiança dos repositórios de pacotes
+- Investigação em `docs/PACKAGE_TRUST.md`: `InRelease` oficial do Termux verificado com `gpgv 2.5.25`
+  e chave pública oficial `termux-autobuilds.gpg` (fingerprint
+  `CC72CF8BA7DBFA0182877D045A897D96E57CF20C`), e o `Packages` conferiu com o `SHA256`/tamanho
+  assinados. Numa amostra, cache CDN entregou `InRelease` e `Packages` de instantes diferentes; a
+  verificação deve rejeitar e repetir.
+- **Ainda não implementado no app:** o APK continua com HTTPS + verificação SHA-256 do `.deb` contra
+  o índice, sem autenticar criptograficamente o índice. Alternativas (gpgv embutido, gpgv pinado,
+  biblioteca OpenPGP Rust) e custos estão documentados; nenhuma criptografia própria foi criada e
+  nenhuma verificação foi desativada.
+
+## Correção de protocolo: ausência de resposta final (ACP/OpenCode)
+- `Acp` agora acompanha se houve texto de resposta final após a última atividade de ferramenta:
+  - `stopReason=end_turn` + resposta final → `finished ok=true`;
+  - `end_turn` sem resposta final (ou só texto intermediário antes de ferramenta) → `finished ok=false`
+    com "sem resposta final", sem retomada automática perigosa;
+  - `refusal`, `cancelled`, `max_tokens`, `max_turn_requests` ou motivo ausente/desconhecido → falha
+    com resumo próprio;
+  - processo que sai com código 0 sem evento de conclusão do protocolo → falha explícita (não mais
+    `ok=true` silencioso); sinal continua `killed` (retomável) e código diferente de zero continua
+    falha operacional.
+- `ok=true` significa conclusão do turno com resposta final; **não** comprova que o objetivo do
+  usuário foi atingido. Testes novos em `core/tests/protocol.rs` cobrem os casos.
+
+## Testes
+| Suíte | Resultado |
+|---|---|
+| `cargo test --release` (workspace) | ✅ **31/31**: 17 unidade + 6 adaptadores + 1 modelos + 7 protocolo |
+| `AdaptiveTest` | ✅ 31/31 |
+| `AdaptiveTransitionTest` | ✅ 17/17 |
+| `AttachmentsTest` | ✅ 21/21 |
+| `FoldersTest` | ✅ 38/38 |
+| `I18nTest` | ✅ 90/90 (após completar 6 chaves de retomada nos 9 catálogos traduzidos; 438 textos + 7 plurais) |
+| `LayoutTest` | ✅ 24/24 |
+| `ModelSelectionTest` | ✅ 18/18 |
+| `QuotasTest` | ✅ 13/13 |
+| `RecoveryTest` | ✅ 12/12 |
+| `RepliesTest` | ✅ 7/7 |
+| `SecurityTest` | ✅ 4/4 |
+| **Total JVM** | ✅ **275 verificações / 11 suítes** (`tools/run-tests.sh`), também no clone limpo 1 |
+
+## Entrega
+- Build final no KeepOnGo com a chave original (alias/identidade preservados; certificado
+  `b65f4252…669971`, RSA-SHA256 v3): APK **7.595.597 bytes**, versionCode `179800999`,
+  versionName `0.7.6r4`, SHA-256 `7f301c24…51043fd5`.
+- Cópia em `/sdcard/Download/KeepOnGo.apk` conferida por hash, `aapt2 dump badging` e
+  `apksigner verify`; nada foi publicado, `master` não recebeu merge e o APK não foi instalado
+  automaticamente.
+- Documentação atualizada: README (estado homologado sem extrapolar dispositivos), `BUILD.md`,
+  `LICENSING.md`, `THIRD_PARTY_NOTICES.md`, `PACKAGE_TRUST.md`, `REPOSITORY_AUDIT.md`,
+  `ARCHITECTURE.md`, `DECISIONS.md` e `LIMITATIONS.md`.

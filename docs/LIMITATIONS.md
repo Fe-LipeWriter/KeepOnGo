@@ -114,3 +114,12 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
 ### Interface adaptativa 0.7.6r
 - A hierarquia real de Views não pode ser inspecionada dentro do KeepOnGo (`uiautomator` exige shell/adb). A correção foi validada por testes de lógica e auditoria de código, não visualmente.
 - Após trocar de idioma, a direção de layout dos recursos do Android segue a da abertura até reiniciar o app; a interface não depende dela (a direção é aplicada explicitamente nas raízes das telas).
+
+### Fase 14 — KOG-A3 (v0.7.6r4)
+- **Auditoria:** sem credenciais/chaves privadas em arquivos ou histórico; identidade e histórico Git preservados. Caminhos pessoais/de desenvolvimento aparecem em documentação histórica; reescrita do histórico só com autorização da Direção (`docs/REPOSITORY_AUDIT.md`).
+- **Build:** validado em dois clones limpos e byte-idêntico sob condições equivalentes com `VERSION_CODE` fixo; sem `VERSION_CODE` fixo o hash muda pela versão gerada no relógio. O host de compilação continua sendo Android aarch64 (KeepOnGo/Termux-like); não há suporte a Linux x86_64 nesta etapa.
+- **Licenças:** inventário e avisos preparados; licença principal não definida. Obrigações GPL/LGPL de GNU Bash, libstdc++ e libgcc distribuídos no APK exigem revisão jurídica e oferta/fornecimento de fonte antes do Beta público.
+- **Assinatura dos repositórios de pacotes:** continua pendente de implementação; HTTPS + SHA-256 do `.deb` contra índice não autenticado. Alternativas e custos em `docs/PACKAGE_TRUST.md`.
+- **ACP/OpenCode:** ausência de resposta final não é mais marcada como concluída; `finished ok=true` indica turno protocolado com resposta final, não comprovação do objetivo pelo usuário. Testes automáticos cobrem; validação com OpenCode real em execução permanece recomendada.
+- **Homologações da Direção:** quatro agentes operacionais, Codex autenticado/comandos reais, recuperação após atualização com OpenCode e interface adaptativa homologada no aparelho da Direção; isso não é extrapolado para todos os aparelhos Android. Traduções de 10 idiomas continuam sujeitas a revisão comunitária.
+- **Validação manual ainda recomendada:** gestos/animações em outros tamanhos de tela, RTL/textos longos em mais dispositivos, instalação por cima da 0.7.6r3/r4 e fluxo completo de pacotes com a nova verificação (quando implementada).
