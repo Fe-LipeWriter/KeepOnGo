@@ -445,3 +445,9 @@ Preparando {0} anexos…#other	{0} منسلکات تیار ہو رہے ہیں…
 {0} ações#other	{0} کارروائیاں
 {0} conversas#one	{0} گفتگو
 {0} conversas#other	{0} گفتگوئیں
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	پچھلا سیشن ایجنٹ میں شروع ہونے سے پہلے ہی منقطع ہو گیا تھا۔ کیا نیا رن شروع کریں؟
+Falha ao retomar sessão	سیشن دوبارہ شروع کرنے میں ناکامی
+Falha na retomada: {0}	دوبارہ شروع کرنے میں ناکامی: {0}
+O agente não respondeu a tempo ao retomar.	دوبارہ شروع کرتے وقت ایجنٹ نے وقت پر جواب نہیں دیا۔
+Retomar	دوبارہ شروع کریں
+falha na retomada	دوبارہ شروع کرنا ناکام

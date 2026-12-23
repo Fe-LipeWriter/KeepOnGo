@@ -473,3 +473,9 @@ Preparando {0} anexos…#other	جارٍ تجهيز {0} مرفق…
 {0} conversas#few	{0} محادثات
 {0} conversas#many	{0} محادثة
 {0} conversas#other	{0} محادثة
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	توقفت الجلسة السابقة قبل أن تبدأ في الوكيل. هل تريد بدء تشغيل جديد؟
+Falha ao retomar sessão	تعذر استئناف الجلسة
+Falha na retomada: {0}	فشل الاستئناف: {0}
+O agente não respondeu a tempo ao retomar.	لم يستجب الوكيل في الوقت المحدد أثناء الاستئناف.
+Retomar	استئناف
+falha na retomada	فشل الاستئناف

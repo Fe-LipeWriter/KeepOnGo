@@ -452,3 +452,9 @@ Preparando {0} anexos…#other	Preparando {0} adjuntos…
 {0} conversas#one	{0} conversación
 {0} conversas#many	{0} conversaciones
 {0} conversas#other	{0} conversaciones
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	La sesión anterior se interrumpió antes de iniciarse en el agente. ¿Iniciar una nueva ejecución?
+Falha ao retomar sessão	No se pudo reanudar la sesión
+Falha na retomada: {0}	Error al reanudar: {0}
+O agente não respondeu a tempo ao retomar.	El agente no respondió a tiempo al reanudar.
+Retomar	Reanudar
+falha na retomada	error al reanudar

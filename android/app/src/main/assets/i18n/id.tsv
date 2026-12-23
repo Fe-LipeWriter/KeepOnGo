@@ -438,3 +438,9 @@ Preparando {0} anexos…#other	Menyiapkan {0} lampiran…
 {0} arquivos#other	{0} file
 {0} ações#other	{0} tindakan
 {0} conversas#other	{0} percakapan
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	Sesi sebelumnya terhenti sebelum dimulai di agen. Mulai eksekusi baru?
+Falha ao retomar sessão	Gagal melanjutkan sesi
+Falha na retomada: {0}	Gagal melanjutkan: {0}
+O agente não respondeu a tempo ao retomar.	Agen tidak merespons tepat waktu saat melanjutkan.
+Retomar	Lanjutkan
+falha na retomada	gagal melanjutkan

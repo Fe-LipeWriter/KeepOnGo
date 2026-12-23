@@ -1,13 +1,27 @@
+# Artefatos de compilação (gerar com tools/build-apk.sh)
+build/
 core/target/
 android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
-build/
+*.apk
+*.idsig
+*.part
+
+# Runtime nativo compilado (libkogexec*.so em runtime/kogexec)
 runtime/kogexec/*.so
-# Exceção: hook de exec para programas musl (Claude Code, OpenCode). Compilado por runtime/kogexec/build.sh
-# a partir de kogexec.c, mas só onde existe o sysroot musl do Alpine (kogsdk/alpine, fora do repositório).
-# Versionado para que o build dentro do próprio KeepOnGo (sem esse sysroot) reaproveite a cópia pronta.
+# Exceção: hook musl versionado para permitir o build dentro do KeepOnGo sem sysroot Alpine.
+# Procedência, checksum e receita de compilação em docs/BUILD.md.
 !runtime/kogexec/libkogexec-musl.so
 runtime/kogexec/kogload
-*.o
+runtime/kogexec/*.o
+runtime/kogexec/*.o.*
+
+# Chaves e segredos locais nunca devem entrar no repositório
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env

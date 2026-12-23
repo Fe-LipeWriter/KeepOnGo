@@ -16,8 +16,11 @@ REPO = "https://packages.termux.dev/apt/termux-main/"
 INDEX = REPO + "dists/stable/main/binary-aarch64/Packages"
 OLD = b"/data/data/com.termux/files/usr"
 OLD_HOME = b"/data/data/com.termux/files/home"
-PREFIX = os.environ.get("KOG_PREFIX", "/data/data/com.vscodroid/kogusr").encode()
-HOME = os.environ.get("KOG_HOME", "/data/data/com.vscodroid/koghome").encode()
+_prefix = os.environ.get("KOG_PREFIX") or os.environ.get("PREFIX")
+if not _prefix:
+    sys.exit("defina KOG_PREFIX (ou PREFIX) com um prefixo aarch64 de 31 bytes (ex.: /data/data/com.termux/files/usr)")
+PREFIX = _prefix.encode()
+HOME = (os.environ.get("KOG_HOME") or os.environ.get("HOME") or os.path.join(os.path.dirname(_prefix), "home")).encode()
 CACHE = os.environ.get("KOG_CACHE", os.path.join(os.path.dirname(PREFIX.decode()), "kogcache"))
 STATE = os.path.join(PREFIX.decode(), "var/lib/kogpkg/installed.json")
 

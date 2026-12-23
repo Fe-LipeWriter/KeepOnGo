@@ -438,3 +438,9 @@ Preparando {0} anexos…#other	正在准备 {0} 个附件…
 {0} arquivos#other	{0} 个文件
 {0} ações#other	{0} 项操作
 {0} conversas#other	{0} 个对话
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	上一个会话在智能体中启动前被中断。要开始新的运行吗？
+Falha ao retomar sessão	恢复会话失败
+Falha na retomada: {0}	恢复失败：{0}
+O agente não respondeu a tempo ao retomar.	智能体在恢复时未及时响应。
+Retomar	恢复
+falha na retomada	恢复失败

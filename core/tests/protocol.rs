@@ -73,3 +73,57 @@ fn acp_refuses_silent_new_session_when_load_session_unsupported() {
     assert!(out.replies.is_empty());
     assert!(out.events.iter().any(|e| matches!(e, E::Finished { ok: false, summary: Some(s) } if s.contains("loadSession=false"))));
 }
+
+fn finalize_session(mut p: Acp, updates: &[Value], stop: &str) -> keepongo_core::protocol::Out {
+    for u in updates {
+        let _ = p.on_line(&line(json!({"jsonrpc":"2.0","method":"session/update","params":{"update":u}})));
+    }
+    p.on_line(&line(json!({"jsonrpc":"2.0","id":4,"result":{"stopReason":stop}})))
+}
+
+fn prompt_session() -> Acp {
+    let task = TaskSpec { prompt: "Resolva".into(), cwd: "/tmp".into(), permission: "ask".into(), ..Default::default() };
+    let mut p = Acp::new(&task);
+    assert!(p.start().is_some());
+    let _ = p.on_line(&line(json!({"jsonrpc":"2.0","id":1,"result":{"agentCapabilities":{"loadSession":false}}})));
+    let out = p.on_line(&line(json!({"jsonrpc":"2.0","id":2,"result":{"sessionId":"s1"}})));
+    assert!(out.replies.iter().any(|r| r.contains("session/prompt")));
+    p
+}
+
+#[test]
+fn acp_end_turn_without_final_response_is_not_success() {
+    let out = finalize_session(prompt_session(), &[], "end_turn");
+    assert!(out.close_stdin);
+    assert!(out.events.iter().any(|e| matches!(e, E::Finished { ok: false, summary: Some(s) } if s.contains("sem resposta final"))));
+}
+
+#[test]
+fn acp_end_turn_with_final_response_is_success_even_if_turn_was_only_text() {
+    let mut p = prompt_session();
+    let upd = p.on_line(&line(json!({"jsonrpc":"2.0","method":"session/update","params":{"update":
+        {"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"Feito."}}}})));
+    assert!(upd.events.iter().any(|e| matches!(e, E::Message { text, .. } if text == "Feito.")));
+    let out = p.on_line(&line(json!({"jsonrpc":"2.0","id":4,"result":{"stopReason":"end_turn"}})));
+    assert!(out.events.iter().any(|e| matches!(e, E::Finished { ok: true, summary: None })));
+}
+
+#[test]
+fn acp_text_before_tool_does_not_count_as_final_answer() {
+    let out = finalize_session(prompt_session(), &[
+        json!({"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"Vou executar."}}),
+        json!({"sessionUpdate":"tool_call","toolCallId":"c1","kind":"execute","title":"ls","status":"completed","rawInput":{"command":"ls"}}),
+    ], "end_turn");
+    assert!(out.events.iter().any(|e| matches!(e, E::Finished { ok: false, summary: Some(s) } if s.contains("sem resposta final"))));
+}
+
+#[test]
+fn acp_operational_stop_reasons_are_not_success() {
+    for (reason, needle) in [("refusal", "recusou"), ("cancelled", "cancelado"), ("max_tokens", "limite"), ("", "sem confirmação")] {
+        let out = finalize_session(prompt_session(), &[
+            json!({"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"texto"}})
+        ], reason);
+        assert!(out.events.iter().any(|e| matches!(e, E::Finished { ok: false, summary: Some(s) } if s.contains(needle))),
+            "motivo {reason:?} deveria falhar com {needle:?}: {:?}", out.events);
+    }
+}

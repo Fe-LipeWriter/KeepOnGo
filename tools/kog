@@ -1,26 +1,41 @@
 #!/system/bin/sh
-# Executa um comando no ambiente de desenvolvimento KeepOnGo, com AMBIENTE LIMPO
-# (igual ao que o app usa: toolchain Termux relocada + hooks kogexec).
-# uso: sh tools/kog <comando> [args...]      ex.: sh tools/kog cargo build
+# Executa um comando no ambiente de desenvolvimento KeepOnGo (prefixo relocado + hooks kogexec).
+# uso: sh tools/kog <comando> [args...]
+# Requer KOG_PREFIX (ou PREFIX) apontando para um prefixo aarch64 compatível com Termux/KeepOnGo.
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-# Dentro do próprio KeepOnGo o ambiente já é o certo (prefixo, hooks, HOME): só executa.
-if [ "$KOG_PREFIX" = /data/data/dev.keepongo.app/usr ]; then exec "$@"; fi
-K=/data/data/com.vscodroid/kogusr
-LDSO="${KOG_MUSL_LDSO:-$(/system/bin/dirname "$(/system/bin/readlink /data/user/0/com.vscodroid/files/usr/bin/node)")/libldmusl.so}"
-/system/bin/mkdir -p "$K/tmp" /data/data/com.vscodroid/koghome
+APP_PREFIX=/data/data/dev.keepongo.app/usr
+if [ "${KOG_PREFIX:-}" = "$APP_PREFIX" ]; then
+  K=$KOG_PREFIX
+  export PATH="$K/lib/jvm/java-21-openjdk/bin:$K/bin:/system/bin:${PATH:-}"
+  exec "$@"
+fi
+K=${KOG_PREFIX:-${PREFIX:-}}
+if [ -z "$K" ]; then
+  echo "ERRO: defina KOG_PREFIX (ex.: /data/data/com.termux/files/usr) ou execute dentro do KeepOnGo." >&2
+  exit 2
+fi
+KHOME=${KOG_HOME:-${HOME:-$K/../home}}
+KOG_SDK=${KOG_SDK:-$HOME/.kogsdk}
+SYSTEM_SH=/system/bin/sh
+[ -x "$SYSTEM_SH" ] || SYSTEM_SH=/bin/sh
+LDSO=${KOG_MUSL_LDSO:-}
+if [ -z "$LDSO" ] && [ -f "$K/musl/lib/ld-musl-aarch64.so.1" ]; then
+  LDSO="$K/musl/lib/ld-musl-aarch64.so.1"
+fi
+/system/bin/mkdir -p "$K/tmp" "$KHOME" 2>/dev/null || mkdir -p "$K/tmp" "$KHOME" 2>/dev/null || true
 exec /system/bin/env -i \
-  HOME=/data/data/com.vscodroid/koghome \
+  HOME="$KHOME" \
   PATH="$K/lib/jvm/java-21-openjdk/bin:$K/bin:/system/bin" \
-  PREFIX="$K" KOG_PREFIX="$K" TMPDIR="$K/tmp" LANG=en_US.UTF-8 TERM="${TERM:-dumb}" \
-  SHELL="$K/bin/bash" LD_LIBRARY_PATH="$K/lib" \
+  PREFIX="$K" KOG_PREFIX="$K" TMPDIR="$K/tmp" LANG="${LANG:-en_US.UTF-8}" TERM="${TERM:-dumb}" \
+  SHELL="${SHELL:-$K/bin/bash}" LD_LIBRARY_PATH="$K/lib" \
   KOG_HOOK_BIONIC="$HERE/runtime/kogexec/libkogexec.so" \
   KOG_HOOK_MUSL="$HERE/runtime/kogexec/libkogexec-musl.so" KOG_STATIC_LOADER="$HERE/runtime/kogexec/kogload" \
-  KOG_MUSL_LDSO="$LDSO" KOG_MUSL_LIBPATH="$K/musl/lib" \
+  KOG_MUSL_LDSO="$LDSO" KOG_MUSL_LIBPATH="${KOG_MUSL_LIBPATH:-$K/musl/lib}" \
   LD_PRELOAD="$HERE/runtime/kogexec/libkogexec.so" \
-  TERMUX_VERSION=0.118.3 SSL_CERT_FILE="$K/etc/tls/cert.pem" \
-  JAVA_HOME="$K/lib/jvm/java-21-openjdk" ANDROID_JAR=/data/data/com.vscodroid/kogsdk/android.jar \
-  CARGO_HOME=/data/data/com.vscodroid/kogcargo \
-  NPM_CONFIG_PREFIX="$K" NPM_CONFIG_CACHE=/data/data/com.vscodroid/kogcache/npm \
+  TERMUX_VERSION="${TERMUX_VERSION:-0.118.3}" SSL_CERT_FILE="${SSL_CERT_FILE:-$K/etc/tls/cert.pem}" \
+  JAVA_HOME="${JAVA_HOME:-$K/lib/jvm/java-21-openjdk}" ANDROID_JAR="${ANDROID_JAR:-$KOG_SDK/android.jar}" \
+  CARGO_HOME="${CARGO_HOME:-$KHOME/.cargo}" \
+  NPM_CONFIG_PREFIX="${NPM_CONFIG_PREFIX:-$K}" NPM_CONFIG_CACHE="${NPM_CONFIG_CACHE:-$KHOME/.npm}" \
   NPM_CONFIG_USERCONFIG="$HERE/tools/npmrc" NPM_CONFIG_GLOBALCONFIG=/dev/null NPM_CONFIG_SCRIPT_SHELL="$K/bin/sh" \
   ${KOG_EXTRA_ENV} \
-  /system/bin/sh -c 'exec "$0" "$@"' "$@"
+  "$@"

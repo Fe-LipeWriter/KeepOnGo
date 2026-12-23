@@ -300,7 +300,8 @@ impl Supervisor {
                     // Morte por sinal (ex.: phantom process killer, OOM): candidata a retomada
                     AgentEvent::Killed { signal, exit_code: status.and_then(|s| s.code()) }
                 } else if status.map(|s| s.success()).unwrap_or(false) {
-                    AgentEvent::Finished { ok: true, summary: None }
+                    // Saída limpa sem o evento de conclusão do protocolo: não é prova de tarefa concluída.
+                    AgentEvent::Finished { ok: false, summary: Some("O processo do agente encerrou normalmente, mas sem confirmação de conclusão pelo protocolo.".into()) }
                 } else {
                     // Saiu sozinho com erro (auth, flag inválida...): falha definitiva, sem retomada
                     let msg = last_err.lock().unwrap().clone();

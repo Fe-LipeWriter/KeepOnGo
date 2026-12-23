@@ -445,3 +445,9 @@ Preparando {0} anexos…#other	Preparing {0} attachments…
 {0} ações#other	{0} actions
 {0} conversas#one	{0} conversation
 {0} conversas#other	{0} conversations
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	The previous session was interrupted before starting in the agent. Start a new run?
+Falha ao retomar sessão	Failed to resume session
+Falha na retomada: {0}	Resume failed: {0}
+O agente não respondeu a tempo ao retomar.	The agent didn't respond in time while resuming.
+Retomar	Resume
+falha na retomada	resume failed

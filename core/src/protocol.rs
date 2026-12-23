@@ -168,6 +168,8 @@ pub struct Acp {
     set_effort_id: Option<u64>,
     /// Modelo efetivo confirmado pelo agente.
     applied_model: Option<String>,
+    /// Resposta final do assistente neste turno (texto após a última atividade de ferramenta).
+    final_response_seen: bool,
 }
 
 impl Acp {
@@ -178,7 +180,8 @@ impl Acp {
         let effort = t.effort.clone().filter(|_| embedded.is_none());
         Self { prompt: t.prompt.clone(), attachments: t.attachments.clone(), image_cap: false, cwd: t.cwd.clone(), resume: t.resume.clone(), model: t.model.clone(),
             next_id: 1, session_id: None, loading: false, pending: HashMap::new(), thought: String::new(),
-            tools_seen: HashSet::new(), set_model_id: None, effort, set_effort_id: None, applied_model: None }
+            tools_seen: HashSet::new(), set_model_id: None, effort, set_effort_id: None, applied_model: None,
+            final_response_seen: false }
     }
 
     fn embedded_effort(&self) -> Option<String> {
@@ -200,6 +203,7 @@ impl Acp {
     fn prompt_line(&mut self) -> String {
         let sid = self.session_id.clone().unwrap_or_default();
         let blocks = crate::attach::acp_prompt(&self.prompt, &self.attachments, self.image_cap);
+        self.final_response_seen = false;
         self.req("session/prompt", json!({ "sessionId": sid, "prompt": blocks })).1
     }
 
@@ -223,6 +227,7 @@ impl Acp {
             Some("agent_message_chunk") => {
                 self.flush_thought(out);
                 if let Some(t) = u.pointer("/content/text").and_then(Value::as_str) {
+                    if !t.trim().is_empty() { self.final_response_seen = true; }
                     out.events.push(E::Message { text: t.into(), delta: true });
                 }
             }
@@ -239,6 +244,8 @@ impl Acp {
                 // O OpenCode manda o comando só no update; espera ter detalhe antes de criar o cartão
                 let only_cwd = input.is_null() || input.as_object().map(|o| o.keys().all(|k| k == "cwd")).unwrap_or(false);
                 let ready = !only_cwd || status == "completed" || status == "failed" || kind != "execute";
+                // Atividade de ferramenta depois de um texto torna aquele texto intermediário, não resposta final.
+                self.final_response_seen = false;
                 if ready && self.tools_seen.insert(id.clone()) {
                     let summary = if only_cwd { title.to_string() } else { summarize_args(&input) };
                     if matches!(kind, "edit" | "delete" | "move") {
@@ -277,6 +284,7 @@ impl Protocol for Acp {
         if let (Some(m), Some(rid)) = (method, id.clone()) {
             if m == "session/request_permission" {
                 self.flush_thought(&mut out);
+                self.final_response_seen = false;
                 let key = rid.to_string();
                 let p = v.get("params").cloned().unwrap_or(Value::Null);
                 let tc = p.get("toolCall").cloned().unwrap_or(Value::Null);
@@ -427,7 +435,15 @@ impl Protocol for Acp {
                         });
                     }
                     let reason = s(&result, "stopReason").unwrap_or("");
-                    out.events.push(E::Finished { ok: reason != "refusal", summary: None });
+                    let (ok, summary) = match reason {
+                        "end_turn" if self.final_response_seen => (true, None),
+                        "end_turn" => (false, Some("O agente encerrou o turno sem resposta final; a tarefa não foi marcada como concluída.".to_string())),
+                        "refusal" => (false, Some("O agente recusou a solicitação; nenhuma conclusão foi presumida.".to_string())),
+                        "cancelled" => (false, Some("O turno foi cancelado antes de concluir.".to_string())),
+                        "max_tokens" | "max_turn_requests" => (false, Some(format!("O agente atingiu o limite do turno ({reason}) sem concluir."))),
+                        other => (false, Some(format!("O agente encerrou sem confirmação de conclusão (motivo: {}).", if other.is_empty() { "ausente" } else { other }))),
+                    };
+                    out.events.push(E::Finished { ok, summary });
                     out.close_stdin = true;
                 }
             }

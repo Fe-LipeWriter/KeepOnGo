@@ -452,3 +452,9 @@ Preparando {0} anexos…#other	Préparation de {0} pièces jointes…
 {0} conversas#one	{0} conversation
 {0} conversas#many	{0} conversations
 {0} conversas#other	{0} conversations
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	La session précédente a été interrompue avant de démarrer dans l'agent. Démarrer une nouvelle exécution ?
+Falha ao retomar sessão	Impossible de reprendre la session
+Falha na retomada: {0}	Échec de la reprise : {0}
+O agente não respondeu a tempo ao retomar.	L'agent n'a pas répondu à temps lors de la reprise.
+Retomar	Reprendre
+falha na retomada	échec de la reprise

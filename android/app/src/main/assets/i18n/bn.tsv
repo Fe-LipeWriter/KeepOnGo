@@ -445,3 +445,9 @@ Preparando {0} anexos…#other	{0}টি সংযুক্তি প্রস�
 {0} ações#other	{0}টি কাজ
 {0} conversas#one	{0}টি কথোপকথন
 {0} conversas#other	{0}টি কথোপকথন
+A sessão anterior foi interrompida antes de iniciar no agente. Iniciar uma nova execução?	এজেন্টে শুরু হওয়ার আগেই আগের সেশনটি বাধাপ্রাপ্ত হয়েছিল। নতুন রান শুরু করবেন?
+Falha ao retomar sessão	সেশন পুনরায় শুরু করা যায়নি
+Falha na retomada: {0}	পুনরায় শুরু করতে ব্যর্থ: {0}
+O agente não respondeu a tempo ao retomar.	পুনরায় শুরু করার সময় এজেন্ট সময়মতো সাড়া দেয়নি।
+Retomar	পুনরায় শুরু করুন
+falha na retomada	পুনরায় শুরু ব্যর্থ
