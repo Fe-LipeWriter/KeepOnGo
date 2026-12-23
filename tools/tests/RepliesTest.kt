@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Teste de regressão da integridade das respostas (0.7.2), na JVM, sem Android.
 // uso: kotlinc tools/tests/RepliesTest.kt android/app/src/main/java/dev/keepongo/core/Replies.kt -include-runtime -d /tmp/r.jar
 //      java -jar /tmp/r.jar [log.jsonl ...]

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Testes unitários da política de retomada e segurança (KOG-013-R2), na JVM, sem Android.
 // uso: kotlinc tools/tests/RecoveryTest.kt android/app/src/main/java/dev/keepongo/core/Recovery.kt -include-runtime -d /tmp/rec.jar
 //      java -jar /tmp/rec.jar

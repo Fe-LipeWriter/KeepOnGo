@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 /*
  * kogload — carregador ELF em espaço de usuário para executáveis ESTÁTICOS (ET_EXEC / static-pie).
  *

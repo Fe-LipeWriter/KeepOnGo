@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Google Antigravity CLI (sucessor do Gemini CLI para contas Google): servidor ACP oficial `antigravity acp`.
 //! Modelo e esforço são aplicados pelo protocolo (session/set_config_option ou session/set_model)
 //! e confirmados pelo eco do agente, como no OpenCode.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 package dev.keepongo.core
 
 /** Geometria pura da linha do compositor (testável na JVM). Unidades: px. */

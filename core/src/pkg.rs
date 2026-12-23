@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Instalação de pacotes .deb do Termux em um prefixo próprio (sem dpkg, sem root).
 //!
 //! Os binários do Termux têm `/data/data/com.termux/files/usr` (31 bytes) embutido. O prefixo

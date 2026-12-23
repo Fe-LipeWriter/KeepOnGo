@@ -479,3 +479,6 @@ Falha na retomada: {0}	فشل الاستئناف: {0}
 O agente não respondeu a tempo ao retomar.	لم يستجب الوكيل في الوقت المحدد أثناء الاستئناف.
 Retomar	استئناف
 falha na retomada	فشل الاستئناف
+Código aberto sob a licença {0}.	مفتوح المصدر بموجب ترخيص {0}.
+Licenças de terceiros	تراخيص الجهات الخارجية
+Componentes incluídos no aplicativo e seus termos.	المكوّنات المضمّنة في التطبيق وشروطها.

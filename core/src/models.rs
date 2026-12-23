@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Catálogo dinâmico de modelos e níveis de esforço, lido do PRÓPRIO CLI de cada agente.
 //!
 //! | Agente   | Fonte                                                   | Esforço                      |

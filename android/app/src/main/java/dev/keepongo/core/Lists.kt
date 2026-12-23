@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 package dev.keepongo.core
 
 /** Regras puras da lista de conversas (testáveis na JVM). */

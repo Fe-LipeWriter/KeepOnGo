@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Consulta e normalização oficial de cotas por agente (KOG-012).
 //!
 //! Padrão único: `usedPercent` sempre representa o percentual **CONSUMIDO** (0.0 = intacta, 100.0 = esgotada).

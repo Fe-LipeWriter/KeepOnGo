@@ -1,4 +1,6 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 KeepOnGo contributors
 # Build completo do KeepOnGo no próprio Android (aarch64), sem Gradle e sem computador:
 #   cargo (núcleo Rust) → kotlinc → d8 → aapt2 → zip alinhado → apksigner.
 # Requisitos e receita completa: docs/BUILD.md
@@ -20,7 +22,7 @@ SDK=${KOG_SDK:-$HOME/.kogsdk}
 MUSL=${KOG_ALPINE:-$SDK/alpine}
 NATIVE=$(dirname "${KOG_MUSL_LDSO:-/nenhum/libldmusl.so}")
 # versionCode fixo e monotonicamente crescente no repositório (independente do relógio; incrementar a cada release).
-PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-179801000}; VERSION_NAME=0.7.6r5
+PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-179801006}; VERSION_NAME=0.7.6r6
 mkdir -p "$OUT"; rm -rf "$OUT/classes" "$OUT/dex" "$OUT/lib"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/lib/arm64-v8a"
 
 echo "== 1/6 runtime nativo (hooks, loaders, bash)"

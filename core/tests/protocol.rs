@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 use keepongo_core::adapters::TaskSpec;
 use keepongo_core::event::AgentEvent as E;
 use keepongo_core::protocol::{Acp, Protocol};

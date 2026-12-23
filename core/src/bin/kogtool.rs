@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Ferramenta embutida no APK (libkogtool.so), exposta no PATH do app:
 //!   pkg …                  → gerenciador de ferramentas sob demanda (toolbox.rs)
 //!   kogtool providers      → provedores do OpenCode em JSON (para o login nativo)

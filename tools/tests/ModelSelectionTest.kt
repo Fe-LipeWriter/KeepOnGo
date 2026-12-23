@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Teste de regressão da seleção de modelo/esforço (0.7.3), na JVM, sem Android.
 // uso: kotlinc tools/tests/ModelSelectionTest.kt android/app/src/main/java/dev/keepongo/core/ModelSelection.kt -include-runtime -d /tmp/models.jar
 import dev.keepongo.core.EffortRules

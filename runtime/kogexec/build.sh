@@ -1,4 +1,6 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 KeepOnGo contributors
 # Compila as duas variantes do hook no próprio aparelho (clang via linker64):
 #   libkogexec.so      — bionic (LD_PRELOAD em programas Android/Termux)
 #   libkogexec-musl.so — musl  (--preload em programas musl, ex.: Claude Code)

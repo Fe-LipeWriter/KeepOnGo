@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Testes unitários da camada de cotas (0.7.5), na JVM, sem Android.
 // uso: kotlinc tools/tests/QuotasTest.kt android/app/src/main/java/dev/keepongo/core/{QuotaModel,I18n}.kt -cp ~/.kogsdk/json.jar -include-runtime -d /tmp/q.jar
 //      java -cp /tmp/q.jar:~/.kogsdk/json.jar QuotasTestKt

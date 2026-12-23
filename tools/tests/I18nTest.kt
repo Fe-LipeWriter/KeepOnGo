@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Testes de internacionalização (0.7.6), na JVM, sem Android.
 // uso: kotlinc tools/tests/I18nTest.kt android/app/src/main/java/dev/keepongo/core/{I18n,RowGeometry,Adaptive,Model,Attachments,QuotaModel}.kt -cp ~/.kogsdk/json.jar -include-runtime -d /tmp/i18n.jar && java -cp /tmp/i18n.jar:~/.kogsdk/json.jar I18nTestKt
 // Lê os catálogos de android/app/src/main/assets/i18n e os textos-fonte do código (mesma regra de tools/i18n_extract.py).

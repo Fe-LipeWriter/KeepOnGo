@@ -1,0 +1,61 @@
+KeepOnGo — Third-party notices
+
+KeepOnGo's own code is licensed under the Apache License, Version 2.0.
+Copyright 2026 KeepOnGo contributors.
+
+This APK also contains the third-party components listed below. They are
+NOT relicensed under Apache-2.0 and remain under their own licenses.
+
+Corresponding source code for the GPL/LGPL components (exact upstream
+releases, Termux/Alpine build recipes and patches) is published as the
+archive "KeepOnGo-<version>-third-party-sources.tar" next to each APK on the
+project's release page. See also THIRD_PARTY_NOTICES.md in the repository.
+
+------------------------------------------------------------------------
+GNU Bash 5.3 (patch level 20) — lib/arm64-v8a/libbash.so
+Copyright (C) Free Software Foundation, Inc.
+License: GPL-3.0-or-later (GPL-3.0-or-later.txt)
+Binary from the Termux package bash 5.3.20; only the install prefix strings
+are rewritten (same length) by the KeepOnGo build script.
+
+GnuPG gpgv 2.5.25 — libgpgv.so
+Copyright (C) The GnuPG Project, g10 Code GmbH and others.
+License: GPL-3.0-or-later (GPL-3.0-or-later.txt)
+
+libgcrypt 1.12.5, libgpg-error 1.61, libassuan 3.0.2, nPth 1.8
+— libgcrypt.so, libgpg-error.so, libassuan.so, libnpth.so
+Copyright (C) Free Software Foundation, Inc., g10 Code GmbH and others.
+License: LGPL-2.1-or-later (LGPL-2.1-or-later.txt)
+These libraries are dynamically linked and replaceable.
+
+GCC runtime libraries 15.2.0 (libstdc++, libgcc) — libmuslstdcxx.so, libmuslgcc.so
+Copyright (C) Free Software Foundation, Inc.
+License: GPL-3.0-or-later WITH GCC Runtime Library Exception 3.1
+(GPL-3.0-or-later.txt, GCC-exception-3.1.txt). Alpine package metadata
+declares "GPL-2.0-or-later AND LGPL-2.1-or-later" (GPL-2.0-or-later.txt,
+LGPL-2.1-or-later.txt). Binaries from Alpine Linux 3.25 (15.2.0-r9).
+
+musl 1.2.6 — libldmusl.so
+Copyright (C) 2005-2020 Rich Felker, et al. License: MIT (musl-COPYRIGHT.txt)
+
+bzip2 1.0.8 — libgpgbz2.so
+Copyright (C) 1996-2019 Julian R Seward. License: bzip2-1.0.6 (bzip2-LICENSE.txt)
+
+zlib 1.4 — libgpgz.so
+Copyright (C) Jean-loup Gailly and Mark Adler. License: Zlib (zlib-LICENSE.txt)
+
+Kotlin standard library 2.5.0 — classes.dex
+Copyright JetBrains s.r.o. and Kotlin Programming Language contributors.
+License: Apache-2.0 (Apache-2.0.txt)
+
+Rust standard library — libkeepongo_core.so, libkogtool.so
+Copyright The Rust Project Developers. License: MIT OR Apache-2.0
+
+Rust crates — libkeepongo_core.so, libkogtool.so
+Licenses and copyright notices of every crate: rust-crates.txt
+(MIT, Apache-2.0, Unlicense, Zlib, Unicode-3.0).
+
+------------------------------------------------------------------------
+Components downloaded later at the user's request (Termux packages, Node.js,
+Claude Code, Codex, OpenCode, Antigravity and others) are not part of this
+APK and are governed by their own licenses and terms.

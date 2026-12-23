@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Protocolos de sessão: conversa bidirecional com o agente pelo stdin/stdout.
 //!
 //! - `Stateless`: só lê JSON Lines (Codex `exec --json`); stdin fechado.

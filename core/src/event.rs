@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Modelo de eventos unificado: todo agente é traduzido para estes eventos,
 //! que a UI renderiza como cartões. Serializado como JSON (uma linha por evento).
 use serde::{Deserialize, Serialize};

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Saída real de `opencode models --verbose` capturada no aparelho (2026-12-21)
 #[test]
 fn opencode_variants_from_real_output() {

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Anexos de prompt (0.7.4r).
 //!
 //! O app copia cada arquivo escolhido para uma pasta do próprio app (só no envio) e entrega aqui

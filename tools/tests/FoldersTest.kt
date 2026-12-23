@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Teste de regressão das pastas de sessões (0.7.3), na JVM, sem Android.
 // uso: kotlinc tools/tests/FoldersTest.kt android/app/src/main/java/dev/keepongo/core/Folders.kt -include-runtime -d /tmp/folders.jar
 // 0.7.4: ordenação da lista unificada, arrastar entre pastas, migração da 0.7.3 e exclusão segura.

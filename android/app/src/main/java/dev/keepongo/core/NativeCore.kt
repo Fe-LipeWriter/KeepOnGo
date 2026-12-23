@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 package dev.keepongo.core
 
 /** Espelho Kotlin de core/src/jni_bridge.rs. */

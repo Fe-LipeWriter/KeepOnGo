@@ -1,4 +1,6 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 KeepOnGo contributors
 # Executa todas as suítes do repositório (Rust + testes JVM Kotlin).
 # Requisitos: runtime com cargo/kotlinc/java (docs/BUILD.md) e json.jar (org.json 20240303) em
 # ${KOG_SDK:-$HOME/.kogsdk}/json.jar (ou defina KOG_JSON_JAR).
@@ -39,4 +41,5 @@ run_jvm QuotasTest "$C/QuotaModel.kt" "$C/I18n.kt"
 run_jvm RecoveryTest "$C/Recovery.kt"
 run_jvm RepliesTest "$C/Replies.kt"
 run_jvm SecurityTest "$C/Redact.kt"
+(cd "$ROOT" && run_jvm LicensingTest)
 echo "TODAS AS SUÍTES OK"

@@ -444,3 +444,6 @@ Falha na retomada: {0}	恢复失败：{0}
 O agente não respondeu a tempo ao retomar.	智能体在恢复时未及时响应。
 Retomar	恢复
 falha na retomada	恢复失败
+Código aberto sob a licença {0}.	基于 {0} 许可证开源。
+Licenças de terceiros	第三方许可
+Componentes incluídos no aplicativo e seus termos.	应用中包含的组件及其条款。

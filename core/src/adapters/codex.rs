@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! OpenAI Codex CLI: `codex exec --json <prompt>` (retomar: `codex exec --json resume <id> <prompt>`)
 use super::*;
 use crate::event::{clip, AgentEvent as E};

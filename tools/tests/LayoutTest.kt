@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Verificações de dimensionamento e iconografia (0.7.4r2), na JVM, sem Android.
 // uso: kotlinc tools/tests/LayoutTest.kt android/app/src/main/java/dev/keepongo/core/{RowGeometry,Lists}.kt -include-runtime -d /tmp/lt.jar && java -jar /tmp/lt.jar
 // NÃO substitui a homologação visual: confere a geometria calculada e o código-fonte, não pixels renderizados.

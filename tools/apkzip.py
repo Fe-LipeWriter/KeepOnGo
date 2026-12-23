@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 KeepOnGo contributors
 """Monta o APK: copia o zip do aapt2 e adiciona arquivos, alinhando entradas não comprimidas
 (resources.arsc em 4 bytes; .so em 16 KiB, exigência do Android 15+ para páginas de 16 KiB).
 uso: apkzip.py base.apk out.apk origem=destino ..."""

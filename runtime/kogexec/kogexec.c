@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 /*
  * kogexec — hook de exec via LD_PRELOAD para Android 10+ (W^X).
  *

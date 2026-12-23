@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! CLI de teste: `kog <agente> <cwd> <prompt...>` — imprime eventos unificados.
 //! `kog --parse <agente> < arquivo.jsonl` traduz uma gravação sem rodar o agente.
 use keepongo_core::adapters::{self, TaskSpec};

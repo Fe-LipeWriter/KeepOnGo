@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Claude Code: `claude -p <prompt> --output-format stream-json --verbose`
 use super::*;
 use crate::event::{clip, AgentEvent as E};

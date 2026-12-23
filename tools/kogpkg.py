@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 KeepOnGo contributors
 """
 kogpkg — instalador mínimo de pacotes Termux (.deb) em um prefixo arbitrário, sem root, sem dpkg.
 

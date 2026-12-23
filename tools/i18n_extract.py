@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 KeepOnGo contributors
 """Extrai os textos-fonte (pt-BR) da interface: tr("…"), trn(n, "um", "vários"), mark("…").
 Uso: python3 tools/i18n_extract.py [--check] → lista JSON {chaves, plurais} ou verifica os catálogos.
 Sem dependências; usado pelo teste de completude (tools/tests/I18nTest.kt lê a mesma regra)."""

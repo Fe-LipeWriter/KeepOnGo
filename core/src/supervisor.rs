@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Supervisor de sessões: inicia CLIs de agentes, traduz a saída em eventos,
 //! persiste em JSONL (para replay) e entrega à UI por um callback.
 use crate::adapters::{self, TaskSpec};

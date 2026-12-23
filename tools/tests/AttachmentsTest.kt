@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Testes da parte pura dos anexos (0.7.4r), na JVM, sem Android.
 // uso: kotlinc tools/tests/AttachmentsTest.kt android/app/src/main/java/dev/keepongo/core/{Attachments,I18n}.kt -include-runtime -d /tmp/at.jar
 import dev.keepongo.core.Attachment

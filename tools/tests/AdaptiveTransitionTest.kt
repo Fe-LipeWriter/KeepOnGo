@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Regressão KOG-013-R: transições de janela/idioma/configurações devem reavaliar a composição.
 // uso: kotlinc tools/tests/AdaptiveTransitionTest.kt android/app/src/main/java/dev/keepongo/core/{Adaptive,Model,Attachments,I18n}.kt -include-runtime -d /tmp/atr.jar && java -jar /tmp/atr.jar
 // Limite: verifica a decisão e, por auditoria de código, a composição montada para cada decisão; NÃO é validação visual.

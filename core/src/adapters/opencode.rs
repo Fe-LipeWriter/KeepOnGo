@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! OpenCode: `opencode run --format json <prompt>`.
 //! O formato é menos estável que os demais; a análise é defensiva. A médio prazo,
 //! preferir `opencode serve` (HTTP+SSE) ou ACP (`opencode acp`).

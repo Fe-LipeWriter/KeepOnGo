@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 use keepongo_core::pkg::{install_deb, sha256_hex, Relocation};
 use keepongo_core::trust::{extract_packages_entry, extract_signed_payload, verify_packages_file};
 use std::fs;

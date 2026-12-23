@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Cadeia de confiança OpenPGP/APT para o repositório Termux (KOG-A3-R).
 //!
 //! Fluxo:

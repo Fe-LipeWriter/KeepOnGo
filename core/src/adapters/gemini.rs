@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Gemini CLI: `gemini -p <prompt> --output-format stream-json`
 use super::*;
 use crate::event::{clip, AgentEvent as E};

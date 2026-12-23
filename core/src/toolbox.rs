@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Gerenciador de ferramentas sob demanda (o "pkg" do KeepOnGo).
 //!
 //! Mesma lógica para a interface (JNI) e para os agentes (comando `pkg` no PATH):

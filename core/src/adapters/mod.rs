@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Adaptadores: cada CLI de agente em modo headless emite JSON Lines.
 //! Um adaptador sabe (1) montar a linha de comando e (2) traduzir cada linha em eventos.
 use crate::event::AgentEvent;

@@ -451,3 +451,6 @@ Falha na retomada: {0}	Resume failed: {0}
 O agente não respondeu a tempo ao retomar.	The agent didn't respond in time while resuming.
 Retomar	Resume
 falha na retomada	resume failed
+Código aberto sob a licença {0}.	Open source under the {0} license.
+Licenças de terceiros	Third-party licenses
+Componentes incluídos no aplicativo e seus termos.	Components included in the app and their terms.

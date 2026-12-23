@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 use keepongo_core::adapters::{by_id, translate};
 use keepongo_core::event::AgentEvent as E;
 

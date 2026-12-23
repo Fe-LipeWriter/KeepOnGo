@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")

@@ -1,4 +1,6 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 KeepOnGo contributors
 # Executa um comando no ambiente de desenvolvimento KeepOnGo (prefixo relocado + hooks kogexec).
 # uso: sh tools/kog <comando> [args...]
 # Requer KOG_PREFIX (ou PREFIX) apontando para um prefixo aarch64 compatível com Termux/KeepOnGo.

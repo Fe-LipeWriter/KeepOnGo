@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Pseudo-terminais para os fluxos de login OFICIAIS dos agentes (`claude auth login`,
 //! `codex login`, `gemini`, `opencode auth login`). Gemini e OpenCode só fazem login com um TTY;
 //! os demais leem o código colado pelo stdin. A saída vai para a UI pelo mesmo sink dos agentes.

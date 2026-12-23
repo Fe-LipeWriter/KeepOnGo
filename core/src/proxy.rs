@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Proxy HTTP local (CONNECT + encaminhamento de URI absoluta) que resolve nomes pelo bionic.
 //!
 //! Binários musl (ex.: Claude Code linux-arm64-musl) leem /etc/resolv.conf, que não existe

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 //! Redação de tokens, chaves de API e segredos em logs técnicos e erros (KOG-A2).
 //! Nunca aplicado a `AgentEvent::Message` ou `Thinking` para não alterar respostas dos agentes.
 

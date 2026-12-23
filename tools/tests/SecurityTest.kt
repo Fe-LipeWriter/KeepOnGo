@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 // Testes unitários de redação de segredos (KOG-A2), na JVM, sem Android.
 // uso: kotlinc tools/tests/SecurityTest.kt android/app/src/main/java/dev/keepongo/core/Redact.kt -include-runtime -d /tmp/sec.jar
 //      java -jar /tmp/sec.jar

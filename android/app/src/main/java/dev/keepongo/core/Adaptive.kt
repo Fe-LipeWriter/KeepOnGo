@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 package dev.keepongo.core
 
 // Interface adaptativa e orientações por fabricante (0.7.4). Sem dependências do Android:

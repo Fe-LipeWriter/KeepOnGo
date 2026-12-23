@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 KeepOnGo contributors
 package dev.keepongo.ui
 
 import android.content.Context
@@ -163,5 +165,24 @@ class SettingsScreen(private val a: MainActivity) : Screen {
                 textDirection = View.TEXT_DIRECTION_LOCALE
             })
         })
+        // Licença do projeto e avisos de terceiros (textos em assets/licenses, mostrados sem tradução)
+        addView(a.text(tr("Código aberto sob a licença {0}.", "Apache-2.0"), T.Caption, Ui.p.muted), lp().margins(t = a.dp(10)))
+        addView(a.text(tr("Licenças de terceiros"), T.Label, Ui.p.accent).apply {
+            minHeight = a.dp(40); gravity = Gravity.CENTER_VERTICAL
+            setPaddingRelative(0, a.dp(6), a.dp(8), a.dp(6))
+            background = a.touchable(null, 12f)
+            onTap { licenses() }
+        }, lp(WRAP).margins(t = a.dp(4)))
+    }
+
+    private fun licenses() {
+        val files = runCatching { a.assets.list("licenses")?.sorted().orEmpty() }.getOrDefault(emptyList())
+            .sortedBy { if (it == "NOTICES.txt") "" else it }
+        if (files.isEmpty()) return
+        Modal.choose(a, tr("Licenças de terceiros"), tr("Componentes incluídos no aplicativo e seus termos."),
+            files.map { Modal.Choice(it.removeSuffix(".txt"), icon = Icon.INFO) }) { i ->
+            val body = runCatching { a.assets.open("licenses/" + files[i]).bufferedReader().use { it.readText() } }.getOrDefault("")
+            Modal.message(a, files[i].removeSuffix(".txt"), body, mono = true)
+        }
     }
 }
