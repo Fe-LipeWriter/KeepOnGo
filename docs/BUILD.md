@@ -69,7 +69,7 @@ incompatível com atualizações da chave oficial).
 | `KOG_KS_PASS` / `KOG_KEY_PASS` | Senhas fornecidas pelo usuário; nunca são gravadas no repositório |
 | `KOG_NEW_KEY=1` | Autoriza explicitamente criar uma chave de desenvolvimento se o keystore não existir |
 | `CARGO_TARGET_DIR` | Diretório de build Rust (dentro do app: padrão `$HOME/tmp/kog-target`; fora: `core/target`) |
-| `VERSION_CODE` | Fixa o `versionCode` (sem ele, usa os 9 primeiros dígitos do epoch em segundos) |
+| `VERSION_CODE` | Sobrescreve o `versionCode` padrão definido em `tools/build-apk.sh` (inteiro fixo, monotonicamente crescente por release, ex.: `179801000` na `0.7.6r5`, independente do relógio) |
 
 ## 4. Árvore musl/Alpine para clone limpo
 
