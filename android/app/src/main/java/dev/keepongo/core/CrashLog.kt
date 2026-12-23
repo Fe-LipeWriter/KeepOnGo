@@ -29,12 +29,12 @@ object CrashLog {
         val sw = StringWriter()
         e.printStackTrace(PrintWriter(sw))
         val pkg = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0) }.getOrNull()
-        val text = buildString {
+        val text = Redact.text(buildString {
             appendLine("KeepOnGo ${pkg?.versionName} (${pkg?.longVersionCode}) · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine("Quando: ${java.util.Date()} · Onde: $where")
             appendLine()
             append(sw)
-        }
+        })
         runCatching { file(ctx).writeText(text) }
         runCatching { exportToDownloads(ctx, text) }
     }

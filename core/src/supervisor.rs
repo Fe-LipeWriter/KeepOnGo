@@ -44,6 +44,58 @@ pub fn mode_allows(mode: &str, tool: &str) -> bool {
     }
 }
 
+/// Verifica se `target` (normalizado ou resolvido via canonicalize) permanece dentro de `cwd`.
+pub fn path_within_cwd(target: &str, cwd: &str) -> bool {
+    use std::path::{Component, Path, PathBuf};
+    let candidate = target.split(" — ").next().unwrap_or(target).trim();
+    if candidate.is_empty() { return false; }
+    let base = Path::new(cwd);
+    let raw = if Path::new(candidate).is_absolute() { PathBuf::from(candidate) } else { base.join(candidate) };
+    fn norm(p: &Path) -> PathBuf {
+        let mut out = PathBuf::new();
+        for c in p.components() {
+            match c {
+                Component::ParentDir => { out.pop(); }
+                Component::CurDir => {}
+                other => out.push(other),
+            }
+        }
+        out
+    }
+    let norm_base = std::fs::canonicalize(base).unwrap_or_else(|_| norm(base));
+    let resolved = if raw.exists() {
+        std::fs::canonicalize(&raw).unwrap_or_else(|_| norm(&raw))
+    } else if let Some(parent) = raw.parent() {
+        if parent.exists() {
+            let cp = std::fs::canonicalize(parent).unwrap_or_else(|_| norm(parent));
+            match raw.file_name() { Some(n) => cp.join(n), None => cp }
+        } else {
+            norm(&raw)
+        }
+    } else {
+        norm(&raw)
+    };
+    resolved.starts_with(&norm_base)
+}
+
+/// Em modo `edits`, só aprova automaticamente edições cujo alvo esteja dentro da pasta do projeto (`cwd`).
+pub fn mode_allows_scoped(mode: &str, tool: &str, summary: &str, cwd: &str) -> bool {
+    if !mode_allows(mode, tool) { return false; }
+    if mode == "auto" { return true; }
+    path_within_cwd(summary, cwd)
+}
+
+/// Isola chaves de API por agente para evitar vazamento cruzado entre provedores.
+pub fn agent_allows_env(agent: &str, key: &str) -> bool {
+    match key {
+        "ANTHROPIC_API_KEY" | "CLAUDE_CODE_OAUTH_TOKEN" => matches!(agent, "claude" | "opencode"),
+        "OPENAI_API_KEY" | "CODEX_API_KEY" => matches!(agent, "codex" | "opencode"),
+        "GEMINI_API_KEY" => matches!(agent, "antigravity" | "gemini" | "opencode"),
+        "OPENROUTER_API_KEY" => agent == "opencode",
+        _ => true,
+    }
+}
+
 struct Running {
     pid: Option<u32>,
     /// Decisões de permissão vindas da UI → tarefa leitora (que possui o protocolo e o stdin).
@@ -105,7 +157,7 @@ impl Supervisor {
             .env("HOME", &self.cfg.home)
             .env("TERM", "dumb")
             .env("NO_COLOR", "1")
-            .envs(self.cfg.extra_env.iter().cloned())
+            .envs(self.cfg.extra_env.iter().filter(|(k, _)| agent_allows_env(agent, k)).cloned())
             .envs(adapter.env(&task))
             .stdin(if initial.is_some() { std::process::Stdio::piped() } else { std::process::Stdio::null() })
             .stdout(std::process::Stdio::piped())
@@ -125,6 +177,7 @@ impl Supervisor {
         let sessions = self.sessions.clone();
         let sid = session.clone();
         let (agent_id, prompt_txt, cwd_txt, resume_of) = (agent.to_string(), task.prompt.clone(), task.cwd.clone(), task.resume.clone());
+        let cwd_txt_for_perm = cwd_txt.clone();
         let (req_model, req_effort) = (task.model.clone(), task.effort.clone());
         let att_names: Vec<String> = task.attachments.iter().map(|a| a.name.clone()).collect();
         let mut mode = task.mode().to_string();
@@ -136,6 +189,14 @@ impl Supervisor {
             let mut have_session_id = false;
 
             let emit = |ev: AgentEvent| {
+                let ev = match ev {
+                    AgentEvent::Stderr { line } => AgentEvent::Stderr { line: crate::redact::redact(&line) },
+                    AgentEvent::Raw { line } => AgentEvent::Raw { line: crate::redact::redact(&line) },
+                    AgentEvent::Finished { ok: false, summary: Some(s) } => {
+                        AgentEvent::Finished { ok: false, summary: Some(crate::redact::redact(&s)) }
+                    }
+                    other => other,
+                };
                 let env = Envelope { session: sid.clone(), seq: seq.fetch_add(1, Ordering::Relaxed), ts_ms: now_ms(), event: ev };
                 let line = serde_json::to_string(&env).unwrap_or_default();
                 sink(line.clone());
@@ -173,15 +234,16 @@ impl Supervisor {
             let err_task = tokio::spawn(async move {
                 let mut lines = BufReader::new(stderr).lines();
                 while let Ok(Some(l)) = lines.next_line().await {
-                    if !l.trim().is_empty() { *last_err_w.lock().unwrap() = l.clone(); }
-                    let env = Envelope { session: sid_err.clone(), seq: u64::MAX, ts_ms: now_ms(), event: AgentEvent::Stderr { line: l } };
+                    let red = crate::redact::redact(&l);
+                    if !red.trim().is_empty() { *last_err_w.lock().unwrap() = red.clone(); }
+                    let env = Envelope { session: sid_err.clone(), seq: u64::MAX, ts_ms: now_ms(), event: AgentEvent::Stderr { line: red } };
                     sink_err(serde_json::to_string(&env).unwrap_or_default());
                 }
             });
 
             let mut lines = BufReader::new(stdout).lines();
-            // Pedidos de permissão aguardando resposta: id → ferramenta
-            let mut waiting: HashMap<String, String> = HashMap::new();
+            // Pedidos de permissão aguardando resposta: id → (ferramenta, resumo)
+            let mut waiting: HashMap<String, (String, String)> = HashMap::new();
             loop {
                 let mut out = tokio::select! {
                     l = lines.next_line() => match l {
@@ -200,9 +262,13 @@ impl Supervisor {
                 };
                 // Pedidos novos: registra; os que o modo atual já permite são aprovados na hora
                 for ev in &out.events {
-                    if let AgentEvent::PermissionRequest { id, tool, .. } = ev { waiting.insert(id.clone(), tool.clone()); }
+                    if let AgentEvent::PermissionRequest { id, tool, summary } = ev {
+                        waiting.insert(id.clone(), (tool.clone(), summary.clone()));
+                    }
                 }
-                let auto: Vec<String> = waiting.iter().filter(|(_, t)| mode_allows(&mode, t)).map(|(i, _)| i.clone()).collect();
+                let auto: Vec<String> = waiting.iter()
+                    .filter(|(_, (t, sum))| mode_allows_scoped(&mode, t, sum, &cwd_txt_for_perm))
+                    .map(|(i, _)| i.clone()).collect();
                 for id in auto {
                     waiting.remove(&id);
                     let o = protocol.on_decision(&id, crate::protocol::Decision::Allow);
@@ -326,12 +392,35 @@ impl Supervisor {
 
 #[cfg(test)]
 mod tests {
-    use super::mode_allows;
+    use super::{agent_allows_env, mode_allows, mode_allows_scoped, path_within_cwd};
     #[test]
     fn permission_modes() {
         assert!(!mode_allows("ask", "Edit") && !mode_allows("ask", "Bash"));
         assert!(mode_allows("edits", "Edit") && mode_allows("edits", "write") && mode_allows("edits", "MultiEdit"));
         assert!(!mode_allows("edits", "Bash") && !mode_allows("edits", "webfetch"));
         assert!(mode_allows("auto", "Bash") && mode_allows("auto", "anything"));
+    }
+
+    #[test]
+    fn edits_mode_blocks_outside_cwd() {
+        assert!(path_within_cwd("src/main.rs", "/tmp/proj"));
+        assert!(path_within_cwd("/tmp/proj/a.txt — Editar arquivo", "/tmp/proj"));
+        assert!(!path_within_cwd("../outro/segredo.txt", "/tmp/proj"));
+        assert!(!path_within_cwd("/etc/passwd", "/tmp/proj"));
+        assert!(mode_allows_scoped("edits", "Edit", "/tmp/proj/a.rs", "/tmp/proj"));
+        assert!(!mode_allows_scoped("edits", "Edit", "/tmp/outro/a.rs", "/tmp/proj"));
+        assert!(mode_allows_scoped("auto", "Edit", "/tmp/outro/a.rs", "/tmp/proj"));
+    }
+
+    #[test]
+    fn isolates_api_keys_per_agent() {
+        assert!(agent_allows_env("claude", "ANTHROPIC_API_KEY"));
+        assert!(!agent_allows_env("claude", "OPENAI_API_KEY"));
+        assert!(agent_allows_env("codex", "OPENAI_API_KEY"));
+        assert!(!agent_allows_env("codex", "ANTHROPIC_API_KEY"));
+        assert!(agent_allows_env("antigravity", "GEMINI_API_KEY"));
+        assert!(!agent_allows_env("antigravity", "OPENAI_API_KEY"));
+        assert!(agent_allows_env("opencode", "OPENROUTER_API_KEY"));
+        assert!(agent_allows_env("claude", "PATH"));
     }
 }

@@ -32,6 +32,11 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
 8. DNS em musl depende do proxy (só HTTP/HTTPS). Outros protocolos em processos musl (ex.: `ssh` musl) não resolvem nomes.
    Alternativa futura: compilar o musl com `resolv.conf` dentro do prefixo.
 9. O applicationId precisa ter 16 caracteres (`dev.keepongo.app`), por causa da relocação de mesmo tamanho.
+
+### Segurança e cadeia de suprimentos (0.7.6r3)
+10. **Cadeia de suprimentos Termux/npm**: os pacotes `.deb` baixados em `Bootstrap.kt` e `toolbox.rs` têm o `SHA256` conferido contra o índice `Packages` obtido via HTTPS (`packages.termux.dev`), mas a assinatura GPG do próprio índice (`Release.gpg`) não é verificada porque o `gpgv` não é embutido no APK. Os agentes instalados via `npm` dependem de HTTPS + verificação `integrity` do `npm`.
+11. **Credenciais dos CLIs**: os arquivos de login oficiais (`~/.claude/.credentials.json`, `~/.codex/auth.json`, `~/.local/share/opencode/auth.json`) ficam em armazenamento privado do app (`0700`, `allowBackup=false`), sem criptografia adicional por Keystore porque os CLIs exigem leitura direta em disco durante a execução.
+12. **Isolamento de agentes**: `seccomp+ptrace` no `kogload`, `LD_PRELOAD` no `kogexec` e `musl` são camadas de compatibilidade W^X, não sandboxes de segurança. A fronteira real do SO é a sandbox por UID do Android. No modo `edits`, edições fora de `cwd` exigem aprovação explícita; porém comandos `bash` aprovados (ou modo `auto`) e o `codex exec --sandbox danger-full-access` compartilham o escopo de arquivos do app.
    Só funciona para o usuário 0 (`/data/data` → `/data/user/0`).
 10. O Claude Code e o OpenCode usam builds `linux-musl`, não suportados oficialmente no Android: atualizações podem quebrar.
 11. Download inicial grande: runtime de cerca de 60 MB + Claude de cerca de 330 MB.

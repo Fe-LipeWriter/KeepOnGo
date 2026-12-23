@@ -35,6 +35,7 @@ pub struct Pkg {
     pub name: String,
     pub version: String,
     pub filename: String,
+    pub sha256: Option<String>,
     pub depends: Vec<String>,
     pub size_kb: u64,
     pub description: String,
@@ -61,6 +62,7 @@ pub fn parse_index(text: &str) -> HashMap<String, Pkg> {
             name: name.to_string(),
             version: f.get("Version").unwrap_or(&"").to_string(),
             filename: file.to_string(),
+            sha256: f.get("SHA256").map(|s| s.trim().to_string()).filter(|s| !s.is_empty()),
             depends: f.get("Depends").map(|d| d.split(',').filter_map(|alt| {
                 let n = alt.split('|').next()?.split('(').next()?.trim();
                 (!n.is_empty()).then(|| n.to_string())
@@ -173,6 +175,11 @@ impl Toolbox {
             log(&format!("[{}/{}] {} {}", i + 1, todo.len(), p.name, p.version));
             let deb = cache.join(Path::new(&p.filename).file_name().context("nome do .deb")?);
             self.curl(&format!("{REPO}{}", p.filename), &deb)?;
+            let expected = p.sha256.as_deref().with_context(|| format!("índice sem SHA256 para {}", p.name))?;
+            if let Err(e) = crate::pkg::verify_sha256(&deb, expected) {
+                let _ = fs::remove_file(&deb);
+                return Err(e);
+            }
             let files = install_deb(&deb, &rel).with_context(|| format!("instalando {}", p.name))?;
             let _ = fs::remove_file(&deb);
             fs::write(files_dir.join(format!("{}.list", p.name)), files.join("\n"))?;

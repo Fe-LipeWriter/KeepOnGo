@@ -246,13 +246,13 @@ static void handle_exec_seccomp(pid_t pid, ProcState *ps, struct user_pt_regs *r
         new_argv[na++] = rp;
         if (has_shebang && interp_arg[0]) new_argv[na++] = interp_arg;
         if (has_shebang) new_argv[na++] = prog;
-        for (int i = 1; i < argc; i++) new_argv[na++] = orig_argv[i];
+        for (int i = 1; i < argc && na < 266; i++) new_argv[na++] = orig_argv[i];
     } else if (kind == 1 && g_kogload_path[0]) {
         new_prog = LINKER;
         new_argv[na++] = LINKER;
         new_argv[na++] = g_kogload_path;
         new_argv[na++] = rp;
-        for (int i = 1; i < argc; i++) new_argv[na++] = orig_argv[i];
+        for (int i = 1; i < argc && na < 266; i++) new_argv[na++] = orig_argv[i];
     } else if (kind == 3 && musl_ldso && access(musl_ldso, F_OK) == 0) {
         new_prog = LINKER;
         new_argv[na++] = LINKER;
@@ -262,14 +262,14 @@ static void handle_exec_seccomp(pid_t pid, ProcState *ps, struct user_pt_regs *r
         new_argv[na++] = rp;
         if (has_shebang && interp_arg[0]) new_argv[na++] = interp_arg;
         if (has_shebang) new_argv[na++] = prog;
-        for (int i = 1; i < argc; i++) new_argv[na++] = orig_argv[i];
+        for (int i = 1; i < argc && na < 266; i++) new_argv[na++] = orig_argv[i];
     } else {
         new_prog = LINKER;
         new_argv[na++] = LINKER;
         new_argv[na++] = rp;
         if (has_shebang && interp_arg[0]) new_argv[na++] = interp_arg;
         if (has_shebang) new_argv[na++] = prog;
-        for (int i = 1; i < argc; i++) new_argv[na++] = orig_argv[i];
+        for (int i = 1; i < argc && na < 266; i++) new_argv[na++] = orig_argv[i];
     }
     new_argv[na] = NULL;
 
@@ -467,7 +467,7 @@ int main(int argc, char **argv) {
     Elf64_Ehdr eh;
     if (pread(fd, &eh, sizeof eh, 0) != sizeof eh || memcmp(eh.e_ident, ELFMAG, SELFMAG) != 0) die("não é ELF", path);
     if (eh.e_machine != EM_AARCH64) die("arquitetura não suportada", path);
-    if (eh.e_phnum == 0 || eh.e_phnum > 64) die("cabeçalhos inválidos", path);
+    if (eh.e_phentsize != sizeof(Elf64_Phdr) || eh.e_phnum == 0 || eh.e_phnum > 64) die("cabeçalhos inválidos", path);
     Elf64_Phdr ph[64];
     if (pread(fd, ph, sizeof(Elf64_Phdr) * eh.e_phnum, eh.e_phoff) != (ssize_t)(sizeof(Elf64_Phdr) * eh.e_phnum)) die("leitura de phdr", path);
 
@@ -479,10 +479,11 @@ int main(int argc, char **argv) {
     for (int i = 0; i < eh.e_phnum; i++) {
         if (ph[i].p_type == PT_INTERP) die("programa dinâmico (use linker64/ld-musl)", path);
         if (ph[i].p_type != PT_LOAD) continue;
+        if (ph[i].p_filesz > ph[i].p_memsz) die("segmento ELF inválido", path);
         if (DOWN(ph[i].p_vaddr) < lo) lo = DOWN(ph[i].p_vaddr);
         if (UP(ph[i].p_vaddr + ph[i].p_memsz) > hi) hi = UP(ph[i].p_vaddr + ph[i].p_memsz);
     }
-    if (lo >= hi) die("sem segmentos carregáveis", path);
+    if (lo >= hi || (hi - lo) > (2ULL << 30)) die("sem segmentos carregáveis", path);
 
     uintptr_t bias = 0;
     if (eh.e_type == ET_EXEC) {

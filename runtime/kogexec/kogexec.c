@@ -105,6 +105,7 @@ static char **fix_env(char *const envp[], const char *exe, const char *preload, 
     size_t n = 0;
     while (envp && envp[n]) n++;
     char **out = malloc((n + 4) * sizeof(char *));
+    if (!out) return (char **)envp;
     size_t j = 0; int has_lib = 0;
     for (size_t i = 0; i < n; i++) {
         if (strncmp(envp[i], "KOG_SELF_EXE=", 13) == 0) continue;
@@ -132,7 +133,7 @@ enum elf_kind { ELF_NONE, ELF_BIONIC, ELF_MUSL, ELF_STATIC, ELF_OTHER };
 static enum elf_kind classify(const char *path, const char *buf, ssize_t n) {
     if (n < (ssize_t)sizeof(Elf64_Ehdr) || memcmp(buf, ELFMAG, SELFMAG) != 0) return ELF_NONE;
     const Elf64_Ehdr *eh = (const Elf64_Ehdr *)buf;
-    if (eh->e_ident[EI_CLASS] != ELFCLASS64) return ELF_OTHER;
+    if (eh->e_ident[EI_CLASS] != ELFCLASS64 || eh->e_phentsize != sizeof(Elf64_Phdr)) return ELF_OTHER;
     int fd = open(path, O_RDONLY | O_CLOEXEC);
     if (fd < 0) return ELF_OTHER;
     enum elf_kind k = eh->e_type == ET_DYN ? ELF_BIONIC : ELF_STATIC; /* ET_DYN sem interp: carregável pelo linker */
@@ -200,6 +201,7 @@ static int kog_execve(const char *path, char *const argv[], char *const envp[], 
             if (file_exists(sys)) strcpy(ip, sys);
         }
         char **na = malloc((argc + 4) * sizeof(char *));
+        if (!na) { errno = ENOMEM; return -1; }
         size_t k = 0;
         na[k++] = ip;
         if (arg) na[k++] = arg;
@@ -223,6 +225,7 @@ static int kog_execve(const char *path, char *const argv[], char *const envp[], 
         if (ldso && *ldso) {
             char **ne = fix_env(envp, rp, NULL, selfbuf, prebuf);
             char **na = malloc((argc + 8) * sizeof(char *));
+            if (!na) { if (ne != envp) free(ne); errno = ENOMEM; return -1; }
             size_t k = 0;
             na[k++] = (char *)ldso;
             if (hook && *hook && file_exists(hook)) { na[k++] = "--preload"; na[k++] = (char *)hook; }
@@ -260,6 +263,7 @@ static int kog_execve(const char *path, char *const argv[], char *const envp[], 
         if (loader && *loader) {
             char **ne = fix_env(envp, rp, bionic_hook(), selfbuf, prebuf);
             char **na = malloc((argc + 4) * sizeof(char *));
+        if (!na) { errno = ENOMEM; return -1; }
             size_t k = 0;
             int direct = is_system(loader); /* no APK é executável direto; no host vai via linker64 */
             if (!direct) na[k++] = (char *)LINKER;

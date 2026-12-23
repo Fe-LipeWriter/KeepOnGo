@@ -62,7 +62,7 @@ object Bootstrap {
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
     fun addListener(l: () -> Unit) = listeners.add(l)
     fun removeListener(l: () -> Unit) = listeners.remove(l)
-    private fun say(s: String) { log.add(s); if (log.size > 400) log.removeAt(0); listeners.forEach { it() } }
+    private fun say(s: String) { log.add(Redact.text(s)); if (log.size > 400) log.removeAt(0); listeners.forEach { it() } }
 
     /** Bloqueante: chamar fora da main thread (o AgentService usa uma thread própria). */
     fun run(ctx: Context, agents: List<String>): Boolean {
@@ -148,6 +148,14 @@ object Bootstrap {
                 val tmp = File(deb.path + ".part")
                 tmp.writeBytes(get(REPO + f.getValue("Filename")))
                 tmp.renameTo(deb)
+            }
+            val expectedSha = f["SHA256"]?.trim()?.takeIf { it.isNotEmpty() }
+                ?: throw SecurityException("$p: índice sem SHA256")
+            val gotSha = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(deb.readBytes()).joinToString("") { "%02x".format(it) }
+            if (!gotSha.equals(expectedSha, ignoreCase = true)) {
+                deb.delete()
+                throw SecurityException("$p: SHA-256 divergente (esperado $expectedSha, obtido $gotSha)")
             }
             val r = NativeCore.installDeb(deb.path, Runtime.PREFIX, Runtime.HOME)
             if (r.startsWith("error:")) throw IllegalStateException("$p: ${r.removePrefix("error:")}")
