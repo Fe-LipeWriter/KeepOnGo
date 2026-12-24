@@ -134,6 +134,19 @@ pub extern "system" fn Java_dev_keepongo_core_NativeCore_ptyKill(mut env: JNIEnv
     SUP.get().map(|s| s.pty_kill(&id)).unwrap_or(false) as jboolean
 }
 
+#[no_mangle]
+pub extern "system" fn Java_dev_keepongo_core_NativeCore_ptyResize(mut env: JNIEnv, _c: JClass, id: JString, rows: jni::sys::jint, cols: jni::sys::jint) -> jboolean {
+    let id = js(&mut env, &id);
+    SUP.get().map(|s| s.pty_resize(&id, rows.clamp(2, 1000) as u16, cols.clamp(10, 1000) as u16)).unwrap_or(false) as jboolean
+}
+
+/// Modo de entrada: 1 eco normal, 0 secreto (senha: eco desligado), 2 tela cheia, -1 desconhecido.
+#[no_mangle]
+pub extern "system" fn Java_dev_keepongo_core_NativeCore_ptyMode(mut env: JNIEnv, _c: JClass, id: JString) -> jni::sys::jint {
+    let id = js(&mut env, &id);
+    SUP.get().map(|s| s.pty_mode(&id)).unwrap_or(-1)
+}
+
 /// models(agent, cwd) -> JSON [{"id","name"}] ou "error:<msg>" (bloqueante; chamar em thread de fundo)
 #[no_mangle]
 pub extern "system" fn Java_dev_keepongo_core_NativeCore_models(mut env: JNIEnv, _c: JClass, agent: JString, cwd: JString) -> jstring {

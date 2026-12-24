@@ -132,3 +132,7 @@ Atualizado em 2026-12-22 (fase 12, v0.7.4r2). Os resultados detalhados e os test
 - **Assinatura:** o certificado atual vem de um keystore de depuração de longo prazo; uma distribuição pela Google Play terá outro certificado (ver `docs/BUILD.md` §8).
 - **Validação visual** continua manual: a tela de licenças em Configurações → Sobre não foi vista rodando dentro deste ambiente.
 - Itens antigos acima referem-se às versões indicadas; vários já foram resolvidos (ex.: aprovações interativas existem desde a 0.7.0 para Claude/OpenCode/ACP).
+- **Terminal (0.7.7):** entrada em modo linha; programas de tela cheia (vim, less, htop) funcionam parcialmente (sem cores/SGR, teclas só pela barra). Histórico só em memória.
+- **Inventário:** versão do Antigravity aparece em branco (sem arquivo de versão); tamanhos sem lista de arquivos são estimados (`Installed-Size`).
+- **Google Play:** não está pronto; ver `docs/GOOGLE_PLAY.md`.
+- **Validação visual 0.7.7** (terminal/inventário em retrato, paisagem e tablet) pendente de homologação manual.

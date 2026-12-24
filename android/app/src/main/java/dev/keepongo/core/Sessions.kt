@@ -129,7 +129,7 @@ object SessionStore {
 
     fun onEvent(json: String) {
         val o = runCatching { JSONObject(json) }.getOrNull() ?: return
-        if (o.optString("kind").startsWith("pty")) { Logins.onEvent(o); return }
+        if (o.optString("kind").startsWith("pty")) { val sid = o.optString("session"); if (Shell.owns(sid)) Shell.onEvent(o) else { Shell.early(o); Logins.onEvent(o) }; return }
         if (o.optString("kind") == "quota") { QuotaStore.onQuotaEvent(o); return }
         // Conversa excluída: ignora eventos tardios e apaga o que o núcleo ainda gravou no log
         if (o.optString("session") in deleted) { if (o.optString("kind") == "_ended") deleteLog(o.optString("session")); return }

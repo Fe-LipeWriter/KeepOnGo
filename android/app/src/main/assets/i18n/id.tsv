@@ -174,10 +174,8 @@ Idioma do sistema	Bahasa sistem
 Imagem	Gambar
 Iniciando…	Memulai…
 Instalado · falta entrar na sua conta	Terpasang · belum masuk ke akun Anda
-Instalado · {0}	Terpasang · {0}
 Instalando…	Memasang…
 Instalar	Pasang
-Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	Pasang hanya yang digunakan proyek Anda. Agen juga bisa memasang sendiri dengan perintah {0} (mis.: {1}).
 Interrompida	Terhenti
 Leitura	Baca
 Lista de conversas	Daftar percakapan
@@ -301,7 +299,6 @@ Preparando o ambiente	Menyiapkan lingkungan
 Preparando o ambiente…	Menyiapkan lingkungan…
 Preparando o login oficial…	Menyiapkan proses masuk resmi…
 Preparando {0}	Menyiapkan {0}
-Preparando…	Menyiapkan…
 Processo encerrado	Proses berakhir
 Progresso, conclusões e retomadas	Progres, penyelesaian, dan pelanjutan
 Projetos do app ou armazenamento interno	Proyek aplikasi atau penyimpanan internal
@@ -447,3 +444,40 @@ falha na retomada	gagal melanjutkan
 Código aberto sob a licença {0}.	Sumber terbuka dengan lisensi {0}.
 Licenças de terceiros	Lisensi pihak ketiga
 Componentes incluídos no aplicativo e seus termos.	Komponen yang disertakan dalam aplikasi dan ketentuannya.
+Abaixo	Bawah
+Acima	Atas
+Adicionados	Ditambahkan
+Ambiente instalado	Lingkungan terpasang
+Atualizar	Segarkan
+Completar	Lengkapi
+Copiado	Disalin
+Copiar tudo	Salin semua
+Dependências	Dependensi
+Direita	Kanan
+Entrada oculta (senha)	Masukan tersembunyi (kata sandi)
+Esquerda	Kiri
+Essenciais (protegidos)	Esensial (dilindungi)
+Essencial: não pode ser removido aqui	Esensial: tidak dapat dihapus di sini
+Estes componentes dependem dele e podem parar de funcionar: {0}.	Komponen ini bergantung padanya dan mungkin berhenti berfungsi: {0}.
+Expandir	Luaskan
+Fim da entrada	Akhir masukan
+Inclui o que os agentes ou você instalaram pelo terminal ({0}, {1}, {2}).	Termasuk yang dipasang agen atau Anda dari terminal ({0}, {1}, {2}).
+Interromper	Hentikan
+Libera cerca de {0}. Você pode instalar de novo pelo terminal.	Membebaskan sekitar {0}. Anda dapat memasangnya lagi dari terminal.
+Limpar	Bersihkan
+Nada além do essencial por enquanto.	Belum ada selain yang esensial.
+O processo atual será encerrado. Os arquivos não são afetados.	Proses saat ini akan dihentikan. File tidak terpengaruh.
+O terminal fica disponível depois de instalar o primeiro agente.	Terminal tersedia setelah Anda memasang agen pertama.
+Processo encerrado. Toque em Reiniciar.	Proses berakhir. Ketuk Mulai ulang.
+Recolher	Ciutkan
+Reiniciar	Mulai ulang
+Reiniciar o terminal?	Mulai ulang terminal?
+Remover mesmo assim	Tetap hapus
+Remover {0}?	Hapus {0}?
+Shell no mesmo ambiente dos agentes. Instale o que precisar com {0}.	Shell di lingkungan yang sama dengan agen. Pasang yang Anda perlukan dengan {0}.
+Terminal	Terminal
+Você pode instalar de novo pelo terminal.	Anda dapat memasangnya lagi dari terminal.
+agente	agen
+processo encerrado ({0})	proses berakhir ({0})
+usado por {0}	dipakai oleh {0}
+{0} componentes · {1}#other	{0} komponen · {1}

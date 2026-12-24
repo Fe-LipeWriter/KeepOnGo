@@ -29,6 +29,12 @@ interface Screen {
     fun update()
 }
 
+/** Tela sobreposta às abas (Configurações, Terminal): tela cheia no celular, painel central em telas largas. */
+interface Overlay : Screen {
+    fun setChrome(spec: PaneSpec)
+    fun onHidden() {}
+}
+
 /**
  * Casca do app: duas abas (Tarefas, Agentes) e a conversa em tela cheia por cima.
  * Atualizações vindas do núcleo são coalescidas em no máximo uma por quadro.
@@ -54,13 +60,13 @@ class MainActivity : Activity() {
     private var session: SessionScreen? = null
     var login: LoginSheet? = null
     private var tab = 0
-    private val main = Handler(Looper.getMainLooper())
+    val main = Handler(Looper.getMainLooper())
     private var pending = false
     private val listener: () -> Unit = { scheduleUpdate() }
 
     private var safeMode = false
     /** Configurações do KeepOnGo (engrenagem): sobrepõe a lista no celular e ocupa o painel central em telas largas. */
-    private var settings: SettingsScreen? = null
+    private var settings: Overlay? = null
 
     override fun attachBaseContext(base: android.content.Context) {
         super.attachBaseContext(base)
@@ -75,6 +81,7 @@ class MainActivity : Activity() {
             savedInstanceState?.getString("pickTarget")?.let { pickTarget = it }
             start(UiState.decode(savedInstanceState?.getString("ui")))
             if (savedInstanceState?.getBoolean("settings") == true) openSettings()
+            if (savedInstanceState?.getBoolean("terminal") == true) openTerminal()
         } catch (t: Throwable) {
             CrashLog.record(this, t, "MainActivity.onCreate")
             showDiagnostic(CrashLog.pending(this) ?: t.toString(), retry = true)
@@ -267,8 +274,10 @@ class MainActivity : Activity() {
         onTap { openSettings() }
     }
 
-    fun openSettings() { stash(); session = null; settings = settings ?: SettingsScreen(this); show() }
-    fun closeSettings() { settings = null; show() }
+    fun openSettings() { stash(); session = null; settings = (settings as? SettingsScreen) ?: SettingsScreen(this).also { settings?.onHidden() }; show() }
+    fun closeSettings() { settings?.onHidden(); settings = null; show() }
+    /** Terminal integrado (aberto pela aba Ferramentas); o shell continua vivo ao fechar. */
+    fun openTerminal() { stash(); session = null; settings = (settings as? TerminalScreen) ?: TerminalScreen(this).also { settings?.onHidden() }; show() }
 
     /**
      * Troca o idioma sem reinstalar e sem recriar a Activity: o estado da interface (rascunhos, anexos,
@@ -359,7 +368,8 @@ class MainActivity : Activity() {
         super.onSaveInstanceState(out)
         if (safeMode || !::tasks.isInitialized) return
         out.putString("ui", snapshot().encode())
-        out.putBoolean("settings", settings != null)
+        out.putBoolean("settings", settings is SettingsScreen)
+        out.putBoolean("terminal", settings is TerminalScreen)
         out.putString("pickTarget", pickTarget)
     }
 

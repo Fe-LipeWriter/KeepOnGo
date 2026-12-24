@@ -174,10 +174,8 @@ Idioma do sistema	Idioma del sistema
 Imagem	Imagen
 Iniciando…	Iniciando…
 Instalado · falta entrar na sua conta	Instalado · falta iniciar sesión en tu cuenta
-Instalado · {0}	Instalado · {0}
 Instalando…	Instalando…
 Instalar	Instalar
-Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	Instala solo lo que usan tus proyectos. Los agentes también pueden instalar por su cuenta con el comando {0} (p. ej.: {1}).
 Interrompida	Interrumpida
 Leitura	Lectura
 Lista de conversas	Lista de conversaciones
@@ -301,7 +299,6 @@ Preparando o ambiente	Preparando el entorno
 Preparando o ambiente…	Preparando el entorno…
 Preparando o login oficial…	Preparando el inicio de sesión oficial…
 Preparando {0}	Preparando {0}
-Preparando…	Preparando…
 Processo encerrado	Proceso finalizado
 Progresso, conclusões e retomadas	Progreso, finalizaciones y reanudaciones
 Projetos do app ou armazenamento interno	Proyectos de la app o almacenamiento interno
@@ -461,3 +458,42 @@ falha na retomada	error al reanudar
 Código aberto sob a licença {0}.	Código abierto bajo la licencia {0}.
 Licenças de terceiros	Licencias de terceros
 Componentes incluídos no aplicativo e seus termos.	Componentes incluidos en la aplicación y sus términos.
+Abaixo	Abajo
+Acima	Arriba
+Adicionados	Añadidos
+Ambiente instalado	Entorno instalado
+Atualizar	Actualizar
+Completar	Completar
+Copiado	Copiado
+Copiar tudo	Copiar todo
+Dependências	Dependencias
+Direita	Derecha
+Entrada oculta (senha)	Entrada oculta (contraseña)
+Esquerda	Izquierda
+Essenciais (protegidos)	Esenciales (protegidos)
+Essencial: não pode ser removido aqui	Esencial: no se puede eliminar aquí
+Estes componentes dependem dele e podem parar de funcionar: {0}.	Estos componentes dependen de él y pueden dejar de funcionar: {0}.
+Expandir	Expandir
+Fim da entrada	Fin de la entrada
+Inclui o que os agentes ou você instalaram pelo terminal ({0}, {1}, {2}).	Incluye lo que los agentes o tú instalaron desde la terminal ({0}, {1}, {2}).
+Interromper	Interrumpir
+Libera cerca de {0}. Você pode instalar de novo pelo terminal.	Libera unos {0}. Puedes reinstalarlo desde la terminal.
+Limpar	Limpiar
+Nada além do essencial por enquanto.	Nada más allá de lo esencial por ahora.
+O processo atual será encerrado. Os arquivos não são afetados.	El proceso actual se cerrará. Los archivos no se ven afectados.
+O terminal fica disponível depois de instalar o primeiro agente.	La terminal estará disponible después de instalar el primer agente.
+Processo encerrado. Toque em Reiniciar.	Proceso finalizado. Toca Reiniciar.
+Recolher	Contraer
+Reiniciar	Reiniciar
+Reiniciar o terminal?	¿Reiniciar la terminal?
+Remover mesmo assim	Eliminar de todos modos
+Remover {0}?	¿Eliminar {0}?
+Shell no mesmo ambiente dos agentes. Instale o que precisar com {0}.	Shell en el mismo entorno que los agentes. Instala lo que necesites con {0}.
+Terminal	Terminal
+Você pode instalar de novo pelo terminal.	Puedes reinstalarlo desde la terminal.
+agente	agente
+processo encerrado ({0})	proceso finalizado ({0})
+usado por {0}	usado por {0}
+{0} componentes · {1}#one	{0} componente · {1}
+{0} componentes · {1}#many	{0} de componentes · {1}
+{0} componentes · {1}#other	{0} componentes · {1}

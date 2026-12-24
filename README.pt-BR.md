@@ -55,7 +55,9 @@ Anthropic, à OpenAI, ao Google nem ao projeto OpenCode.
 - **Anexos:** arquivos copiados e referenciados para o agente; imagens enviadas nativamente quando o
   agente suporta.
 - **Cotas:** informações de uso quando o fornecedor as expõe à sessão do próprio usuário.
-- **Ferramentas sob demanda (`pkg`):** Git, Node.js, Python, C/clang, Rust, Go, Java, Kotlin,
+- **Terminal integrado:** shell em PTY real com Ctrl+C, seleção/cópia; senhas nunca ficam no histórico.
+- **Inventário de ferramentas:** componentes instalados com versão, origem e espaço; essenciais protegidos.
+- **Ferramentas sob demanda (`pkg`, pelo terminal ou pelos agentes):** Git, Node.js, Python, C/clang, Rust, Go, Java, Kotlin,
   ferramentas de build Android e outras, do repositório Termux, verificadas com OpenPGP.
 - **Interface adaptativa:** um ou dois painéis conforme o tamanho da janela (celular, tablet,
   multijanela).

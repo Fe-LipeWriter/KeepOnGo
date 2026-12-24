@@ -3,6 +3,20 @@
 All notable changes to KeepOnGo. Versions before the first public Beta were internal builds; dates are
 build dates. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.7.7] — 2026-12-23 — internal build (KOG-014)
+
+### Added
+- Integrated terminal (Tools → Terminal): real PTY running `bash -l`, interactive input, Ctrl+C/Ctrl+D/Tab/Esc/arrow
+  keys, resize (TIOCSWINSZ), scrollback, text selection and copy. Detects when echo is off (password prompts):
+  the field becomes a password field and the line is never stored in the (memory-only) history.
+- Tools inventory: every installed component (Termux packages, global npm, pip, Antigravity) with version, origin,
+  disk size and reverse dependencies; removal with protection for essentials and a dependency warning.
+  CLI: `pkg inventory --json`, `pkg remove --force`.
+- `docs/GOOGLE_PLAY.md`: Google Play readiness diagnosis (not ready; impediments and alternatives).
+
+### Removed
+- The one-tap catalog of optional tools in the UI (agents can still use `pkg`).
+
 ## [0.7.6r6] — 2026-12-23 — first public Beta candidate
 
 ### Added

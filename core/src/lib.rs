@@ -2,6 +2,7 @@
 // Copyright 2026 KeepOnGo contributors
 //! keepongo-core: supervisor de agentes de IA para o KeepOnGo.
 pub mod attach;
+pub mod inventory;
 pub mod adapters;
 pub mod event;
 pub mod models;

@@ -42,4 +42,6 @@ run_jvm RecoveryTest "$C/Recovery.kt"
 run_jvm RepliesTest "$C/Replies.kt"
 run_jvm SecurityTest "$C/Redact.kt"
 (cd "$ROOT" && run_jvm LicensingTest)
+(cd "$ROOT" && run_jvm TerminalTest "$C/TermBuffer.kt")
+(cd "$ROOT" && run_jvm InventoryTest "$C/Inventory.kt" "$C/I18n.kt")
 echo "TODAS AS SUÍTES OK"

@@ -23,7 +23,7 @@ import dev.keepongo.core.*
  * C) Sobre: nome e versão lidos dos metadados do pacote instalado (nada fixo no código).
  * Em uma coluna rolável com largura máxima legível: funciona em pé, deitado, tablet e multijanela.
  */
-class SettingsScreen(private val a: MainActivity) : Screen {
+class SettingsScreen(private val a: MainActivity) : Overlay {
     private val prefs = a.getSharedPreferences("prefs", Context.MODE_PRIVATE)
     private val langBox = a.vbox()
     private val bgBox = a.vbox()
@@ -63,7 +63,7 @@ class SettingsScreen(private val a: MainActivity) : Screen {
     }
 
     /** Celular: tela inteira com "voltar"; telas largas: painel central (a lista lateral continua visível). */
-    fun setChrome(spec: PaneSpec) { back.visibility = View.VISIBLE }
+    override fun setChrome(spec: PaneSpec) { back.visibility = View.VISIBLE }
 
     override fun update() {
         bindLanguages()

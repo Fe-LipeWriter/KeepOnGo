@@ -226,10 +226,32 @@ impl Toolbox {
         Ok(todo.len())
     }
 
+    /// Inventário real do ambiente (Termux, npm, pip, agentes) em JSON.
+    pub fn inventory_json(&self) -> String {
+        let scan = crate::inventory::Scan { prefix: Path::new(&self.prefix), state_dir: &self.state_dir };
+        serde_json::to_string(&scan.all()).unwrap_or_else(|_| "[]".into())
+    }
+
     /// Remove um pacote (arquivos registrados na instalação). Não mexe em dependências.
-    pub fn remove(&self, names: &[String], log: &mut dyn FnMut(&str)) -> Result<()> {
+    /// Recusa componentes essenciais e pacotes de que outros dependem, salvo `force`.
+    pub fn remove(&self, names: &[String], force: bool, log: &mut dyn FnMut(&str)) -> Result<()> {
+        let scan = crate::inventory::Scan { prefix: Path::new(&self.prefix), state_dir: &self.state_dir };
+        let items = scan.termux();
+        let targets = expand(names);
+        if !force {
+            for n in &targets {
+                if let Some(it) = items.iter().find(|i| &i.name == n) {
+                    // dependentes que também serão removidos agora não contam
+                    let mut it = it.clone();
+                    it.required_by.retain(|d| !targets.contains(d));
+                    if let Some(why) = crate::inventory::removal_block(&it) {
+                        bail!("{why}. Nada foi removido (use --force para remover mesmo assim).");
+                    }
+                }
+            }
+        }
         let mut inst = self.installed();
-        for n in expand(names) {
+        for n in targets {
             let list = self.state_dir.join("files").join(format!("{n}.list"));
             match fs::read_to_string(&list) {
                 Ok(t) => {
@@ -275,7 +297,8 @@ pub fn cli(args: &[String]) -> Result<i32> {
     let rest: Vec<String> = args.iter().skip(1).filter(|a| !a.starts_with('-')).cloned().collect();
     match args.first().map(String::as_str) {
         Some("install" | "i" | "add") if !rest.is_empty() => { tb.install(&rest, &mut log)?; }
-        Some("remove" | "uninstall" | "rm") if !rest.is_empty() => tb.remove(&rest, &mut log)?,
+        Some("remove" | "uninstall" | "rm") if !rest.is_empty() => tb.remove(&rest, args.iter().any(|a| a == "--force"), &mut log)?,
+        Some("inventory") => println!("{}", tb.inventory_json()),
         Some("list" | "ls") => for (k, v) in tb.installed() { println!("{k} {v}"); },
         Some("search") if !rest.is_empty() => for p in tb.search(&rest.join(" "))?.iter().take(60) {
             println!("{} {} — {}", p.name, p.version, p.description);
@@ -294,7 +317,7 @@ pub fn cli(args: &[String]) -> Result<i32> {
             println!("pkg — ferramentas sob demanda do KeepOnGo (repositório Termux)\n");
             println!("  pkg install <pacote|conjunto>…   ex.: pkg install python   ·   pkg install rust");
             println!("  pkg remove <pacote>…             pkg search <termo>   ·   pkg list   ·   pkg packs");
-            println!("  pkg update | upgrade\n\nConjuntos: {}", PACKS.iter().map(|p| p.0).collect::<Vec<_>>().join(", "));
+            println!("  pkg inventory --json            pkg remove --force <pacote> (ignora proteção)\n  pkg update | upgrade\n\nConjuntos: {}", PACKS.iter().map(|p| p.0).collect::<Vec<_>>().join(", "));
             return Ok(if args.is_empty() { 0 } else { 1 });
         }
     }

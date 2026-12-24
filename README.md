@@ -55,7 +55,9 @@ with Anthropic, OpenAI, Google or the OpenCode project.
 - **Attachments:** files are copied and referenced for the agent; images are sent natively where the
   agent supports them.
 - **Quotas:** usage information where a vendor exposes it to the user's own session.
-- **On-demand toolchains (`pkg`):** Git, Node.js, Python, C/clang, Rust, Go, Java, Kotlin, Android
+- **Integrated terminal:** real PTY shell with Ctrl+C, selection/copy; password input is never kept in history.
+- **Tools inventory:** installed components with version, origin and size; essentials are protected.
+- **On-demand toolchains (`pkg`, from the terminal or by agents):** Git, Node.js, Python, C/clang, Rust, Go, Java, Kotlin, Android
   build tools and more, from the Termux package repository, verified with OpenPGP (see Security).
 - **Adaptive interface:** one or two panes chosen from the window size (phones, tablets, multi-window).
 - **10 interface languages** (see below), including right-to-left layouts.

@@ -21,7 +21,7 @@ import android.widget.TextView
  * respostas e arquivos nunca é alterado.
  */
 enum class Icon { ATTACH, SEND, BACK, MENU, MORE, CLOSE, PLUS, CHEVRON, FOLDER, SEARCH, MODEL, EFFORT, SHIELD,
-    BRANCH, CHECK, ALERT, TERMINAL, EDIT, FILE, READ, GLOBE, AGENT, DOT, RESUME, LOGO, PLAN, REFRESH, GEAR, BATTERY, BELL, INFO }
+    BRANCH, CHECK, ALERT, TERMINAL, EDIT, FILE, READ, GLOBE, AGENT, DOT, RESUME, LOGO, PLAN, REFRESH, GEAR, BATTERY, BELL, INFO, COPY, LOCK, TRASH }
 
 /** Desenha um ícone num quadrado (x, y, size) com a cor e o traço padrão. */
 object IconPainter {
@@ -76,6 +76,20 @@ object IconPainter {
                 c.drawLine(10f, 20.5f, 14f, 20.5f, paint)
             }
             Icon.INFO -> { c.drawCircle(12f, 12f, 8.5f, paint); c.drawLine(12f, 11f, 12f, 16.5f, paint); paint.style = Paint.Style.FILL; c.drawCircle(12f, 7.8f, 1.2f, paint) }
+            Icon.COPY -> { // duas folhas sobrepostas
+                oval.set(8.5f, 8.5f, 19.5f, 19.5f); c.drawRoundRect(oval, 2f, 2f, paint)
+                p.moveTo(15.5f, 5.5f); p.lineTo(15.5f, 4.5f); p.lineTo(4.5f, 4.5f); p.lineTo(4.5f, 15.5f); p.lineTo(5.5f, 15.5f); c.drawPath(p, paint)
+            }
+            Icon.LOCK -> { // cadeado (componente protegido / entrada secreta)
+                oval.set(5f, 10.5f, 19f, 20f); c.drawRoundRect(oval, 2f, 2f, paint)
+                p.moveTo(8f, 10.5f); p.lineTo(8f, 8f); p.cubicTo(8f, 2.7f, 16f, 2.7f, 16f, 8f); p.lineTo(16f, 10.5f); c.drawPath(p, paint)
+            }
+            Icon.TRASH -> { // lixeira
+                c.drawLine(4.5f, 6.5f, 19.5f, 6.5f, paint)
+                p.moveTo(9.5f, 6.5f); p.lineTo(9.5f, 4f); p.lineTo(14.5f, 4f); p.lineTo(14.5f, 6.5f)
+                p.moveTo(6.5f, 6.5f); p.lineTo(7.5f, 20f); p.lineTo(16.5f, 20f); p.lineTo(17.5f, 6.5f); c.drawPath(p, paint)
+                c.drawLine(10.5f, 10f, 10.5f, 16.5f, paint); c.drawLine(13.5f, 10f, 13.5f, 16.5f, paint)
+            }
             Icon.MENU -> { c.drawLine(4f, 7f, 20f, 7f, paint); c.drawLine(4f, 12f, 20f, 12f, paint); c.drawLine(4f, 17f, 20f, 17f, paint) }
             Icon.MORE -> { paint.style = Paint.Style.FILL; for (cx in floatArrayOf(5.5f, 12f, 18.5f)) c.drawCircle(cx, 12f, 1.7f, paint) }
             Icon.CLOSE -> { c.drawLine(6.5f, 6.5f, 17.5f, 17.5f, paint); c.drawLine(17.5f, 6.5f, 6.5f, 17.5f, paint) }

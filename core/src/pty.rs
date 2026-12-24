@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use std::ffi::CString;
 use std::fs::File;
 use std::io::{Read, Write};
-use std::os::fd::{FromRawFd, RawFd};
+use std::os::fd::{AsRawFd, FromRawFd, RawFd};
 use std::sync::{Arc, Mutex};
 
 pub struct Pty {
@@ -105,11 +105,90 @@ impl PtyTable {
         }
     }
 
+    /// Ajusta o tamanho da janela do terminal (o kernel envia SIGWINCH ao grupo em primeiro plano).
+    pub fn resize(&self, id: &str, rows: u16, cols: u16) -> bool {
+        let t = self.0.lock().unwrap();
+        let Some(p) = t.get(id) else { return false };
+        let ws = libc::winsize { ws_row: rows.max(2), ws_col: cols.max(10), ws_xpixel: 0, ws_ypixel: 0 };
+        unsafe { libc::ioctl(p.master.as_raw_fd(), libc::TIOCSWINSZ as _, &ws) == 0 }
+    }
+
+    /// Modo de entrada do terminal, lido dos termios do lado escravo (no Linux, TCGETS no mestre
+    /// consulta o escravo): `MODE_SECRET` = eco desligado em modo canônico (prompt de senha),
+    /// `MODE_RAW` = não canônico (programas de tela cheia), `MODE_ECHO` = normal, `-1` = desconhecido.
+    pub fn input_mode(&self, id: &str) -> i32 {
+        let t = self.0.lock().unwrap();
+        let Some(p) = t.get(id) else { return -1 };
+        let mut tio: libc::termios = unsafe { std::mem::zeroed() };
+        if unsafe { libc::tcgetattr(p.master.as_raw_fd(), &mut tio) } != 0 { return -1; }
+        classify(tio.c_lflag)
+    }
+
     pub fn kill(&self, id: &str) -> bool {
         let pid = self.0.lock().unwrap().get(id).map(|p| p.pid);
         match pid {
             Some(pid) => unsafe { libc::kill(-pid, libc::SIGKILL) == 0 || libc::kill(pid, libc::SIGKILL) == 0 },
             None => false,
         }
+    }
+}
+
+pub const MODE_ECHO: i32 = 1;
+pub const MODE_SECRET: i32 = 0;
+pub const MODE_RAW: i32 = 2;
+
+/// Classifica `c_lflag`: sem ICANON = tela cheia/raw; ICANON sem ECHO = entrada secreta (senha).
+pub fn classify(lflag: libc::tcflag_t) -> i32 {
+    if lflag & libc::ICANON == 0 { MODE_RAW } else if lflag & libc::ECHO == 0 { MODE_SECRET } else { MODE_ECHO }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::mpsc;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn classify_modes() {
+        assert_eq!(classify(libc::ICANON | libc::ECHO), MODE_ECHO);
+        assert_eq!(classify(libc::ICANON), MODE_SECRET);
+        assert_eq!(classify(libc::ECHO), MODE_RAW);
+        assert_eq!(classify(0), MODE_RAW);
+    }
+
+    /// PTY real: entrada interativa, eco desligado detectado (senha), resize e Ctrl+C.
+    #[test]
+    fn real_pty_interactive_secret_resize_and_interrupt() {
+        let (tx, rx) = mpsc::channel::<String>();
+        let tx = Mutex::new(tx);
+        let sink: Arc<dyn Fn(String) + Send + Sync> = Arc::new(move |e| { let _ = tx.lock().unwrap().send(e); });
+        let t = PtyTable::default();
+        let script = "stty -echo; printf 'pass:'; read s; stty echo; echo; echo got-${#s}; stty size; \
+                      printf 'ready\\n'; trap 'echo INT; exit 7' INT; while :; do sleep 0.05; done";
+        let env = vec![("PATH".to_string(), std::env::var("PATH").unwrap_or_default())];
+        t.spawn("t1", &["sh".into(), "-c".into(), script.into()], &env, "/", sink).unwrap();
+        let mut out = String::new();
+        let wait = |out: &mut String, pat: &str| {
+            let end = Instant::now() + Duration::from_secs(10);
+            while !out.contains(pat) && Instant::now() < end {
+                if let Ok(e) = rx.recv_timeout(Duration::from_millis(100)) {
+                    let v: serde_json::Value = serde_json::from_str(&e).unwrap();
+                    if let Some(d) = v["data"].as_str() { out.push_str(d); }
+                    if v["kind"] == "pty_exit" { out.push_str(&format!("<exit {}>", v["code"])); }
+                }
+            }
+            out.contains(pat)
+        };
+        assert!(wait(&mut out, "pass:"), "prompt: {out}");
+        assert_eq!(t.input_mode("t1"), MODE_SECRET, "eco desligado deve ser detectado");
+        assert!(t.resize("t1", 33, 101));
+        assert!(t.write("t1", "hunter2\n"));
+        assert!(wait(&mut out, "got-7"), "leitura: {out}");
+        assert!(!out.contains("hunter2"), "a senha não pode ecoar");
+        assert!(wait(&mut out, "33 101"), "resize: {out}");
+        assert!(wait(&mut out, "ready"));
+        assert_eq!(t.input_mode("t1"), MODE_ECHO);
+        assert!(t.write("t1", "\u{3}"), "Ctrl+C");
+        assert!(wait(&mut out, "<exit 7>"), "SIGINT via PTY: {out}");
     }
 }

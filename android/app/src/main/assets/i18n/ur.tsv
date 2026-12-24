@@ -174,10 +174,8 @@ Idioma do sistema	سسٹم کی زبان
 Imagem	تصویر
 Iniciando…	شروع ہو رہا ہے…
 Instalado · falta entrar na sua conta	انسٹال شدہ · اپنے اکاؤنٹ میں لاگ ان باقی ہے
-Instalado · {0}	انسٹال شدہ · {0}
 Instalando…	انسٹال ہو رہا ہے…
 Instalar	انسٹال کریں
-Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	صرف وہی انسٹال کریں جو آپ کے پروجیکٹس استعمال کرتے ہیں۔ ایجنٹس {0} کمانڈ سے خود بھی انسٹال کر سکتے ہیں (مثلاً: {1})۔
 Interrompida	رکی ہوئی
 Leitura	پڑھنا
 Lista de conversas	گفتگوؤں کی فہرست
@@ -301,7 +299,6 @@ Preparando o ambiente	ماحول تیار ہو رہا ہے
 Preparando o ambiente…	ماحول تیار ہو رہا ہے…
 Preparando o login oficial…	سرکاری لاگ ان تیار ہو رہا ہے…
 Preparando {0}	{0} تیار ہو رہا ہے
-Preparando…	تیار ہو رہا ہے…
 Processo encerrado	پروسیس ختم
 Progresso, conclusões e retomadas	پیش رفت، تکمیل اور دوبارہ آغاز
 Projetos do app ou armazenamento interno	ایپ کے پروجیکٹس یا اندرونی اسٹوریج
@@ -454,3 +451,41 @@ falha na retomada	دوبارہ شروع کرنا ناکام
 Código aberto sob a licença {0}.	{0} لائسنس کے تحت اوپن سورس۔
 Licenças de terceiros	فریقِ ثالث کے لائسنس
 Componentes incluídos no aplicativo e seus termos.	ایپ میں شامل اجزاء اور ان کی شرائط۔
+Abaixo	نیچے
+Acima	اوپر
+Adicionados	شامل کردہ
+Ambiente instalado	انسٹال شدہ ماحول
+Atualizar	تازہ کریں
+Completar	مکمل کریں
+Copiado	کاپی ہو گیا
+Copiar tudo	سب کاپی کریں
+Dependências	انحصارات
+Direita	دائیں
+Entrada oculta (senha)	پوشیدہ اندراج (پاس ورڈ)
+Esquerda	بائیں
+Essenciais (protegidos)	ضروری (محفوظ)
+Essencial: não pode ser removido aqui	ضروری: یہاں سے ہٹایا نہیں جا سکتا
+Estes componentes dependem dele e podem parar de funcionar: {0}.	یہ اجزاء اس پر منحصر ہیں اور کام کرنا بند کر سکتے ہیں: {0}۔
+Expandir	پھیلائیں
+Fim da entrada	اندراج کا اختتام
+Inclui o que os agentes ou você instalaram pelo terminal ({0}, {1}, {2}).	اس میں وہ شامل ہے جو ایجنٹس نے یا آپ نے ٹرمینل سے انسٹال کیا ({0}، {1}، {2})۔
+Interromper	روکیں
+Libera cerca de {0}. Você pode instalar de novo pelo terminal.	تقریباً {0} خالی ہوگا۔ آپ اسے ٹرمینل سے دوبارہ انسٹال کر سکتے ہیں۔
+Limpar	صاف کریں
+Nada além do essencial por enquanto.	فی الحال ضروری اجزاء کے سوا کچھ نہیں۔
+O processo atual será encerrado. Os arquivos não são afetados.	موجودہ عمل ختم کر دیا جائے گا۔ فائلیں متاثر نہیں ہوں گی۔
+O terminal fica disponível depois de instalar o primeiro agente.	پہلا ایجنٹ انسٹال کرنے کے بعد ٹرمینل دستیاب ہوگا۔
+Processo encerrado. Toque em Reiniciar.	عمل ختم ہو گیا۔ دوبارہ شروع کریں پر ٹیپ کریں۔
+Recolher	سمیٹیں
+Reiniciar	دوبارہ شروع کریں
+Reiniciar o terminal?	ٹرمینل دوبارہ شروع کریں؟
+Remover mesmo assim	پھر بھی ہٹائیں
+Remover {0}?	{0} ہٹائیں؟
+Shell no mesmo ambiente dos agentes. Instale o que precisar com {0}.	ایجنٹس والے ماحول میں شیل۔ جو چاہیے {0} سے انسٹال کریں۔
+Terminal	ٹرمینل
+Você pode instalar de novo pelo terminal.	آپ اسے ٹرمینل سے دوبارہ انسٹال کر سکتے ہیں۔
+agente	ایجنٹ
+processo encerrado ({0})	عمل ختم ({0})
+usado por {0}	{0} استعمال کرتا ہے
+{0} componentes · {1}#one	{0} جزو · {1}
+{0} componentes · {1}#other	{0} اجزاء · {1}

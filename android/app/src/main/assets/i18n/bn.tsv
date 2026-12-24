@@ -174,10 +174,8 @@ Idioma do sistema	সিস্টেমের ভাষা
 Imagem	ছবি
 Iniciando…	চালু হচ্ছে…
 Instalado · falta entrar na sua conta	ইনস্টল করা হয়েছে · আপনার অ্যাকাউন্টে লগইন বাকি
-Instalado · {0}	ইনস্টল করা হয়েছে · {0}
 Instalando…	ইনস্টল হচ্ছে…
 Instalar	ইনস্টল করুন
-Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	শুধু আপনার প্রজেক্টে যা লাগে তা-ই ইনস্টল করুন। এজেন্টরা {0} কমান্ড দিয়ে নিজেরাও ইনস্টল করতে পারে (যেমন: {1})।
 Interrompida	বাধাপ্রাপ্ত
 Leitura	পড়া
 Lista de conversas	কথোপকথনের তালিকা
@@ -301,7 +299,6 @@ Preparando o ambiente	এনভায়রনমেন্ট প্রস্ত
 Preparando o ambiente…	এনভায়রনমেন্ট প্রস্তুত হচ্ছে…
 Preparando o login oficial…	অফিশিয়াল লগইন প্রস্তুত হচ্ছে…
 Preparando {0}	{0} প্রস্তুত হচ্ছে
-Preparando…	প্রস্তুত হচ্ছে…
 Processo encerrado	প্রসেস শেষ
 Progresso, conclusões e retomadas	অগ্রগতি, সমাপ্তি ও পুনরারম্ভ
 Projetos do app ou armazenamento interno	অ্যাপের প্রজেক্ট বা অভ্যন্তরীণ স্টোরেজ
@@ -454,3 +451,41 @@ falha na retomada	পুনরায় শুরু ব্যর্থ
 Código aberto sob a licença {0}.	{0} লাইসেন্সের অধীনে ওপেন সোর্স।
 Licenças de terceiros	তৃতীয় পক্ষের লাইসেন্স
 Componentes incluídos no aplicativo e seus termos.	অ্যাপে অন্তর্ভুক্ত উপাদান ও তাদের শর্তাবলি।
+Abaixo	নিচে
+Acima	উপরে
+Adicionados	যোগ করা
+Ambiente instalado	ইনস্টল করা পরিবেশ
+Atualizar	রিফ্রেশ
+Completar	সম্পূর্ণ করুন
+Copiado	কপি হয়েছে
+Copiar tudo	সব কপি করুন
+Dependências	নির্ভরতা
+Direita	ডানে
+Entrada oculta (senha)	লুকানো ইনপুট (পাসওয়ার্ড)
+Esquerda	বামে
+Essenciais (protegidos)	অপরিহার্য (সুরক্ষিত)
+Essencial: não pode ser removido aqui	অপরিহার্য: এখান থেকে সরানো যাবে না
+Estes componentes dependem dele e podem parar de funcionar: {0}.	এই উপাদানগুলো এর উপর নির্ভরশীল এবং কাজ বন্ধ করে দিতে পারে: {0}।
+Expandir	প্রসারিত করুন
+Fim da entrada	ইনপুট শেষ
+Inclui o que os agentes ou você instalaram pelo terminal ({0}, {1}, {2}).	এজেন্ট বা আপনি টার্মিনাল থেকে যা ইনস্টল করেছেন তা অন্তর্ভুক্ত ({0}, {1}, {2})।
+Interromper	বাধা দিন
+Libera cerca de {0}. Você pode instalar de novo pelo terminal.	প্রায় {0} খালি হবে। টার্মিনাল থেকে আবার ইনস্টল করতে পারবেন।
+Limpar	পরিষ্কার করুন
+Nada além do essencial por enquanto.	এখনো অপরিহার্য ছাড়া কিছু নেই।
+O processo atual será encerrado. Os arquivos não são afetados.	বর্তমান প্রক্রিয়া বন্ধ হবে। ফাইলগুলো প্রভাবিত হবে না।
+O terminal fica disponível depois de instalar o primeiro agente.	প্রথম এজেন্ট ইনস্টল করার পর টার্মিনাল পাওয়া যাবে।
+Processo encerrado. Toque em Reiniciar.	প্রক্রিয়া শেষ। পুনরায় চালু করুন চাপুন।
+Recolher	সংকুচিত করুন
+Reiniciar	পুনরায় চালু করুন
+Reiniciar o terminal?	টার্মিনাল পুনরায় চালু করবেন?
+Remover mesmo assim	তবুও সরান
+Remover {0}?	{0} সরাবেন?
+Shell no mesmo ambiente dos agentes. Instale o que precisar com {0}.	এজেন্টদের একই পরিবেশে শেল। যা দরকার {0} দিয়ে ইনস্টল করুন।
+Terminal	টার্মিনাল
+Você pode instalar de novo pelo terminal.	টার্মিনাল থেকে আবার ইনস্টল করতে পারবেন।
+agente	এজেন্ট
+processo encerrado ({0})	প্রক্রিয়া শেষ ({0})
+usado por {0}	{0} ব্যবহার করে
+{0} componentes · {1}#one	{0}টি উপাদান · {1}
+{0} componentes · {1}#other	{0}টি উপাদান · {1}

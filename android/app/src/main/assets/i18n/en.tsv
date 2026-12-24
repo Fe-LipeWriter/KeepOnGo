@@ -174,10 +174,8 @@ Idioma do sistema	System language
 Imagem	Image
 Iniciando…	Starting…
 Instalado · falta entrar na sua conta	Installed · sign in to your account
-Instalado · {0}	Installed · {0}
 Instalando…	Installing…
 Instalar	Install
-Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	Install only what your projects use. Agents can also install on their own with the {0} command (e.g. {1}).
 Interrompida	Interrupted
 Leitura	Read
 Lista de conversas	Conversation list
@@ -301,7 +299,6 @@ Preparando o ambiente	Preparing the environment
 Preparando o ambiente…	Preparing the environment…
 Preparando o login oficial…	Preparing the official sign-in…
 Preparando {0}	Preparing {0}
-Preparando…	Preparing…
 Processo encerrado	Process ended
 Progresso, conclusões e retomadas	Progress, completions and resumes
 Projetos do app ou armazenamento interno	App projects or internal storage
@@ -454,3 +451,41 @@ falha na retomada	resume failed
 Código aberto sob a licença {0}.	Open source under the {0} license.
 Licenças de terceiros	Third-party licenses
 Componentes incluídos no aplicativo e seus termos.	Components included in the app and their terms.
+Abaixo	Down
+Acima	Up
+Adicionados	Added
+Ambiente instalado	Installed environment
+Atualizar	Refresh
+Completar	Complete
+Copiado	Copied
+Copiar tudo	Copy all
+Dependências	Dependencies
+Direita	Right
+Entrada oculta (senha)	Hidden input (password)
+Esquerda	Left
+Essenciais (protegidos)	Essential (protected)
+Essencial: não pode ser removido aqui	Essential: cannot be removed here
+Estes componentes dependem dele e podem parar de funcionar: {0}.	These components depend on it and may stop working: {0}.
+Expandir	Expand
+Fim da entrada	End of input
+Inclui o que os agentes ou você instalaram pelo terminal ({0}, {1}, {2}).	Includes what agents or you installed from the terminal ({0}, {1}, {2}).
+Interromper	Interrupt
+Libera cerca de {0}. Você pode instalar de novo pelo terminal.	Frees about {0}. You can reinstall it from the terminal.
+Limpar	Clear
+Nada além do essencial por enquanto.	Nothing beyond the essentials yet.
+O processo atual será encerrado. Os arquivos não são afetados.	The current process will be ended. Files are not affected.
+O terminal fica disponível depois de instalar o primeiro agente.	The terminal becomes available after you install the first agent.
+Processo encerrado. Toque em Reiniciar.	Process ended. Tap Restart.
+Recolher	Collapse
+Reiniciar	Restart
+Reiniciar o terminal?	Restart the terminal?
+Remover mesmo assim	Remove anyway
+Remover {0}?	Remove {0}?
+Shell no mesmo ambiente dos agentes. Instale o que precisar com {0}.	A shell in the same environment as the agents. Install what you need with {0}.
+Terminal	Terminal
+Você pode instalar de novo pelo terminal.	You can reinstall it from the terminal.
+agente	agent
+processo encerrado ({0})	process ended ({0})
+usado por {0}	used by {0}
+{0} componentes · {1}#one	{0} component · {1}
+{0} componentes · {1}#other	{0} components · {1}

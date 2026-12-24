@@ -385,6 +385,8 @@ impl Supervisor {
     }
     pub fn pty_write(&self, id: &str, data: &str) -> bool { self.ptys.write(id, data) }
     pub fn pty_kill(&self, id: &str) -> bool { self.ptys.kill(id) }
+    pub fn pty_resize(&self, id: &str, rows: u16, cols: u16) -> bool { self.ptys.resize(id, rows, cols) }
+    pub fn pty_mode(&self, id: &str) -> i32 { self.ptys.input_mode(id) }
 
     /// Lê o log de uma sessão (replay após recriação do processo).
     pub fn replay(&self, session: &str) -> Vec<String> {

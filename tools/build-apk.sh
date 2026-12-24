@@ -22,7 +22,7 @@ SDK=${KOG_SDK:-$HOME/.kogsdk}
 MUSL=${KOG_ALPINE:-$SDK/alpine}
 NATIVE=$(dirname "${KOG_MUSL_LDSO:-/nenhum/libldmusl.so}")
 # versionCode fixo e monotonicamente crescente no repositório (independente do relógio; incrementar a cada release).
-PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-179801006}; VERSION_NAME=0.7.6r6
+PKG=dev.keepongo.app; VERSION_CODE=${VERSION_CODE:-179802000}; VERSION_NAME=0.7.7
 mkdir -p "$OUT"; rm -rf "$OUT/classes" "$OUT/dex" "$OUT/lib"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/lib/arm64-v8a"
 
 echo "== 1/6 runtime nativo (hooks, loaders, bash)"

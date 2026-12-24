@@ -174,10 +174,8 @@ Idioma do sistema	لغة النظام
 Imagem	صورة
 Iniciando…	جارٍ البدء…
 Instalado · falta entrar na sua conta	مثبّت · لم يتم تسجيل الدخول إلى حسابك بعد
-Instalado · {0}	مثبّت · {0}
 Instalando…	جارٍ التثبيت…
 Instalar	تثبيت
-Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	ثبّت فقط ما تستخدمه مشاريعك. يمكن للوكلاء أيضًا التثبيت بأنفسهم باستخدام الأمر {0} (مثل: {1}).
 Interrompida	متوقفة
 Leitura	قراءة
 Lista de conversas	قائمة المحادثات
@@ -301,7 +299,6 @@ Preparando o ambiente	جارٍ تجهيز البيئة
 Preparando o ambiente…	جارٍ تجهيز البيئة…
 Preparando o login oficial…	جارٍ تجهيز تسجيل الدخول الرسمي…
 Preparando {0}	جارٍ تجهيز {0}
-Preparando…	جارٍ التجهيز…
 Processo encerrado	انتهت العملية
 Progresso, conclusões e retomadas	التقدّم والإنجازات والاستئنافات
 Projetos do app ou armazenamento interno	مشاريع التطبيق أو التخزين الداخلي
@@ -482,3 +479,45 @@ falha na retomada	فشل الاستئناف
 Código aberto sob a licença {0}.	مفتوح المصدر بموجب ترخيص {0}.
 Licenças de terceiros	تراخيص الجهات الخارجية
 Componentes incluídos no aplicativo e seus termos.	المكوّنات المضمّنة في التطبيق وشروطها.
+Abaixo	لأسفل
+Acima	لأعلى
+Adicionados	المضافة
+Ambiente instalado	البيئة المثبّتة
+Atualizar	تحديث
+Completar	إكمال
+Copiado	تم النسخ
+Copiar tudo	نسخ الكل
+Dependências	التبعيات
+Direita	يمين
+Entrada oculta (senha)	إدخال مخفي (كلمة مرور)
+Esquerda	يسار
+Essenciais (protegidos)	أساسية (محمية)
+Essencial: não pode ser removido aqui	أساسي: لا يمكن إزالته هنا
+Estes componentes dependem dele e podem parar de funcionar: {0}.	تعتمد عليه هذه المكوّنات وقد تتوقف عن العمل: {0}.
+Expandir	توسيع
+Fim da entrada	نهاية الإدخال
+Inclui o que os agentes ou você instalaram pelo terminal ({0}, {1}, {2}).	يشمل ما ثبّته الوكلاء أو أنت من الطرفية ({0}، {1}، {2}).
+Interromper	مقاطعة
+Libera cerca de {0}. Você pode instalar de novo pelo terminal.	يحرّر نحو {0}. يمكنك تثبيته مجددًا من الطرفية.
+Limpar	مسح
+Nada além do essencial por enquanto.	لا شيء سوى الأساسيات حاليًا.
+O processo atual será encerrado. Os arquivos não são afetados.	سيتم إنهاء العملية الحالية. لن تتأثر الملفات.
+O terminal fica disponível depois de instalar o primeiro agente.	تتوفر الطرفية بعد تثبيت أول وكيل.
+Processo encerrado. Toque em Reiniciar.	انتهت العملية. اضغط على إعادة التشغيل.
+Recolher	طي
+Reiniciar	إعادة التشغيل
+Reiniciar o terminal?	هل تريد إعادة تشغيل الطرفية؟
+Remover mesmo assim	إزالة على أي حال
+Remover {0}?	هل تريد إزالة {0}؟
+Shell no mesmo ambiente dos agentes. Instale o que precisar com {0}.	صدفة في نفس بيئة الوكلاء. ثبّت ما تحتاجه باستخدام {0}.
+Terminal	الطرفية
+Você pode instalar de novo pelo terminal.	يمكنك تثبيته مجددًا من الطرفية.
+agente	وكيل
+processo encerrado ({0})	انتهت العملية ({0})
+usado por {0}	يستخدمه {0}
+{0} componentes · {1}#zero	لا مكوّنات · {1}
+{0} componentes · {1}#one	مكوّن واحد · {1}
+{0} componentes · {1}#two	مكوّنان · {1}
+{0} componentes · {1}#few	{0} مكوّنات · {1}
+{0} componentes · {1}#many	{0} مكوّنًا · {1}
+{0} componentes · {1}#other	{0} مكوّن · {1}

@@ -32,4 +32,7 @@ object NativeCore {
     external fun ptyStart(argv: String, extraEnv: String, cwd: String): String
     external fun ptyWrite(id: String, data: String): Boolean
     external fun ptyKill(id: String): Boolean
+    external fun ptyResize(id: String, rows: Int, cols: Int): Boolean
+    /** 1 eco normal · 0 secreto (senha) · 2 tela cheia · -1 desconhecido */
+    external fun ptyMode(id: String): Int
 }

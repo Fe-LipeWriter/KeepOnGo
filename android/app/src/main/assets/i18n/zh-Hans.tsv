@@ -174,10 +174,8 @@ Idioma do sistema	系统语言
 Imagem	图片
 Iniciando…	正在启动…
 Instalado · falta entrar na sua conta	已安装 · 尚未登录你的账号
-Instalado · {0}	已安装 · {0}
 Instalando…	正在安装…
 Instalar	安装
-Instale só o que seus projetos usam. Os agentes também podem instalar sozinhos com o comando {0} (ex.: {1}).	只安装项目需要的工具。智能体也可以用 {0} 命令自行安装（例如：{1}）。
 Interrompida	已中断
 Leitura	读取
 Lista de conversas	对话列表
@@ -301,7 +299,6 @@ Preparando o ambiente	正在准备环境
 Preparando o ambiente…	正在准备环境…
 Preparando o login oficial…	正在准备官方登录…
 Preparando {0}	正在准备 {0}
-Preparando…	正在准备…
 Processo encerrado	进程已结束
 Progresso, conclusões e retomadas	进度、完成和恢复
 Projetos do app ou armazenamento interno	应用项目或内部存储
@@ -447,3 +444,40 @@ falha na retomada	恢复失败
 Código aberto sob a licença {0}.	基于 {0} 许可证开源。
 Licenças de terceiros	第三方许可
 Componentes incluídos no aplicativo e seus termos.	应用中包含的组件及其条款。
+Abaixo	向下
+Acima	向上
+Adicionados	已添加
+Ambiente instalado	已安装环境
+Atualizar	刷新
+Completar	补全
+Copiado	已复制
+Copiar tudo	全部复制
+Dependências	依赖项
+Direita	向右
+Entrada oculta (senha)	隐藏输入（密码）
+Esquerda	向左
+Essenciais (protegidos)	核心组件（受保护）
+Essencial: não pode ser removido aqui	核心组件：无法在此移除
+Estes componentes dependem dele e podem parar de funcionar: {0}.	以下组件依赖它，可能会停止工作：{0}。
+Expandir	展开
+Fim da entrada	输入结束
+Inclui o que os agentes ou você instalaram pelo terminal ({0}, {1}, {2}).	包括智能体或你通过终端安装的内容（{0}、{1}、{2}）。
+Interromper	中断
+Libera cerca de {0}. Você pode instalar de novo pelo terminal.	将释放约 {0}。你可以通过终端重新安装。
+Limpar	清屏
+Nada além do essencial por enquanto.	目前只有核心组件。
+O processo atual será encerrado. Os arquivos não são afetados.	当前进程将被结束，文件不受影响。
+O terminal fica disponível depois de instalar o primeiro agente.	安装第一个智能体后即可使用终端。
+Processo encerrado. Toque em Reiniciar.	进程已结束。请点按“重启”。
+Recolher	收起
+Reiniciar	重启
+Reiniciar o terminal?	要重启终端吗？
+Remover mesmo assim	仍然移除
+Remover {0}?	要移除 {0} 吗？
+Shell no mesmo ambiente dos agentes. Instale o que precisar com {0}.	与智能体相同环境中的 Shell。用 {0} 安装所需工具。
+Terminal	终端
+Você pode instalar de novo pelo terminal.	你可以通过终端重新安装。
+agente	智能体
+processo encerrado ({0})	进程已结束（{0}）
+usado por {0}	被 {0} 使用
+{0} componentes · {1}#other	{0} 个组件 · {1}

@@ -804,3 +804,10 @@ Kit da release (não publicado): `Download/KeepOnGo-0.7.6r6-release/` com APK, a
 ## Aguardando homologação manual
 - Tela Configurações → Sobre → Licenças de terceiros (lista e leitura dos textos) em celular e tablet.
 - Instalação por cima da 0.7.6r5 preservando dados e logins.
+
+## KOG-014 (0.7.7) — terminal e inventário
+
+- PTY: teste Rust com PTY real valida modo senha detectado (`stty -echo`), senha sem eco, `stty size` = `33 101` após resize, Ctrl+C dispara trap (saída 7).
+- Inventário no aparelho: `kogtool pkg inventory --json` → 151 itens, ~3,4 GB; `openjdk-21` usado por apksigner/d8/kotlin; base e agentes marcados essenciais.
+- Novas suítes JVM: `TerminalTest`, `InventoryTest` (sem catálogo na UI, sem rede, recusa de injeção em nomes).
+- Google Play: diagnóstico em `docs/GOOGLE_PLAY.md` (não pronto; nada enviado à Console).
